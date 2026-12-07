@@ -122,13 +122,13 @@ export function DocumentosLista({ parent }: { parent: { kind: "lead" | "caso"; i
       </div>
 
       {error && (
-        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", margin: 12, borderRadius: 5, fontSize: 12.5 }}>
+        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", margin: 12, borderRadius: 6, fontSize: 13 }}>
           {error}
         </div>
       )}
 
       {docs === null ? (
-        <div style={{ padding: 24, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>Carregando…</div>
+        <div style={{ padding: 24, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>Carregando…</div>
       ) : docs.length === 0 ? (
         <Empty icon={<Ic.Doc size={18} />} title="Nenhum documento anexado" hint="Anexe contratos, faturas e procurações do cliente." />
       ) : (
@@ -138,8 +138,8 @@ export function DocumentosLista({ parent }: { parent: { kind: "lead" | "caso"; i
               <Ic.Doc size={14} />
             </span>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 12.5, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.nome}</div>
-              <div style={{ fontSize: 11.5, color: "var(--ink-4)" }}>
+              <div style={{ fontSize: 13, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.nome}</div>
+              <div style={{ fontSize: 12, color: "var(--ink-4)" }}>
                 {formatBytes(d.tamanho)} · enviado por {d.uploader?.nome ?? "—"} · {new Date(d.created_at).toLocaleDateString("pt-BR")}
               </div>
             </div>

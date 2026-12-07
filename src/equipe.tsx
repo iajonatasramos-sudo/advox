@@ -154,7 +154,7 @@ export function MeuTime({ onOpenMembro }: { onOpenMembro: (nome: string) => void
         <Btn variant="primary" size="sm" icon={<Ic.Plus size={13} />} onClick={() => setConvidar(true)}>Convidar</Btn>
       </header>
 
-      {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 12.5 }}>{erro}</div>}
+      {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>{erro}</div>}
 
       {pendentes.length > 0 && (
         <Pendentes pendentes={pendentes} coords={ativos.filter(m => m.papel === "coord" && m.status === "ativo")} meuPapel={meuPapel} revenda={nomeRevenda} onFeito={recarregar} />
@@ -178,7 +178,7 @@ export function MeuTime({ onOpenMembro }: { onOpenMembro: (nome: string) => void
                   {colunas.map((c, i) => <div key={i} className="org-ramo">{c}</div>)}
                 </div>
               ) : (
-                <div style={{ marginTop: 18, maxWidth: 420, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>{textoVazio}</div>
+                <div style={{ marginTop: 18, maxWidth: 420, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>{textoVazio}</div>
               )}
             </div>
           )}
@@ -205,7 +205,7 @@ function Legenda() {
   return (
     <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
       {(["proprietario", "gerente", "coord", "rep"] as Papel[]).map(p => (
-        <span key={p} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, color: "var(--ink-3)" }}>
+        <span key={p} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, color: "var(--ink-3)" }}>
           <span style={{ width: 8, height: 8, borderRadius: 99, background: COR_PAPEL[p] }} />{rotuloPapel(p)}
         </span>
       ))}
@@ -226,9 +226,9 @@ function Cartao({ m, revenda, info, voce, onClick }: { m: Membro; revenda?: stri
         <span style={{ display: "block", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {m.nome}{voce && <span style={{ color: "var(--ink-4)", fontWeight: 500 }}> (você)</span>}
         </span>
-        <span style={{ display: "block", fontSize: 11, color: COR_PAPEL[m.papel] ?? "var(--ink-3)", fontWeight: 600 }}>{rotuloPapel(m.papel)}</span>
+        <span style={{ display: "block", fontSize: 12, color: COR_PAPEL[m.papel] ?? "var(--ink-3)", fontWeight: 600 }}>{rotuloPapel(m.papel)}</span>
         {(revenda || info || m.status === "suspenso") && (
-          <span style={{ display: "block", fontSize: 10.5, color: "var(--ink-4)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <span style={{ display: "block", fontSize: 12, color: "var(--ink-4)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {[revenda, info, m.status === "suspenso" ? "suspenso" : null].filter(Boolean).join(" · ")}
           </span>
         )}
@@ -242,7 +242,7 @@ function Chip({ m, onClick }: { m: Membro; onClick: () => void }) {
     <button type="button" onClick={onClick} className="org-chip" style={{ opacity: m.status === "suspenso" ? 0.55 : 1 }}>
       <span style={{ width: 7, height: 7, borderRadius: 99, background: COR_PAPEL[m.papel], flexShrink: 0 }} />
       <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.nome}</span>
-      {m.status === "suspenso" && <span style={{ fontSize: 10, color: "var(--rose)" }}>suspenso</span>}
+      {m.status === "suspenso" && <span style={{ fontSize: 12, color: "var(--rose)" }}>suspenso</span>}
     </button>
   );
 }
@@ -296,13 +296,13 @@ function Pendentes({ pendentes, coords, meuPapel, revenda, onFeito }: {
       <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 600 }}>
         <Ic.Clock size={15} color="var(--amber-text)" /> {pendentes.length === 1 ? "1 cadastro aguardando aprovação" : `${pendentes.length} cadastros aguardando aprovação`}
       </div>
-      {erro && <div style={{ color: "var(--rose)", fontSize: 12.5 }}>{erro}</div>}
+      {erro && <div style={{ color: "var(--rose)", fontSize: 13 }}>{erro}</div>}
       {pendentes.map(m => (
         <div key={m.id} style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 8, padding: "10px 12px" }}>
           <Avatar name={m.nome} size={32} />
           <div style={{ flex: "1 1 180px", minWidth: 0 }}>
             <div style={{ fontSize: 13, fontWeight: 600 }}>{m.nome}</div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis" }}>{m.email}{revenda(m.revenda_id) ? ` · ${revenda(m.revenda_id)}` : ""}</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis" }}>{m.email}{revenda(m.revenda_id) ? ` · ${revenda(m.revenda_id)}` : ""}</div>
           </div>
           {escolheTime && (
             <div style={{ flex: "1 1 200px", minWidth: 180 }}>
@@ -358,15 +358,15 @@ function GerirMembro({ m, meuPapel, ativos, revendas, onClose, onVerPipeline, on
             <div style={{ fontSize: 12, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis" }}>
               <span style={{ color: COR_PAPEL[m.papel], fontWeight: 600 }}>{rotuloPapel(m.papel)}</span> · {m.email}
             </div>
-            {superiorAtual && <div style={{ fontSize: 11.5, color: "var(--ink-4)", marginTop: 2 }}>No time de {superiorAtual.nome}</div>}
+            {superiorAtual && <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 2 }}>No time de {superiorAtual.nome}</div>}
           </div>
           <Badge dotColor={m.status === "ativo" ? "var(--green)" : "var(--rose)"}>{m.status === "ativo" ? "Ativo" : "Suspenso"}</Badge>
           <button onClick={onClose} style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 }}><Ic.X size={16} /></button>
         </div>
 
         <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
-          {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 12.5 }}>{erro}</div>}
-          {ok && <div style={{ background: "var(--green-soft)", color: "var(--green)", padding: "9px 12px", borderRadius: 6, fontSize: 12.5 }}>{ok}</div>}
+          {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{erro}</div>}
+          {ok && <div style={{ background: "var(--green-soft)", color: "var(--green)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{ok}</div>}
 
           {(m.papel === "rep" || m.papel === "coord") && (
             <Btn variant="soft" icon={<Ic.Eye size={13} />} onClick={onVerPipeline}>Ver leads de {m.nome.split(" ")[0]}</Btn>
@@ -448,7 +448,7 @@ export function MinhasRevendas() {
         <Btn variant="primary" size="sm" icon={<Ic.Plus size={13} />} onClick={() => setEditando("nova")}>Nova revenda</Btn>
       </header>
 
-      {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 12.5 }}>{erro}</div>}
+      {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>{erro}</div>}
 
       <div className="grid-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
         {revendas.map(r => (
@@ -462,7 +462,7 @@ export function MinhasRevendas() {
                   {r.nome}
                   {r.sede && <Badge color="var(--gold-2)" bg="var(--gold-soft)" border="transparent">Sede</Badge>}
                 </div>
-                <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>
+                <div style={{ fontSize: 12, color: "var(--ink-3)" }}>
                   {r.cnpj ? <span className="mono">{r.cnpj}</span> : "Sem CNPJ"} · {pessoas(r.id)} {pessoas(r.id) === 1 ? "pessoa" : "pessoas"}
                   {r.status !== "ativo" && <> · <span style={{ color: "var(--rose)" }}>{r.status}</span></>}
                 </div>
@@ -510,7 +510,7 @@ function RevendaModal({ revenda, empresaId, onClose, onSalvo }: { revenda: Reven
       <form onSubmit={salvar} onClick={e => e.stopPropagation()} className="modal-shell fade-up" style={{ width: 440, maxWidth: "100%", background: "var(--surface)", border: "1px solid var(--line-2)", borderRadius: 10, boxShadow: "var(--shadow-lg)", padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ fontSize: 15, fontWeight: 600 }}>{revenda ? "Editar revenda" : "Nova revenda"}</div>
         {!revenda && <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: -6 }}>Um novo ponto de venda da sua empresa. Depois é só alocar as pessoas nele pelo Meu Time.</div>}
-        {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 12.5 }}>{erro}</div>}
+        {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{erro}</div>}
         <Field label="Nome"><Input full value={nome} onChange={e => setNome(e.target.value)} placeholder="Ex.: Konecta Asa Norte" autoFocus /></Field>
         <Field label="CNPJ (opcional)"><Input full value={cnpj} onChange={e => setCnpj(e.target.value)} placeholder="00.000.000/0001-00" /></Field>
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 4 }}>

@@ -42,7 +42,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
           <h1 style={{ fontSize: 22, marginBottom: 10, color: "oklch(0.45 0.18 25)" }}>
             Algo deu errado nesta tela
           </h1>
-          <p style={{ fontSize: 13.5, color: "oklch(0.40 0.02 250)", marginBottom: 16, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 14, color: "oklch(0.40 0.02 250)", marginBottom: 16, lineHeight: 1.5 }}>
             Recarregue a página. Se o problema continuar, copie o texto abaixo e envie para o suporte da Advox Telecom.
           </p>
 
@@ -60,13 +60,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
           {this.state.error.stack && (
             <details open style={{ marginBottom: 14 }}>
-              <summary style={{ cursor: "pointer", fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>Stack trace</summary>
+              <summary style={{ cursor: "pointer", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Stack trace</summary>
               <pre style={{
                 background: "oklch(0.20 0.02 250)",
                 color: "oklch(0.92 0.02 240)",
                 padding: 14,
                 borderRadius: 6,
-                fontSize: 11.5,
+                fontSize: 12,
                 lineHeight: 1.5,
                 overflow: "auto",
                 maxHeight: 320,
@@ -78,13 +78,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
           {this.state.info?.componentStack && (
             <details style={{ marginBottom: 16 }}>
-              <summary style={{ cursor: "pointer", fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>Component stack</summary>
+              <summary style={{ cursor: "pointer", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Component stack</summary>
               <pre style={{
                 background: "oklch(0.96 0.01 250)",
                 color: "oklch(0.30 0.02 250)",
                 padding: 12,
                 borderRadius: 6,
-                fontSize: 11.5,
+                fontSize: 12,
                 lineHeight: 1.5,
                 overflow: "auto",
                 maxHeight: 240,
@@ -99,7 +99,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               padding: "8px 14px",
               background: "oklch(0.30 0.08 255)",
               color: "white",
-              border: 0, borderRadius: 5,
+              border: 0, borderRadius: 6,
               fontSize: 13, fontWeight: 500, cursor: "pointer",
             }}>Tentar de novo</button>
             <button onClick={this.hardReset} style={{
@@ -107,7 +107,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               background: "white",
               color: "oklch(0.30 0.02 250)",
               border: "1px solid oklch(0.85 0.01 250)",
-              borderRadius: 5,
+              borderRadius: 6,
               fontSize: 13, fontWeight: 500, cursor: "pointer",
             }}>Limpar sessão e recarregar</button>
           </div>

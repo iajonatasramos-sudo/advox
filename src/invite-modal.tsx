@@ -111,12 +111,12 @@ export function ConvidarModal({
         display: "flex", flexDirection: "column", overflow: "hidden",
       }}>
         <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 28, height: 28, borderRadius: 5, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 28, height: 28, borderRadius: 6, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
             <Ic.Mail size={15} />
           </span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 14, fontWeight: 600 }}>{titulo ?? "Convidar para a equipe"}</div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>
               {inviteUrl ? "Convite criado. Compartilhe o link abaixo." : "Gera um link de convite seguro."}
             </div>
           </div>
@@ -127,7 +127,7 @@ export function ConvidarModal({
 
         {!inviteUrl ? (
           <form onSubmit={submit} style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
-            {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5 }}>{err}</div>}
+            {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{err}</div>}
             <Field label="Email do convidado">
               <Input full type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="pessoa@empresa.com" autoFocus />
             </Field>
@@ -161,7 +161,7 @@ export function ConvidarModal({
           <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
             <div style={{
               background: "var(--green-soft)", border: "1px solid oklch(0.85 0.06 145)",
-              color: "var(--green)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5,
+              color: "var(--green)", padding: "10px 14px", borderRadius: 6, fontSize: 13,
               display: "flex", alignItems: "center", gap: 8,
             }}>
               <Ic.CheckCircle size={14} />

@@ -395,7 +395,7 @@ function AuthShell({ children, title, subtitle }: { children: React.ReactNode; t
       }}>
         <div style={{ marginBottom: 22 }}>
           <LogoAdvox style={{ height: 44, width: "auto", maxWidth: "100%" }} />
-          <div style={{ fontSize: 11, color: "var(--ink-4)", marginTop: 6 }}>CRM Telecom + Jurídico</div>
+          <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 6 }}>CRM Telecom + Jurídico</div>
         </div>
 
         <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-0.015em" }}>{title}</h1>
@@ -417,7 +417,7 @@ function GoogleBtn({ onClick, disabled }: { onClick: () => void; disabled?: bool
       width: "100%",
       display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 9,
       padding: "10px 14px",
-      fontSize: 13.5, fontWeight: 500,
+      fontSize: 14, fontWeight: 500,
       background: "var(--surface)", color: "var(--ink)",
       border: "1px solid var(--line-2)",
       borderRadius: 6,
@@ -438,7 +438,7 @@ function GoogleBtn({ onClick, disabled }: { onClick: () => void; disabled?: bool
 
 function Divider({ label }: { label: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "16px 0", color: "var(--ink-4)", fontSize: 11 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "16px 0", color: "var(--ink-4)", fontSize: 12 }}>
       <span style={{ flex: 1, height: 1, background: "var(--line)" }} />
       {label}
       <span style={{ flex: 1, height: 1, background: "var(--line)" }} />
@@ -453,8 +453,8 @@ function ErrorMsg({ children }: { children: React.ReactNode }) {
       border: "1px solid var(--rose-border)",
       color: "var(--rose)",
       padding: "9px 12px",
-      borderRadius: 5,
-      fontSize: 12.5,
+      borderRadius: 6,
+      fontSize: 13,
       marginBottom: 14,
       display: "flex", alignItems: "flex-start", gap: 8, wordBreak: "break-word",
     }}>
@@ -471,8 +471,8 @@ function SuccessMsg({ children }: { children: React.ReactNode }) {
       border: "1px solid oklch(0.85 0.06 145)",
       color: "var(--green)",
       padding: "9px 12px",
-      borderRadius: 5,
-      fontSize: 12.5,
+      borderRadius: 6,
+      fontSize: 13,
       marginBottom: 14,
       display: "flex", alignItems: "flex-start", gap: 8, wordBreak: "break-word",
     }}>
@@ -561,7 +561,7 @@ function Login({ onCadastro, onForgot }: { onCadastro: () => void; onForgot: () 
 
       <GoogleBtn onClick={signInWithGoogle} disabled={busy} />
 
-      <div style={{ textAlign: "center", marginTop: 22, fontSize: 12.5, color: "var(--ink-3)" }}>
+      <div style={{ textAlign: "center", marginTop: 22, fontSize: 13, color: "var(--ink-3)" }}>
         Ainda não tem conta?{" "}
         <button onClick={onCadastro} type="button" style={{
           background: "transparent", border: 0, color: "var(--navy)",
@@ -612,7 +612,7 @@ function Cadastro({ onBack }: { onBack: () => void }) {
     return (
       <AuthShell title="Confirme seu email">
         <SuccessMsg>Enviamos um link para <strong>{email}</strong>. Abra a caixa e clique no link para ativar sua conta.</SuccessMsg>
-        <p style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.55 }}>
+        <p style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.55 }}>
           Depois de confirmar, o coordenador da revenda <strong>{revendas.find(r => r.id === revendaId)?.nome || "selecionada"}</strong> precisa aprovar seu acesso.
         </p>
         <Btn variant="default" onClick={onBack} style={{ width: "100%", marginTop: 16, justifyContent: "center" }}>Voltar ao login</Btn>
@@ -643,7 +643,7 @@ function Cadastro({ onBack }: { onBack: () => void }) {
           {loadingRevendas ? (
             <div style={{ fontSize: 12, color: "var(--ink-3)", padding: "8px 0" }}>Carregando…</div>
           ) : revendas.length === 0 ? (
-            <div style={{ fontSize: 12, color: "var(--ink-3)", padding: "8px 10px", border: "1px dashed var(--line-2)", borderRadius: 5, background: "var(--surface-2)" }}>
+            <div style={{ fontSize: 12, color: "var(--ink-3)", padding: "8px 10px", border: "1px dashed var(--line-2)", borderRadius: 6, background: "var(--surface-2)" }}>
               Nenhuma revenda cadastrada ainda. Peça ao administrador para cadastrar sua revenda antes de continuar.
             </div>
           ) : (
@@ -652,7 +652,7 @@ function Cadastro({ onBack }: { onBack: () => void }) {
                 width: "100%",
                 padding: "8px 28px 8px 10px",
                 border: "1px solid var(--line-2)",
-                borderRadius: 5,
+                borderRadius: 6,
                 background: "var(--surface)",
                 fontSize: 13, color: "var(--ink)",
                 appearance: "none", cursor: "pointer",
@@ -667,7 +667,7 @@ function Cadastro({ onBack }: { onBack: () => void }) {
           )}
         </Field>
 
-        <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12.5, color: "var(--ink-2)", marginTop: 4, cursor: "pointer", lineHeight: 1.5 }}>
+        <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, color: "var(--ink-2)", marginTop: 4, cursor: "pointer", lineHeight: 1.5 }}>
           <input type="checkbox" checked={accept} onChange={e=>setAccept(e.target.checked)} style={{ marginTop: 2 }} />
           <span>Li e aceito os Termos de Uso e a Política de Privacidade do Advox.</span>
         </label>
@@ -684,7 +684,7 @@ function Cadastro({ onBack }: { onBack: () => void }) {
       <Divider label="ou" />
       <GoogleBtn onClick={signInWithGoogle} disabled={busy} />
 
-      <div style={{ textAlign: "center", marginTop: 22, fontSize: 12.5, color: "var(--ink-3)" }}>
+      <div style={{ textAlign: "center", marginTop: 22, fontSize: 13, color: "var(--ink-3)" }}>
         Já tem conta?{" "}
         <button onClick={onBack} type="button" style={{
           background: "transparent", border: 0, color: "var(--navy)",
@@ -791,14 +791,14 @@ function AceitarConvite({ token, onCancel }: { token: string; onCancel: () => vo
 
       <div style={{
         background: "var(--gold-soft)", border: "1px solid var(--gold-border)",
-        padding: "10px 12px", borderRadius: 5, fontSize: 12.5, marginBottom: 14,
+        padding: "10px 12px", borderRadius: 6, fontSize: 13, marginBottom: 14,
         color: "var(--gold-deep)",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <Ic.Mail size={14} />
           <strong>{invite.email}</strong>
         </div>
-        <div style={{ fontSize: 11.5, marginTop: 4, color: "var(--ink-2)" }}>
+        <div style={{ fontSize: 12, marginTop: 4, color: "var(--ink-2)" }}>
           Convite expira em {new Date(invite.expira_em).toLocaleDateString("pt-BR")}
         </div>
       </div>
@@ -815,7 +815,7 @@ function AceitarConvite({ token, onCancel }: { token: string; onCancel: () => vo
         </Btn>
       </form>
 
-      <div style={{ textAlign: "center", marginTop: 22, fontSize: 12.5, color: "var(--ink-3)" }}>
+      <div style={{ textAlign: "center", marginTop: 22, fontSize: 13, color: "var(--ink-3)" }}>
         Não é você?{" "}
         <button onClick={onCancel} type="button" style={{
           background: "transparent", border: 0, color: "var(--navy)",
@@ -864,7 +864,7 @@ function ForgotPassword({ onBack }: { onBack: () => void }) {
           {busy ? "Enviando…" : "Enviar link de recuperação"}
         </Btn>
       </form>
-      <div style={{ textAlign: "center", marginTop: 22, fontSize: 12.5, color: "var(--ink-3)" }}>
+      <div style={{ textAlign: "center", marginTop: 22, fontSize: 13, color: "var(--ink-3)" }}>
         <button onClick={onBack} type="button" style={{
           background: "transparent", border: 0, color: "var(--navy)",
           fontWeight: 600, cursor: "pointer", padding: 0,
@@ -919,7 +919,7 @@ export function NovaSenha() {
           {busy ? "Salvando…" : "Salvar nova senha"}
         </Btn>
       </form>
-      <div style={{ textAlign: "center", marginTop: 22, fontSize: 12.5 }}>
+      <div style={{ textAlign: "center", marginTop: 22, fontSize: 13 }}>
         <button type="button" onClick={async () => { await signOut(); concluirRecuperacao(); }} style={{
           background: "transparent", border: 0, color: "var(--navy)", fontWeight: 600, cursor: "pointer", padding: 0,
         }}>Cancelar e voltar ao login</button>
@@ -977,7 +977,7 @@ export function PendingApproval() {
         marginBottom: 16,
         display: "flex", gap: 10, alignItems: "flex-start",
         color: "var(--amber-text)",
-        fontSize: 12.5, lineHeight: 1.55,
+        fontSize: 13, lineHeight: 1.55,
       }}>
         <Ic.Clock size={14} />
         <div>
@@ -986,7 +986,7 @@ export function PendingApproval() {
         </div>
       </div>
 
-      <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.55 }}>
+      <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.55 }}>
         <strong style={{ color: "var(--ink)" }}>Nome:</strong> {profile.nome}<br />
         <strong style={{ color: "var(--ink)" }}>Email:</strong> {profile.email}<br />
         <strong style={{ color: "var(--ink)" }}>Papel:</strong> {profile.papel}
@@ -1046,10 +1046,10 @@ export function AuthLoading() {
         borderTopColor: "var(--navy)",
         animation: "spin 0.7s linear infinite",
       }} />
-      <span style={{ fontSize: 12.5 }}>Carregando…</span>
+      <span style={{ fontSize: 13 }}>Carregando…</span>
       {showEscape && (
         <div style={{ marginTop: 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 11.5, color: "var(--ink-4)", maxWidth: 260, textAlign: "center" }}>
+          <span style={{ fontSize: 12, color: "var(--ink-4)", maxWidth: 260, textAlign: "center" }}>
             Travou? Limpe a sessão e tente entrar de novo.
           </span>
           <button onClick={async () => {
@@ -1058,7 +1058,7 @@ export function AuthLoading() {
             location.reload();
           }} style={{
             background: "var(--surface)", border: "1px solid var(--line-2)",
-            color: "var(--ink-2)", borderRadius: 5,
+            color: "var(--ink-2)", borderRadius: 6,
             padding: "6px 12px", fontSize: 12, cursor: "pointer",
           }}>Limpar sessão e recarregar</button>
         </div>

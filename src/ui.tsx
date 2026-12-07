@@ -39,26 +39,26 @@ export function Btn({ children, variant = "default", size = "md", icon, iconRigh
   const base: React.CSSProperties = {
     display: "inline-flex", alignItems: "center", gap: 6,
     border: "1px solid transparent",
-    fontWeight: 500, fontSize: size === "sm" ? 12 : 13, lineHeight: 1,
-    padding: size === "sm" ? "7px 11px" : size === "lg" ? "11px 18px" : "9px 14px",
+    fontWeight: 500, fontSize: size === "sm" ? 13 : 14, lineHeight: 1,
+    padding: size === "sm" ? "8px 12px" : size === "lg" ? "12px 20px" : "10px 16px",
     borderRadius: 8,
     cursor: disabled ? "not-allowed" : "pointer",
     opacity: disabled ? 0.5 : 1,
-    transition: "background 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease",
+    transition: "background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1)",
     whiteSpace: "nowrap",
     userSelect: "none",
   };
   const variants: Record<BtnVariant, React.CSSProperties> = {
-    default:  { background: "var(--surface)", color: "var(--ink)", border: "1px solid var(--line)", boxShadow: "var(--shadow-sm)" },
-    primary:  { background: "var(--navy)", color: "var(--navy-ink)", border: "1px solid var(--navy-2)", boxShadow: "var(--shadow-sm)" },
-    gold:     { background: "var(--gold)", color: "var(--gold-ink)", border: "1px solid var(--gold-2)", boxShadow: "var(--shadow-sm)" },
+    default:  { background: "var(--surface)", color: "var(--ink)", border: "1px solid var(--line)" },
+    primary:  { background: "var(--gold)", color: "var(--gold-ink)", border: "1px solid var(--gold)" },
+    gold:     { background: "var(--gold)", color: "var(--gold-ink)", border: "1px solid var(--gold)" },
     ghost:    { background: "transparent", color: "var(--ink-2)", border: "1px solid transparent" },
     soft:     { background: "var(--navy-soft)", color: "var(--navy)", border: "1px solid transparent" },
     danger:   { background: "var(--surface)", color: "var(--rose)", border: "1px solid oklch(0.85 0.05 25)" },
     link:     { background: "transparent", color: "var(--navy)", border: 0, padding: 0 },
   };
   return (
-    <button type={type || "button"} onClick={onClick} disabled={disabled} className={className} title={title} style={{ ...base, ...variants[variant], ...style }}>
+    <button type={type || "button"} onClick={onClick} disabled={disabled} className={`btn ${className}`.trim()} title={title} style={{ ...base, ...variants[variant], ...style }}>
       {icon}<span>{children}</span>{iconRight}
     </button>
   );
@@ -77,7 +77,7 @@ export function Badge({ children, dotColor, color = "var(--ink-2)", bg = "var(--
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 5,
-      fontSize: 11, fontWeight: 500, lineHeight: 1,
+      fontSize: 12, fontWeight: 500, lineHeight: 1,
       padding: "4px 8px",
       color, background: bg,
       border: `1px solid ${border}`,
@@ -181,7 +181,7 @@ export function Funil({ leads, onEtapa }: { leads: { status: string; valor?: num
       <div style={{ display: "flex", gap: 3, height: 14 }} role="img" aria-label={etapas.map(e => `${e.label}: ${e.qtd}`).join(", ")}>
         {etapas.map(e => (
           <span key={e.id} title={`${e.label}: ${e.qtd}`} style={{
-            flex: total ? (e.qtd || 0.08) : 1, minWidth: 6, borderRadius: 3,
+            flex: total ? (e.qtd || 0.08) : 1, minWidth: 6, borderRadius: 4,
             background: e.qtd ? e.color : "var(--surface-3)",
           }} />
         ))}
@@ -201,6 +201,35 @@ export function Funil({ leads, onEtapa }: { leads: { status: string; valor?: num
         ))}
       </div>
     </div>
+  );
+}
+
+function diasParaFidelidade(fim: string | null | undefined): number | null {
+  if (!fim) return null;
+  const [y, m, d] = fim.split("-").map(Number);
+  const alvo = new Date(y, m - 1, d);
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  return Math.round((alvo.getTime() - hoje.getTime()) / 86400000);
+}
+
+/** Assinatura do Advox: barras de sinal mostram quão perto o cliente está de
+ *  ficar livre da multa. Quanto mais barras, mais quente a oportunidade. */
+export function FidelidadeBadge({ fim, sempre }: { fim: string | null | undefined; sempre?: boolean }) {
+  const dias = diasParaFidelidade(fim);
+  if (dias === null || (!sempre && dias > 90)) return null;
+  const livre = dias < 0;
+  const barras = livre || dias <= 7 ? 4 : dias <= 30 ? 3 : dias <= 90 ? 2 : 1;
+  const cor = livre ? "var(--green)" : dias <= 7 ? "var(--rose)" : "var(--gold)";
+  const texto = livre ? "Livre da multa" : dias === 0 ? "Fidelidade termina hoje" : `Fidelidade: ${dias} ${dias === 1 ? "dia" : "dias"}`;
+  return (
+    <span title={`Fim da fidelidade: ${fim!.split("-").reverse().join("/")}`} style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--ink-2)" }}>
+      <span aria-hidden style={{ display: "inline-flex", alignItems: "flex-end", gap: 2, height: 12 }}>
+        {[4, 6, 9, 12].map((h, i) => (
+          <span key={h} style={{ width: 3, height: h, borderRadius: 1, background: i < barras ? cor : "var(--line-2)" }} />
+        ))}
+      </span>
+      {texto}
+    </span>
   );
 }
 
@@ -322,7 +351,7 @@ export function DesbloquearTopbar({ onOpen }: { onOpen: () => void }) {
         }}>
           <Ic.Unlock size={13} />
         </span>
-        <span style={{ fontSize: 12.5, fontWeight: 500, color: "oklch(0.92 0.02 240)", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 13, fontWeight: 500, color: "oklch(0.92 0.02 240)", whiteSpace: "nowrap" }}>
           Cliente preso em contrato abusivo? Indique agora.
         </span>
       </div>
@@ -331,8 +360,8 @@ export function DesbloquearTopbar({ onOpen }: { onOpen: () => void }) {
         background: "var(--gold)", color: "var(--gold-ink)",
         border: "1px solid var(--gold-2)",
         padding: "7px 14px",
-        borderRadius: 5,
-        fontWeight: 600, fontSize: 12.5,
+        borderRadius: 6,
+        fontWeight: 600, fontSize: 13,
         cursor: "pointer",
         whiteSpace: "nowrap",
         boxShadow: "0 1px 0 var(--gold-2), 0 6px 14px -6px var(--gold-2)",
@@ -365,7 +394,7 @@ export function Empty({ icon, title, hint, action }: EmptyProps) {
         color: "var(--ink-3)", marginBottom: 12,
       }}>{icon}</div>
       <div style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", marginBottom: 4 }}>{title}</div>
-      {hint && <div style={{ fontSize: 12.5, color: "var(--ink-3)", maxWidth: 340 }}>{hint}</div>}
+      {hint && <div style={{ fontSize: 13, color: "var(--ink-3)", maxWidth: 340 }}>{hint}</div>}
       {action && <div style={{ marginTop: 14 }}>{action}</div>}
     </div>
   );
@@ -403,7 +432,7 @@ export function Tabs({ tabs, active, onChange }: { tabs: Tab[]; active: string; 
           {t.icon}{t.label}
           {t.count != null && (
             <span style={{
-              fontSize: 11, color: "var(--ink-4)",
+              fontSize: 12, color: "var(--ink-4)",
               background: "var(--surface-3)", border: "1px solid var(--line)",
               padding: "1px 7px", borderRadius: 99, marginLeft: 2,
             }}>{t.count}</span>
@@ -458,9 +487,9 @@ export function BrazilHeatmap({ data }: { data: [string, number][] }) {
             gridRow: r + 1, gridColumn: c + 1,
             background: bg,
             border: "1px solid var(--line)",
-            borderRadius: 3,
+            borderRadius: 4,
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 9, fontWeight: 600, color: fg,
+            fontSize: 12, fontWeight: 600, color: fg,
             cursor: "default",
           }} title={`${uf}: ${v} casos`}>
             {uf}
@@ -474,7 +503,7 @@ export function BrazilHeatmap({ data }: { data: [string, number][] }) {
 /* === KV (key-value row) === */
 export function KV({ k, v, mono }: { k: React.ReactNode; v: React.ReactNode; mono?: boolean }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "100px 1fr", gap: 8, fontSize: 12.5, alignItems: "baseline" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "100px 1fr", gap: 8, fontSize: 13, alignItems: "baseline" }}>
       <span style={{ color: "var(--ink-3)" }}>{k}</span>
       <span className={mono ? "mono" : ""} style={{ color: "var(--ink)", fontWeight: mono ? 500 : 400, wordBreak: "break-word" }}>{v}</span>
     </div>
@@ -495,9 +524,9 @@ export function SidebarBlock({ title, children }: { title: React.ReactNode; chil
 export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-      <span style={{ fontSize: 11.5, color: "var(--ink-2)", fontWeight: 500 }}>{label}</span>
+      <span style={{ fontSize: 12, color: "var(--ink-2)", fontWeight: 500 }}>{label}</span>
       {children}
-      {hint && <span style={{ fontSize: 11, color: "var(--ink-4)" }}>{hint}</span>}
+      {hint && <span style={{ fontSize: 12, color: "var(--ink-4)" }}>{hint}</span>}
     </label>
   );
 }

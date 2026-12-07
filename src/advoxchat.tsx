@@ -128,7 +128,7 @@ function Contatos({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
           <Empty icon={<Ic.Whats size={20} />} title={contatos.length ? "Nenhum contato com esse filtro" : "Nenhum contato ainda"}
             hint={contatos.length ? undefined : "Toda conversa que você abre no WhatsApp Web com a extensão AdvoxChat vira contato aqui."} />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)", textAlign: "left" }}>
                 {["Contato", "Telefone", "Pastas", "Lead no Advox", "Interesses", ...(ehCoord ? ["Consultor"] : []), "Últ. contato"].map(h => (
@@ -145,11 +145,11 @@ function Contatos({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
                     <td style={{ ...td, fontWeight: 600 }}>{c.nome || (c.telefone ? fmtTelefone(c.telefone) : c.chat_id)}</td>
                     <td style={{ ...td, color: "var(--ink-2)", fontVariantNumeric: "tabular-nums" }}>{c.telefone ? fmtTelefone(c.telefone) : "—"}</td>
                     <td style={td}>
-                      {ps.length ? <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>{ps.map(p => <span key={p.id} style={{ background: p.cor, color: "white", fontSize: 10.5, fontWeight: 700, padding: "1px 7px", borderRadius: 5 }}>{p.nome}</span>)}</span> : <span style={{ color: "var(--ink-4)" }}>—</span>}
+                      {ps.length ? <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>{ps.map(p => <span key={p.id} style={{ background: p.cor, color: "white", fontSize: 12, fontWeight: 700, padding: "1px 7px", borderRadius: 6 }}>{p.nome}</span>)}</span> : <span style={{ color: "var(--ink-4)" }}>—</span>}
                     </td>
                     <td style={td}>
                       {lead ? (
-                        <button onClick={(e) => { e.stopPropagation(); onOpenLead(lead); }} style={{ border: 0, background: "var(--navy-soft)", color: "var(--navy)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
+                        <button onClick={(e) => { e.stopPropagation(); onOpenLead(lead); }} style={{ border: 0, background: "var(--navy-soft)", color: "var(--navy)", borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
                           {lead.empresa}
                         </button>
                       ) : <span style={{ color: "var(--ink-4)" }}>—</span>}
@@ -220,7 +220,7 @@ function ContatoModal({ contato, podeEditar, onClose }: { contato: WaContato | n
               style={{ width: "100%", resize: "vertical", border: "1px solid var(--line)", borderRadius: 8, padding: 10, fontFamily: "inherit", fontSize: 13, background: "var(--surface)", color: "var(--ink)" }} />
           </Field>
           {contato?.telefone && (
-            <a href={`https://web.whatsapp.com/send?phone=${contato.telefone}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, color: "var(--green)", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <a href={`https://web.whatsapp.com/send?phone=${contato.telefone}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--green)", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}>
               <Ic.Whats size={13} /> Abrir conversa no WhatsApp Web
             </a>
           )}
@@ -300,7 +300,7 @@ function Mensagens() {
                     <Ic.Sparkles size={13} color={g.cor} />
                     <span style={{ flex: 1, fontSize: 12, fontWeight: 700, color: "var(--ink)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{g.nome}</span>
                     {g.cat?.revenda_id && <Ic.Users size={12} color="var(--ink-3)" />}
-                    <span style={{ background: g.cor, color: "white", fontSize: 10.5, fontWeight: 700, borderRadius: 5, padding: "0 6px", minWidth: 18, textAlign: "center" }}>{g.itens.length}</span>
+                    <span style={{ background: g.cor, color: "white", fontSize: 12, fontWeight: 700, borderRadius: 6, padding: "0 6px", minWidth: 18, textAlign: "center" }}>{g.itens.length}</span>
                   </button>
                   {podeEditarCat && <button onClick={() => setDlgCat(g.cat!)} title="Editar categoria" style={{ ...xBtn, padding: 2 }}><Ic.Edit size={13} /></button>}
                   <span style={{ display: "inline-flex", transform: aberta ? undefined : "rotate(-90deg)", color: "var(--ink-3)" }}><Ic.ChevronDown size={14} /></span>
@@ -311,10 +311,10 @@ function Mensagens() {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>
                         {m.titulo}
-                        {m.atalho && <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 11, color: "var(--ink-3)", marginLeft: 6 }}>/{m.atalho}</span>}
-                        {m.usos > 0 && <span style={{ fontSize: 11, color: "var(--ink-4)", marginLeft: 6 }}>· {m.usos} usos</span>}
+                        {m.atalho && <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 12, color: "var(--ink-3)", marginLeft: 6 }}>/{m.atalho}</span>}
+                        {m.usos > 0 && <span style={{ fontSize: 12, color: "var(--ink-4)", marginLeft: 6 }}>· {m.usos} usos</span>}
                       </div>
-                      <div style={{ fontSize: 11.5, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.texto}</div>
+                      <div style={{ fontSize: 12, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.texto}</div>
                     </div>
                     {m.dono_id === profile?.id && <button onClick={() => setDlgMsg(m)} title="Editar" style={xBtn}><Ic.Edit size={14} /></button>}
                   </div>
@@ -323,7 +323,7 @@ function Mensagens() {
               </div>
             );
           })}
-        <div style={{ textAlign: "right", fontSize: 11.5, color: "var(--ink-3)" }}><b>{grupos.reduce((s, g) => s + g.itens.length, 0)}</b> de {total}</div>
+        <div style={{ textAlign: "right", fontSize: 12, color: "var(--ink-3)" }}><b>{grupos.reduce((s, g) => s + g.itens.length, 0)}</b> de {total}</div>
       </div>
       {dlgMsg && <MensagemModal msg={dlgMsg === "nova" ? null : dlgMsg} cats={cats} onClose={() => { setDlgMsg(null); carregar(); }} />}
       {dlgCat && <CategoriaModal cat={dlgCat === "nova" ? null : dlgCat} total={cats.length} onClose={() => { setDlgCat(null); carregar(); }} />}
@@ -382,7 +382,7 @@ function MensagemModal({ msg, cats, onClose }: { msg: MsgRapida | null; cats: Ms
             {VARIAVEIS.map(v => <button type="button" key={v} onClick={() => setTexto(t => t + v)} style={{ ...chip(false, "var(--navy)"), fontFamily: "ui-monospace, monospace", color: "var(--navy)" }}>{v}</button>)}
           </div>
           {coord && (
-            <label style={{ display: "flex", gap: 8, fontSize: 12.5, color: "var(--ink-2)", cursor: "pointer", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 8, padding: 10 }}>
+            <label style={{ display: "flex", gap: 8, fontSize: 13, color: "var(--ink-2)", cursor: "pointer", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 8, padding: 10 }}>
               <input type="checkbox" checked={equipe} onChange={e => setEquipe(e.target.checked)} /> Compartilhar com a revenda (todos os consultores veem e usam)
             </label>
           )}
@@ -436,7 +436,7 @@ function CategoriaModal({ cat, total, onClose }: { cat: MsgCategoria | null; tot
             </div>
           </Field>
           {coord && (
-            <label style={{ display: "flex", gap: 8, fontSize: 12.5, color: "var(--ink-2)", cursor: "pointer" }}>
+            <label style={{ display: "flex", gap: 8, fontSize: 13, color: "var(--ink-2)", cursor: "pointer" }}>
               <input type="checkbox" checked={equipe} onChange={e => setEquipe(e.target.checked)} /> Categoria da revenda (aparece para todo o time)
             </label>
           )}
@@ -475,7 +475,7 @@ function Pastas() {
     <div style={{ padding: 18 }}>
       <div style={{ maxWidth: 620, margin: "0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ flex: 1, fontSize: 12.5, color: "var(--ink-3)" }}>As pastas organizam as conversas no WhatsApp (chips no topo da extensão). A ordem aqui é a ordem lá.</div>
+          <div style={{ flex: 1, fontSize: 13, color: "var(--ink-3)" }}>As pastas organizam as conversas no WhatsApp (chips no topo da extensão). A ordem aqui é a ordem lá.</div>
           <Btn size="sm" variant="primary" icon={<Ic.Plus size={12} />} onClick={() => setEditando("nova")}>Nova pasta</Btn>
         </div>
         <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden" }}>
@@ -486,7 +486,7 @@ function Pastas() {
                 <span style={{ width: 12, height: 12, borderRadius: 99, background: p.cor, flexShrink: 0 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 600 }}>{p.nome}</div>
-                  <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{contagem(p.id)} conversa(s)</div>
+                  <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{contagem(p.id)} conversa(s)</div>
                 </div>
                 <button disabled={i === 0} onClick={() => mover(i, -1)} title="Subir" style={{ ...xBtn, opacity: i === 0 ? 0.3 : 1 }}><Ic.ArrowUp size={13} /></button>
                 <button disabled={i === pastas.length - 1} onClick={() => mover(i, 1)} title="Descer" style={{ ...xBtn, opacity: i === pastas.length - 1 ? 0.3 : 1 }}><Ic.ArrowDown size={13} /></button>
@@ -568,7 +568,7 @@ function Usuarios() {
   return (
     <div style={{ padding: 18 }}>
       <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
-        <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+        <div style={{ fontSize: 13, color: "var(--ink-3)" }}>
           Quem faz parte da revenda usa a extensão com o próprio login do Advox. Para adicionar alguém, convide pela tela <b>Meu time</b>.
         </div>
         <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden" }}>
@@ -580,12 +580,12 @@ function Usuarios() {
                   <Avatar name={m.nome} size={30} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 600 }}>{m.nome}</div>
-                    <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{m.email}</div>
+                    <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{m.email}</div>
                   </div>
-                  <span style={{ fontSize: 11, color: "var(--ink-3)" }}>{rotuloPapel(m.papel)}{m.status !== "ativo" ? ` · ${m.status}` : ""}</span>
-                  <span style={{ minWidth: 150, textAlign: "right", fontSize: 11.5 }}>
+                  <span style={{ fontSize: 12, color: "var(--ink-3)" }}>{rotuloPapel(m.papel)}{m.status !== "ativo" ? ` · ${m.status}` : ""}</span>
+                  <span style={{ minWidth: 150, textAlign: "right", fontSize: 12 }}>
                     {u ? <span style={{ color: "var(--green)", fontWeight: 600 }}>● usa a extensão · {u.contatos} contatos</span> : <span style={{ color: "var(--ink-4)" }}>ainda não usou a extensão</span>}
-                    {u?.ultimo && <span style={{ display: "block", color: "var(--ink-4)", fontSize: 10.5 }}>último em {new Date(u.ultimo).toLocaleDateString("pt-BR")}</span>}
+                    {u?.ultimo && <span style={{ display: "block", color: "var(--ink-4)", fontSize: 12 }}>último em {new Date(u.ultimo).toLocaleDateString("pt-BR")}</span>}
                   </span>
                 </div>
               );
@@ -637,7 +637,7 @@ function Instalar() {
             <span style={{ ...iconeHead, width: 40, height: 40, borderRadius: 10, background: "linear-gradient(135deg, var(--navy), var(--gold))" }}><Ic.Whats size={19} /></span>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 15, fontWeight: 700 }}>Extensão AdvoxChat para o Chrome</div>
-              <div style={{ fontSize: 12.5, color: "var(--ink-3)", marginTop: 3 }}>
+              <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 3 }}>
                 Roda dentro do WhatsApp Web: pastas, mensagens rápidas, ficha do lead, atividades e indicação ao jurídico.
                 {versao && <> Versão atual: <b>{versao}</b>.</>}
               </div>
@@ -652,7 +652,7 @@ function Instalar() {
           <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
             {PASSOS.map((p, i) => (
               <li key={i} style={{ display: "flex", gap: 10, fontSize: 13, color: "var(--ink-2)" }}>
-                <span style={{ width: 20, height: 20, flexShrink: 0, borderRadius: 99, background: "var(--navy-soft)", color: "var(--navy)", fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>{p}
+                <span style={{ width: 20, height: 20, flexShrink: 0, borderRadius: 99, background: "var(--navy-soft)", color: "var(--navy)", fontSize: 12, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>{p}
               </li>
             ))}
           </ol>
@@ -660,7 +660,7 @@ function Instalar() {
             Login único: use a <b>mesma conta do Advox</b>. A extensão não tem cadastro separado. Pela extensão, o botão <b>Painel AdvoxChat</b> abre esta tela já logado.
             Enquanto a extensão não estiver na Chrome Web Store, a atualização é manual (baixar de novo e clicar em ↻ em chrome://extensions).
           </div>
-          {cfg?.notas && <div style={{ marginTop: 10, fontSize: 12.5, color: "var(--ink-2)", whiteSpace: "pre-wrap" }}><b>Novidades:</b> {cfg.notas}</div>}
+          {cfg?.notas && <div style={{ marginTop: 10, fontSize: 13, color: "var(--ink-2)", whiteSpace: "pre-wrap" }}><b>Novidades:</b> {cfg.notas}</div>}
         </div>
         {admin && (
           <div style={card}>
@@ -687,6 +687,6 @@ function Instalar() {
 }
 
 const card: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 12, padding: 18, boxShadow: "var(--shadow-sm)" };
-const th: React.CSSProperties = { padding: "9px 12px", fontSize: 13.5, fontWeight: 600, color: "var(--ink-3)", whiteSpace: "nowrap" };
+const th: React.CSSProperties = { padding: "9px 12px", fontSize: 14, fontWeight: 600, color: "var(--ink-3)", whiteSpace: "nowrap" };
 const td: React.CSSProperties = { padding: "9px 12px" };
 const selectCls: React.CSSProperties = { border: "1px solid var(--line)", borderRadius: 8, padding: "6px 8px", fontSize: 12, background: "var(--surface)", color: "var(--ink-2)", fontFamily: "inherit" };

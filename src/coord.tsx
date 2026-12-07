@@ -111,7 +111,7 @@ export function CoordDashboard({ onOpenLead, onIr }: { onOpenLead: (l: UiLead) =
   if (semPosVenda) pendencias.push({ texto: `${semPosVenda} ${semPosVenda === 1 ? "venda fechada sem" : "vendas fechadas sem"} acompanhamento de pós-venda`, tom: "var(--ink-4)", acao: { rotulo: "Ver pós-venda", rota: "posvenda" } });
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1240 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1440 }}>
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 28, fontWeight: 600 }}>{revendaNome ?? "Sua revenda"}</h1>
@@ -250,7 +250,7 @@ export function CoordLeads({ onOpenLead, focusRep, onClearFocus }: {
         background: "var(--surface)", border: "1px solid var(--line)",
         borderRadius: 6,
       }}>
-        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2 }}>
+        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 6, padding: 2 }}>
           {([["kanban", <Ic.Kanban size={13} />, "Kanban"], ["lista", <Ic.List size={13} />, "Lista"]] as const).map(([id, ic, l]) => (
             <button key={id} onClick={() => setView(id as "kanban" | "lista")} style={{
               display: "inline-flex", alignItems: "center", gap: 6,
@@ -264,10 +264,10 @@ export function CoordLeads({ onOpenLead, focusRep, onClearFocus }: {
           ))}
         </div>
         <Input icon={<Ic.Search size={13} />} placeholder="Buscar empresa, contato…" value={filter} onChange={e=>setFilter(e.target.value)} style={{ minWidth: 280 }} />
-        <div style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2, flexWrap: "wrap" }}>
+        <div style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 6, padding: 2, flexWrap: "wrap" }}>
           {["Todos", ...reps].map(r => (
             <button key={r} onClick={() => setSelectedRep(r)} title={r} style={{
-              padding: "4px 9px", fontSize: 11.5, fontWeight: 500, border: 0,
+              padding: "4px 9px", fontSize: 12, fontWeight: 500, border: 0,
               background: selectedRep === r ? "var(--surface)" : "transparent",
               color: selectedRep === r ? "var(--ink)" : "var(--ink-3)",
               borderRadius: 4, cursor: "pointer",
@@ -315,7 +315,7 @@ export function CoordCasos({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) 
         ) : all.length === 0 ? (
           <Empty icon={<Ic.Scale size={20} />} title="Nenhum caso ainda" hint="Quando alguém do time usar Desbloquear cliente num lead, o caso aparece aqui." />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
                 {["Cliente", "Etapa", "Advogado", "Multa", ""].map(h => (
@@ -331,7 +331,7 @@ export function CoordCasos({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) 
                     onMouseEnter={e=>e.currentTarget.style.background="var(--hover)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
                     <td style={{ padding: "10px 12px" }}>
                       <div style={{ fontWeight: 500 }}>{c.lead?.empresa ?? "—"}</div>
-                      <div style={{ fontSize: 11, color: "var(--ink-3)" }}>{c.lead?.contato ?? ""}</div>
+                      <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{c.lead?.contato ?? ""}</div>
                     </td>
                     <td style={{ padding: "10px 12px" }}><StatusPill stage={c.status} pipeline={PIPELINE_JURIDICO_DB} size="sm" /></td>
                     <td style={{ padding: "10px 12px", color: "var(--ink-2)" }}>{c.advogado?.nome ?? "Aguardando"}</td>
@@ -371,7 +371,7 @@ export function CoordTarefas() {
         <div style={{ padding: 40, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>Carregando…</div>
       ) : (tarefas ?? []).length === 0 ? (
         <Section title="Nada por aqui">
-          <div style={{ padding: 20, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>
+          <div style={{ padding: 20, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>
             Nenhuma tarefa do time ainda.
           </div>
         </Section>
@@ -383,7 +383,7 @@ export function CoordTarefas() {
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 6, height: 6, borderRadius: 99, background: g.color }} />
               {g.label}
-              <span style={{ fontSize: 11, color: "var(--ink-4)" }}>{items.length}</span>
+              <span style={{ fontSize: 12, color: "var(--ink-4)" }}>{items.length}</span>
             </span>
           } noPad>
             <div>{items.map(t => <TarefaRowLive key={t.id} t={t} />)}</div>

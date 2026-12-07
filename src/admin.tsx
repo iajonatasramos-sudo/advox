@@ -144,13 +144,13 @@ export function AdminDashboard() {
   const carregando = leads === null || casos === null;
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
       <header style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 28, fontWeight: 600 }}>Visão geral</h1>
           <div style={{ fontSize: 14, color: "var(--ink-3)", marginTop: 2 }}>Escritório e revendas parceiras</div>
         </div>
-        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2 }}>
+        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 6, padding: 2 }}>
           {[["hoje","Hoje"],["semana","Semana"],["mes","Mês"]].map(([id, l]) => (
             <button key={id} onClick={() => setPeriodo(id)} style={{
               padding: "5px 11px", fontSize: 12, fontWeight: 500, border: 0,
@@ -176,7 +176,7 @@ export function AdminDashboard() {
         </Section>
         <Section title="Casos por semana" subtitle="Últimas 12 semanas">
           <EvolucaoReal casos={casos ?? []} />
-          <div style={{ marginTop: 8, fontSize: 11, color: "var(--ink-4)" }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: "var(--ink-4)" }}>
             Tempo médio até liberação: <strong style={{ color: "var(--ink-2)" }}>{fmtDuracao(stats.tempoMedio)}</strong>
           </div>
         </Section>
@@ -197,7 +197,7 @@ export function AdminDashboard() {
       <div className="grid-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         <Section title="Cadastros para aprovar" noPad>
           {pendentes === null ? (
-            <div style={{ padding: 16, fontSize: 12.5, color: "var(--ink-3)" }}>Carregando…</div>
+            <div style={{ padding: 16, fontSize: 13, color: "var(--ink-3)" }}>Carregando…</div>
           ) : pendentes.length === 0 ? (
             <Empty icon={<Ic.Check size={18} />} title="Nenhum cadastro esperando aprovação" />
           ) : (
@@ -205,12 +205,12 @@ export function AdminDashboard() {
               <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", borderBottom: "1px solid var(--line)" }}>
                 <Avatar name={p.nome} size={32} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 12.5, fontWeight: 500 }}>{p.nome} <span style={{ color: "var(--ink-4)", fontWeight: 400 }}>· {p.papel}</span></div>
-                  <div style={{ fontSize: 11.5, color: "var(--ink-3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  <div style={{ fontSize: 13, fontWeight: 500 }}>{p.nome} <span style={{ color: "var(--ink-4)", fontWeight: 400 }}>· {p.papel}</span></div>
+                  <div style={{ fontSize: 12, color: "var(--ink-3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {p.revenda?.nome || "Sem revenda"}{p.uf ? ` · ${p.cidade ?? "—"}/${p.uf}` : ""} · {p.email}
                   </div>
                 </div>
-                <span style={{ fontSize: 11, color: "var(--ink-4)", whiteSpace: "nowrap" }}>{FMT_DATE(p.created_at)}</span>
+                <span style={{ fontSize: 12, color: "var(--ink-4)", whiteSpace: "nowrap" }}>{FMT_DATE(p.created_at)}</span>
                 <Btn variant="primary" size="sm" icon={<Ic.Check size={12} />} disabled={busyApprove === p.id} onClick={() => aprovar(p.id)}>Aprovar</Btn>
                 <Btn variant="danger" size="sm" icon={<Ic.X size={12} />} disabled={busyApprove === p.id} onClick={() => recusar(p.id)}>Recusar</Btn>
               </div>
@@ -219,7 +219,7 @@ export function AdminDashboard() {
         </Section>
         <Section title="Últimas ações no sistema" noPad>
           {auditoria === null ? (
-            <div style={{ padding: 16, fontSize: 12.5, color: "var(--ink-3)" }}>Carregando…</div>
+            <div style={{ padding: 16, fontSize: 13, color: "var(--ink-3)" }}>Carregando…</div>
           ) : auditoria.length === 0 ? (
             <Empty icon={<Ic.Audit size={18} />} title="Nenhuma ação registrada ainda" />
           ) : (
@@ -233,7 +233,7 @@ export function AdminDashboard() {
                     <span style={{ color: "var(--ink-4)" }}>{a.entity_type}</span>
                   </div>
                 </div>
-                <span style={{ fontSize: 11, color: "var(--ink-4)", whiteSpace: "nowrap" }}>{FMT_DATE(a.created_at)}</span>
+                <span style={{ fontSize: 12, color: "var(--ink-4)", whiteSpace: "nowrap" }}>{FMT_DATE(a.created_at)}</span>
               </div>
             ))
           )}
@@ -263,11 +263,11 @@ function FunilReal({ casos }: { casos: UiCaso[] }) {
               <span style={{ width: 6, height: 6, borderRadius: 99, background: s.color }} />
               <span style={{ color: "var(--ink-2)" }}>{s.label}</span>
             </div>
-            <div style={{ height: 22, background: "var(--surface-3)", borderRadius: 3, border: "1px solid var(--line)", overflow: "hidden", position: "relative" }}>
+            <div style={{ height: 22, background: "var(--surface-3)", borderRadius: 4, border: "1px solid var(--line)", overflow: "hidden", position: "relative" }}>
               <div style={{ width: `${pct}%`, height: "100%", background: s.color, opacity: 0.85 }} />
             </div>
             <span className="mono" style={{ textAlign: "right", fontWeight: 500 }}>{s.v}</span>
-            <span style={{ fontSize: 11, color: i === 0 ? "var(--ink-4)" : (conv !== null && conv >= 80 ? "var(--green)" : "var(--ink-3)"), textAlign: "right" }} className="mono">
+            <span style={{ fontSize: 12, color: i === 0 ? "var(--ink-4)" : (conv !== null && conv >= 80 ? "var(--green)" : "var(--ink-3)"), textAlign: "right" }} className="mono">
               {i === 0 || conv === null ? "—" : `${conv}%`}
             </span>
           </div>
@@ -364,7 +364,7 @@ function HeatmapReal({ casos }: { casos: UiCaso[] }) {
   return (
     <>
       <BrazilHeatmap data={data} />
-      <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 14, fontSize: 11, color: "var(--ink-3)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 14, fontSize: 12, color: "var(--ink-3)" }}>
         <span>Menos</span>
         {[0,0.25,0.5,0.75,1].map(i => (
           <span key={i} style={{ width: 16, height: 12, borderRadius: 2, border: "1px solid var(--line)", background: i === 0 ? "var(--surface-3)" : `oklch(${0.95 - i * 0.55} ${0.04 + i * 0.08} 255)` }} />
@@ -381,15 +381,15 @@ function RankList({ items }: { items: RankItem[] }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       {items.map((it, i) => (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span className="mono" style={{ fontSize: 11, color: "var(--ink-4)", width: 14 }}>{i + 1}</span>
+          <span className="mono" style={{ fontSize: 12, color: "var(--ink-4)", width: 14 }}>{i + 1}</span>
           <Avatar name={it.avatar} size={26} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{it.titulo}</div>
-            <div style={{ fontSize: 11, color: "var(--ink-3)" }}>{it.sub}</div>
+            <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{it.titulo}</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{it.sub}</div>
           </div>
           <div style={{ textAlign: "right" }}>
             <div style={{ fontSize: 13, fontWeight: 600 }} className="mono">{it.valor}</div>
-            <div style={{ fontSize: 10.5, color: "var(--ink-4)" }}>{it.suffix}</div>
+            <div style={{ fontSize: 12, color: "var(--ink-4)" }}>{it.suffix}</div>
           </div>
         </div>
       ))}
@@ -457,7 +457,7 @@ export function AdminRepresentantes() {
   const ativosCount = all.filter(r => r.status === "ativo").length;
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
       <header style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Pessoas das revendas</h1>
@@ -479,7 +479,7 @@ export function AdminRepresentantes() {
         border: "1px solid var(--line)", borderRadius: 6,
       }}>
         <Input icon={<Ic.Search size={13} />} placeholder="Buscar por nome, email, revenda, cidade" value={search} onChange={e=>setSearch(e.target.value)} style={{ minWidth: "min(320px, 100%)" }} />
-        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2 }}>
+        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 6, padding: 2 }}>
           {(["Todos","ativo","pendente","suspenso","recusado"] as const).map(s => (
             <button key={s} onClick={() => setF(s)} style={{
               padding: "4px 10px", fontSize: 12, fontWeight: 500, border: 0,
@@ -493,7 +493,7 @@ export function AdminRepresentantes() {
       </div>
 
       {error && (
-        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>
+        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>
           Erro ao carregar: {error}
         </div>
       )}
@@ -504,7 +504,7 @@ export function AdminRepresentantes() {
         ) : visible.length === 0 ? (
           <Empty icon={<Ic.Users size={20} />} title={f === "Todos" && !search ? "Ninguém cadastrado ainda" : "Ninguém para esse filtro"} hint={f === "Todos" && !search ? "Eles aparecem aqui após se cadastrarem pelo app." : "Tente outro filtro ou busca."} />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
                 {["Pessoa", "Função", "Email", "Revenda", "Local", "Status", "Desde", ""].map(h => (
@@ -626,7 +626,7 @@ export function AdminRevendas() {
   );
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
       <header style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Revendas</h1>
@@ -645,7 +645,7 @@ export function AdminRevendas() {
       </div>
 
       {error && (
-        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>
+        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -661,7 +661,7 @@ export function AdminRevendas() {
             action={<Btn variant="primary" size="sm" icon={<Ic.Plus size={12} />} onClick={() => setShowNew(true)}>Nova empresa</Btn>}
           />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
                 {["Revenda", "Empresa", "Proprietário", "Status", "Desde", ""].map(h => (
@@ -675,7 +675,7 @@ export function AdminRevendas() {
                   <td style={{ padding: "10px 12px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{
-                        width: 28, height: 28, borderRadius: 5,
+                        width: 28, height: 28, borderRadius: 6,
                         background: r.cor_primaria || "var(--surface-3)",
                         display: "inline-flex", alignItems: "center", justifyContent: "center",
                         color: r.cor_primaria ? "white" : "var(--ink-3)",
@@ -688,8 +688,8 @@ export function AdminRevendas() {
                         )}
                       </span>
                       <div>
-                        <div style={{ fontWeight: 500 }}>{r.nome}{r.sede && <span style={{ marginLeft: 6, fontSize: 10.5, color: "var(--gold-2)", fontWeight: 600 }}>SEDE</span>}</div>
-                        <div style={{ fontSize: 11, color: "var(--ink-4)" }} className="mono">{r.cnpj ?? "sem CNPJ"}</div>
+                        <div style={{ fontWeight: 500 }}>{r.nome}{r.sede && <span style={{ marginLeft: 6, fontSize: 12, color: "var(--gold-2)", fontWeight: 600 }}>SEDE</span>}</div>
+                        <div style={{ fontSize: 12, color: "var(--ink-4)" }} className="mono">{r.cnpj ?? "sem CNPJ"}</div>
                       </div>
                     </div>
                   </td>
@@ -697,8 +697,8 @@ export function AdminRevendas() {
                   <td style={{ padding: "10px 12px" }}>
                     {r.empresa?.proprietario ? (
                       <div>
-                        <div style={{ fontSize: 12.5, color: "var(--ink)" }}>{r.empresa.proprietario.nome}</div>
-                        <div style={{ fontSize: 11, color: "var(--ink-4)" }}>{r.empresa.proprietario.email}</div>
+                        <div style={{ fontSize: 13, color: "var(--ink)" }}>{r.empresa.proprietario.nome}</div>
+                        <div style={{ fontSize: 12, color: "var(--ink-4)" }}>{r.empresa.proprietario.email}</div>
                       </div>
                     ) : (
                       <span style={{ color: "var(--ink-4)", fontStyle: "italic" }}>Sem proprietário. Convide em Pessoas.</span>
@@ -769,12 +769,12 @@ function NovaRevendaModal({ onClose }: { onClose: () => void }) {
         display: "flex", flexDirection: "column", overflow: "hidden",
       }}>
         <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 28, height: 28, borderRadius: 5, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 28, height: 28, borderRadius: 6, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
             <Ic.Building size={15} />
           </span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 14, fontWeight: 600 }}>Nova empresa</div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>Já nasce com a revenda sede. Depois convide o proprietário em Pessoas.</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>Já nasce com a revenda sede. Depois convide o proprietário em Pessoas.</div>
           </div>
           <button onClick={onClose} style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 }}>
             <Ic.X size={16} />
@@ -783,7 +783,7 @@ function NovaRevendaModal({ onClose }: { onClose: () => void }) {
 
         <form onSubmit={submit} style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
           {err && (
-            <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5 }}>
+            <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>
               {err}
             </div>
           )}
@@ -857,7 +857,7 @@ export function AdminAdvogados() {
   const pendentes = all.filter(a => a.status === "pendente").length;
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
       <header style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Advogados</h1>
@@ -873,7 +873,7 @@ export function AdminAdvogados() {
       {showInvite && <ConvidarModal open={showInvite} onClose={() => setShowInvite(false)} papelFixo="advogado" revendaIdFixa={null} titulo="Convidar Advogado" />}
 
       {error && (
-        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>
+        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -902,10 +902,10 @@ export function AdminAdvogados() {
                 <Avatar name={a.nome} size={44} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, fontWeight: 600 }}>{a.nome}</div>
-                  <div style={{ fontSize: 11.5, color: "var(--ink-3)" }} className="mono">
+                  <div style={{ fontSize: 12, color: "var(--ink-3)" }} className="mono">
                     {a.oab ?? "OAB não informada"}{a.uf ? ` · ${a.uf}` : ""}
                   </div>
-                  <div style={{ fontSize: 11, color: "var(--ink-4)", marginTop: 2 }}>{a.email}</div>
+                  <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 2 }}>{a.email}</div>
                 </div>
                 <Badge dotColor={STATUS_COLOR[a.status]}>{STATUS_LABEL[a.status]}</Badge>
               </div>
@@ -916,7 +916,7 @@ export function AdminAdvogados() {
                 <Stat label="Resolvidos no mês" v="—" />
                 <Stat label="Tempo médio" v="—" />
               </div>
-              <div style={{ fontSize: 10.5, color: "var(--ink-4)", marginTop: -6 }}>
+              <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: -6 }}>
                 Estatísticas reais virão quando casos forem migrados.
               </div>
 
@@ -944,8 +944,8 @@ export function AdminAdvogados() {
 
 function Stat({ label, v }: { label: string; v: number | string }) {
   return (
-    <div style={{ background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 5, padding: "8px 10px" }}>
-      <div style={{ fontSize: 13.5, color: "var(--ink-3)" }}>{label}</div>
+    <div style={{ background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "8px 10px" }}>
+      <div style={{ fontSize: 14, color: "var(--ink-3)" }}>{label}</div>
       <div style={{ fontSize: 17, fontWeight: 600, marginTop: 2 }} className="mono">{v}</div>
     </div>
   );
@@ -964,7 +964,7 @@ export function AdminAuditoria() {
   );
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
       <header style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Auditoria</h1>
@@ -983,7 +983,7 @@ export function AdminAuditoria() {
         </div>
       </header>
 
-      {error && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>{error}</div>}
+      {error && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>{error}</div>}
 
       <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 6, overflow: "hidden" }}>
         {items === null ? (
@@ -997,23 +997,23 @@ export function AdminAuditoria() {
               <div onClick={() => setOpen(isOpen ? null : a.id)} className="audit-row" style={{
                 display: "grid", gridTemplateColumns: "100px 200px 1fr 160px 16px", gap: 12,
                 padding: "11px 14px",
-                alignItems: "center", fontSize: 12.5, cursor: "pointer",
+                alignItems: "center", fontSize: 13, cursor: "pointer",
               }}
                 onMouseEnter={e=>e.currentTarget.style.background="var(--hover)"}
                 onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
-                <span className="mono" style={{ color: "var(--ink-4)", fontSize: 11 }}>{a.id.slice(0, 8)}</span>
+                <span className="mono" style={{ color: "var(--ink-4)", fontSize: 12 }}>{a.id.slice(0, 8)}</span>
                 <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
                   <Avatar name={a.actor?.nome ?? "Sistema"} size={22} />
                   <div>
                     <div style={{ fontSize: 12, fontWeight: 500 }}>{a.actor?.nome ?? "Sistema"}</div>
-                    <div style={{ fontSize: 10.5, color: "var(--ink-4)" }}>{a.actor?.papel ?? "—"}</div>
+                    <div style={{ fontSize: 12, color: "var(--ink-4)" }}>{a.actor?.papel ?? "—"}</div>
                   </div>
                 </div>
                 <div>
                   <span style={{ color: "var(--ink-2)" }}>{a.action}</span>{" "}
                   <span style={{ color: "var(--ink)" }} className="mono">{a.entity_id?.slice(0, 8) ?? "—"}</span>
                 </div>
-                <span style={{ fontSize: 11, color: "var(--ink-3)", textAlign: "right" }} className="mono">{new Date(a.created_at).toLocaleString("pt-BR")}</span>
+                <span style={{ fontSize: 12, color: "var(--ink-3)", textAlign: "right" }} className="mono">{new Date(a.created_at).toLocaleString("pt-BR")}</span>
                 <span style={{ color: "var(--ink-4)", transform: `rotate(${isOpen ? 90 : 0}deg)`, transition: "transform 120ms" }}>
                   <Ic.Chevron size={13} />
                 </span>
@@ -1021,7 +1021,7 @@ export function AdminAuditoria() {
               {isOpen && (
                 <div style={{ padding: "12px 14px 16px 124px", background: "var(--surface-2)", borderTop: "1px solid var(--line)" }}>
                   <div style={{ fontSize: 13, color: "var(--ink-3)", marginBottom: 6, fontWeight: 500 }}>Detalhes</div>
-                  <pre className="mono" style={{ margin: 0, fontSize: 11.5, color: "var(--ink-2)", whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{JSON.stringify(a.details ?? {}, null, 2)}</pre>
+                  <pre className="mono" style={{ margin: 0, fontSize: 12, color: "var(--ink-2)", whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{JSON.stringify(a.details ?? {}, null, 2)}</pre>
                 </div>
               )}
             </div>
@@ -1048,7 +1048,7 @@ export function AdminTodosLeads({ onOpenLead }: { onOpenLead: (l: UiLead) => voi
         <Input icon={<Ic.Search size={13} />} placeholder="Buscar lead" value={search} onChange={e=>setSearch(e.target.value)} style={{ minWidth: "min(320px, 100%)" }} />
         <Btn variant="ghost" size="sm" icon={<Ic.Download size={13} />} style={{ marginLeft: "auto" }}>Exportar</Btn>
       </div>
-      {error && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>{error}</div>}
+      {error && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>{error}</div>}
       <RepLista filter={search} onOpenLead={onOpenLead} leads={leads} />
     </div>
   );
@@ -1086,24 +1086,24 @@ function ReatribuirModal({ caso, onClose }: { caso: UiCaso; onClose: () => void 
         borderRadius: 8, boxShadow: "var(--shadow-lg)",
       }}>
         <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 28, height: 28, borderRadius: 5, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 28, height: 28, borderRadius: 6, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
             <Ic.Pipeline size={15} />
           </span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 14, fontWeight: 600 }}>Reatribuir advogado</div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{caso.lead?.empresa ?? "Cliente sem nome"}</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{caso.lead?.empresa ?? "Cliente sem nome"}</div>
           </div>
           <button onClick={onClose} style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 }}>
             <Ic.X size={16} />
           </button>
         </div>
         <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
-          {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5 }}>{err}</div>}
+          {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{err}</div>}
           <Field label="Advogado responsável">
             <div style={{ position: "relative" }}>
               <select value={selectedId} onChange={e=>setSelectedId(e.target.value)} style={{
                 width: "100%", padding: "8px 28px 8px 10px",
-                border: "1px solid var(--line-2)", borderRadius: 5,
+                border: "1px solid var(--line-2)", borderRadius: 6,
                 background: "var(--surface)", fontSize: 13, color: "var(--ink)", appearance: "none", cursor: "pointer",
               }}>
                 <option value="">Sem advogado atribuído</option>
@@ -1142,7 +1142,7 @@ export function AdminTodosCasos({ onOpenCaso }: { onOpenCaso: (c: UiCaso) => voi
         ) : casos.length === 0 ? (
           <Empty icon={<Ic.Scale size={20} />} title="Nenhum caso jurídico ainda" hint="Quando um consultor usar Desbloquear cliente, o caso aparece aqui." />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
                 {["Cliente", "Advogado", "Etapa", "Multa", "Dias", ""].map(h => (
@@ -1156,7 +1156,7 @@ export function AdminTodosCasos({ onOpenCaso }: { onOpenCaso: (c: UiCaso) => voi
                   onMouseEnter={e=>e.currentTarget.style.background="var(--hover)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
                   <td style={{ padding: "10px 12px", cursor: "pointer" }} onClick={() => onOpenCaso(c)}>
                     <div style={{ fontWeight: 500 }}>{c.lead?.empresa ?? "—"}</div>
-                    <div style={{ fontSize: 11, color: "var(--ink-3)" }}>{c.lead?.contato ?? ""}{c.lead?.uf ? ` · ${c.lead.uf}` : ""}</div>
+                    <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{c.lead?.contato ?? ""}{c.lead?.uf ? ` · ${c.lead.uf}` : ""}</div>
                   </td>
                   <td style={{ padding: "10px 12px" }}>{c.advogado?.nome ?? <span style={{ color: "var(--ink-4)", fontStyle: "italic" }}>Aguardando atribuição</span>}</td>
                   <td style={{ padding: "10px 12px", cursor: "pointer" }} onClick={() => onOpenCaso(c)}><StatusPill stage={c.status} pipeline={PIPELINE_JURIDICO} size="sm" /></td>
@@ -1200,11 +1200,11 @@ export function AdminConfig() {
             <button key={id} onClick={() => setSub(id)} style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "8px 10px",
-              fontSize: 12.5, fontWeight: 500,
+              fontSize: 13, fontWeight: 500,
               background: sub === id ? "var(--surface)" : "transparent",
               border: sub === id ? "1px solid var(--line-2)" : "1px solid transparent",
               color: sub === id ? "var(--ink)" : "var(--ink-2)",
-              textAlign: "left", cursor: "pointer", borderRadius: 5,
+              textAlign: "left", cursor: "pointer", borderRadius: 6,
             }}>{ic}{l}</button>
           ))}
         </nav>
@@ -1218,8 +1218,8 @@ export function AdminConfig() {
                 <Field label="OAB do escritório"><Input full value="OAB/SP 12.044" onChange={()=>{}} /></Field>
                 <Field label="Email de contato"><Input full value="contato@advox.adv.br" onChange={()=>{}} /></Field>
                 <Field label="WhatsApp"><Input full value="(11) 99001-0001" onChange={()=>{}} /></Field>
-                <Field label="Logo"><div style={{ padding: "12px 14px", border: "1px dashed var(--line-2)", borderRadius: 5, color: "var(--ink-3)", fontSize: 12 }}>Solte arquivo .svg ou .png aqui · 240×60px</div></Field>
-                <Field label="Cor primária"><div style={{ display: "flex", gap: 6 }}>{["var(--navy)","oklch(0.30 0.05 250)","oklch(0.25 0.07 280)","oklch(0.32 0.06 200)"].map((c,i)=> <span key={i} style={{ width: 28, height: 28, borderRadius: 5, background: c, border: `1px solid ${i===0?"var(--ink)":"var(--line)"}` }} />)}</div></Field>
+                <Field label="Logo"><div style={{ padding: "12px 14px", border: "1px dashed var(--line-2)", borderRadius: 6, color: "var(--ink-3)", fontSize: 12 }}>Solte arquivo .svg ou .png aqui · 240×60px</div></Field>
+                <Field label="Cor primária"><div style={{ display: "flex", gap: 6 }}>{["var(--navy)","oklch(0.30 0.05 250)","oklch(0.25 0.07 280)","oklch(0.32 0.06 200)"].map((c,i)=> <span key={i} style={{ width: 28, height: 28, borderRadius: 6, background: c, border: `1px solid ${i===0?"var(--ink)":"var(--line)"}` }} />)}</div></Field>
               </div>
             </Section>
           )}
@@ -1244,9 +1244,9 @@ export function AdminConfig() {
                   "Tarefa vencendo",
                   "Recuperação de senha",
                 ].map(n => (
-                  <div key={n} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", border: "1px solid var(--line)", borderRadius: 5 }}>
+                  <div key={n} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", border: "1px solid var(--line)", borderRadius: 6 }}>
                     <Ic.Mail size={14} color="var(--ink-3)" />
-                    <span style={{ flex: 1, fontSize: 12.5 }}>{n}</span>
+                    <span style={{ flex: 1, fontSize: 13 }}>{n}</span>
                     <Btn variant="ghost" size="sm" icon={<Ic.Edit size={12} />}>Editar</Btn>
                   </div>
                 ))}
@@ -1260,12 +1260,12 @@ export function AdminConfig() {
                   { url: "https://hooks.zapier.com/hooks/catch/881234/abc", events: "lead.created, caso.liberado", logs: "200 OK · 2 min" },
                   { url: "https://crm.example.com/api/advox-webhook", events: "caso.* (todos)", logs: "200 OK · 1h" },
                 ].map((w, i) => (
-                  <div key={i} style={{ padding: "11px 14px", border: "1px solid var(--line)", borderRadius: 5 }}>
+                  <div key={i} style={{ padding: "11px 14px", border: "1px solid var(--line)", borderRadius: 6 }}>
                     <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                      <span className="mono" style={{ fontSize: 11.5, color: "var(--ink-2)" }}>{w.url}</span>
+                      <span className="mono" style={{ fontSize: 12, color: "var(--ink-2)" }}>{w.url}</span>
                       <Badge dotColor="var(--green)">Ativo</Badge>
                     </div>
-                    <div style={{ fontSize: 11, color: "var(--ink-3)", marginTop: 4 }}>Eventos: {w.events} · Última entrega: {w.logs}</div>
+                    <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 4 }}>Eventos: {w.events} · Última entrega: {w.logs}</div>
                   </div>
                 ))}
                 <Btn variant="soft" size="sm" icon={<Ic.Plus size={12} />} style={{ alignSelf: "flex-start" }}>Novo webhook</Btn>
@@ -1274,7 +1274,7 @@ export function AdminConfig() {
           )}
           {sub === "perms" && (
             <Section title="Permissões">
-              <p style={{ margin: 0, fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
                 Os perfis padrão (Representante, Advogado, Admin) já cobrem os acessos previstos no fluxo.
                 Para permissões diferentes destas, fale com o suporte
                 caso precise habilitar exceções específicas.
@@ -1295,15 +1295,15 @@ function PipelineEditor({ pipeline }: { pipeline: Stage[] }) {
           display: "grid", gridTemplateColumns: "30px 1fr 200px 70px 70px",
           alignItems: "center", gap: 10,
           padding: "10px 12px",
-          background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 5,
+          background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 6,
         }}>
           <span style={{ cursor: "grab", color: "var(--ink-4)", textAlign: "center" }}>⋮⋮</span>
           <Input full value={s.label} onChange={()=>{}} />
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 16, height: 16, borderRadius: 3, background: s.color }} />
-            <span className="mono" style={{ fontSize: 11, color: "var(--ink-3)" }}>{s.color}</span>
+            <span style={{ width: 16, height: 16, borderRadius: 4, background: s.color }} />
+            <span className="mono" style={{ fontSize: 12, color: "var(--ink-3)" }}>{s.color}</span>
           </span>
-          <span className="mono" style={{ fontSize: 11, color: "var(--ink-4)", textAlign: "center" }}>#{i + 1}</span>
+          <span className="mono" style={{ fontSize: 12, color: "var(--ink-4)", textAlign: "center" }}>#{i + 1}</span>
           <button style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", justifySelf: "end" }}>
             <Ic.Trash size={13} />
           </button>

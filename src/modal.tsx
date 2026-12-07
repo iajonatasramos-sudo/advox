@@ -36,7 +36,7 @@ function SummaryRow({ label, value, last }: { label: string; value: React.ReactN
       display: "grid", gridTemplateColumns: "160px 1fr",
       padding: "10px 14px",
       borderBottom: last ? 0 : "1px solid var(--line)",
-      fontSize: 12.5,
+      fontSize: 13,
     }}>
       <div style={{ color: "var(--ink-3)" }}>{label}</div>
       <div style={{ color: "var(--ink)", fontWeight: 500 }}>{value}</div>
@@ -166,7 +166,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
               <Field label="Selecione um lead existente">
                 <Input full icon={<Ic.Search size={13} />} placeholder="Selecione o lead na lista abaixo" value="" onChange={()=>{}} />
               </Field>
-              <div style={{ marginTop: 10, border: "1px solid var(--line)", borderRadius: 5, maxHeight: 280, overflow: "auto" }}>
+              <div style={{ marginTop: 10, border: "1px solid var(--line)", borderRadius: 6, maxHeight: 280, overflow: "auto" }}>
                 {(leads ?? []).filter(l => !["travado","aguardando","fechado","perdido"].includes(l.status)).map(l => (
                   <div key={l.id}
                     onClick={() => setData(d => ({ ...d, leadId: l.id, empresa: l.empresa, nome: l.contato, doc: l.cnpj ?? "", uf: l.uf ?? "SP", operadora: l.operadora }))}
@@ -179,14 +179,14 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
                     <Avatar name={l.contato} size={28} />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 13, fontWeight: 500 }}>{l.empresa}</div>
-                      <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{l.contato} · <span className="mono">{l.cnpj ?? "—"}</span></div>
+                      <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{l.contato} · <span className="mono">{l.cnpj ?? "—"}</span></div>
                     </div>
                     <OperadoraTag op={l.operadora} />
                     <StatusPill stage={l.status} pipeline={PIPELINE_COMERCIAL_DB} size="sm" />
                   </div>
                 ))}
                 {(leads ?? []).length === 0 && (
-                  <div style={{ padding: 20, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>
+                  <div style={{ padding: 20, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>
                     Você não tem leads abertos. Use a opção "Cadastrar do zero".
                   </div>
                 )}
@@ -231,7 +231,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
           <div style={{ gridColumn: "1 / -1" }}>
             <Field label="Breve descrição" hint="Conte ao escritório o que aconteceu. Quanto mais claro, mais rápido.">
               <textarea value={data.desc} onChange={e=>setData({...data, desc:e.target.value})} placeholder="Cliente possui 14 linhas com a operadora, contrato renovou automaticamente em janeiro e a fidelidade venceu há 6 meses…"
-                style={{ width: "100%", minHeight: 90, padding: "8px 10px", border: "1px solid var(--line-2)", borderRadius: 5, fontSize: 13, lineHeight: 1.5, background: "var(--surface)", color: "var(--ink)", resize: "vertical", fontFamily: "inherit" }} />
+                style={{ width: "100%", minHeight: 90, padding: "8px 10px", border: "1px solid var(--line-2)", borderRadius: 6, fontSize: 13, lineHeight: 1.5, background: "var(--surface)", color: "var(--ink)", resize: "vertical", fontFamily: "inherit" }} />
             </Field>
           </div>
         </div>
@@ -243,7 +243,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
         : ((leads ?? []).find(l => l.id === data.leadId)?.empresa ?? "—");
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5 }}>{err}</div>}
+          {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{err}</div>}
           <div style={{ border: "1px solid var(--line)", borderRadius: 6, background: "var(--surface-2)" }}>
             <SummaryRow label="Cliente" value={empresaLabel} />
             <SummaryRow label="Localização" value={data.uf} />
@@ -258,7 +258,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
             background: data.autorizado ? "var(--gold-soft)" : "var(--surface)", cursor: "pointer",
           }}>
             <input type="checkbox" checked={data.autorizado} onChange={e=>setData({...data, autorizado:e.target.checked})} style={{ marginTop: 2 }} />
-            <span style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--ink)" }}>
+            <span style={{ fontSize: 13, lineHeight: 1.5, color: "var(--ink)" }}>
               Confirmo que <strong>o cliente autorizou expressamente</strong> o encaminhamento dos seus dados ao escritório de advocacia parceiro, para análise de cobranças abusivas. Estou ciente que os honorários, se houver contratação, são pagos pelo cliente final.
             </span>
           </label>
@@ -272,7 +272,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
             <Ic.CheckCircle size={26} />
           </div>
           <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--ink)", letterSpacing: "-0.01em" }}>Indicação enviada para o Advox</h2>
-          <p style={{ marginTop: 8, color: "var(--ink-2)", fontSize: 13.5, maxWidth: 480, marginInline: "auto", lineHeight: 1.55 }}>
+          <p style={{ marginTop: 8, color: "var(--ink-2)", fontSize: 14, maxWidth: 480, marginInline: "auto", lineHeight: 1.55 }}>
             O caso foi enviado ao escritório e o lead foi para a etapa <strong>Travado (Advox)</strong>.
           </p>
         </div>
@@ -294,12 +294,12 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
         display: "flex", flexDirection: "column", overflow: "hidden",
       }}>
         <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 28, height: 28, borderRadius: 5, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 28, height: 28, borderRadius: 6, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
             <Ic.Unlock size={15} />
           </span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 14, fontWeight: 600 }}>Desbloquear cliente</div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>Indicar para o time jurídico Advox</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>Indicar para o time jurídico Advox</div>
           </div>
           <button onClick={onClose} style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 }}>
             <Ic.X size={16} />
@@ -312,7 +312,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
               <React.Fragment key={s}>
                 <div style={{
                   display: "inline-flex", alignItems: "center", gap: 6,
-                  fontSize: 11.5,
+                  fontSize: 12,
                   color: step === i ? "var(--ink)" : (i < step ? "var(--ink-2)" : "var(--ink-4)"),
                   fontWeight: 500,
                 }}>
@@ -322,7 +322,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
                     background: step > i ? "var(--navy)" : (step === i ? "var(--navy)" : "transparent"),
                     color: step >= i ? "var(--navy-ink)" : "var(--ink-4)",
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 10, fontWeight: 600,
+                    fontSize: 12, fontWeight: 600,
                   }}>{i < step ? <Ic.Check size={10} /> : i + 1}</span>
                   {s}
                 </div>
@@ -339,7 +339,7 @@ export function ModalDesbloquear({ open, onClose }: { open: boolean; onClose: ()
           display: "flex", alignItems: "center", justifyContent: "space-between",
           background: "var(--surface-2)",
         }}>
-          <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>
+          <div style={{ fontSize: 12, color: "var(--ink-3)" }}>
             {step < 4 ? `Passo ${step + 1} de 4` : "Concluído"}
           </div>
           <div style={{ display: "flex", gap: 8 }}>

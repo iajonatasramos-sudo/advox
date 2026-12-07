@@ -4,7 +4,7 @@
 //   importação de planilha (CSV).
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Ic } from "./icons";
-import { Avatar, Btn, Empty, Field, Section, Select, Funil } from "./ui";
+import { Avatar, Btn, Empty, Field, Section, Select, Funil, FidelidadeBadge } from "./ui";
 import { useAuth } from "./auth";
 import { supabase } from "./lib/supabase";
 import type { Database, Operadora, PosVenda, Produto, TipoVenda } from "./lib/database.types";
@@ -117,9 +117,7 @@ export function RadarFidelidade({ onOpenLead, onDesbloquear }: { onOpenLead: (l:
           </span>
         </span>
       </button>
-      <span className="mono" style={{ fontSize: 14, fontWeight: 600, color: dias < 0 ? "var(--green)" : dias <= 7 ? "var(--rose)" : "var(--ink)", minWidth: 110 }}>
-        {dias < 0 ? `terminou há ${-dias} ${-dias === 1 ? "dia" : "dias"}` : dias === 0 ? "termina hoje" : `${dias} ${dias === 1 ? "dia" : "dias"}`}
-      </span>
+      <span style={{ minWidth: 190 }}><FidelidadeBadge fim={l.fim_fidelidade} sempre /></span>
       {l.status === "fechado"
         ? <Btn size="sm" variant="default" disabled={criando === l.id} onClick={() => iniciarRenovacao(l)}>Criar renovação</Btn>
         : <Btn size="sm" variant="ghost" onClick={() => onOpenLead(l)}>Abrir lead</Btn>}
@@ -127,7 +125,7 @@ export function RadarFidelidade({ onOpenLead, onDesbloquear }: { onOpenLead: (l:
   );
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
       <div>
         <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Fidelidade</h1>
         <div style={{ fontSize: 14, color: "var(--ink-3)", marginTop: 2 }}>
@@ -323,7 +321,7 @@ export function PosVendaTela({ onOpenLead }: { onOpenLead: (l: UiLead) => void }
   const semEtapa = fechados.filter(l => !l.pos_venda);
   const colunas = [{ id: "" as const, label: "Sem acompanhamento", cor: "var(--line-strong)" }, ...ETAPAS_POS_VENDA];
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
       <div>
         <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Pós-venda</h1>
         <div style={{ fontSize: 14, color: "var(--ink-3)", marginTop: 2 }}>
@@ -423,7 +421,7 @@ export function useMetas(mes: string) {
 }
 
 /** Resumo da meta do mês para o Painel (da pessoa ou, para gestores, do time). */
-export function MetaResumo({ leads, profileId }: { leads: UiLead[]; profileId?: string }) {
+export function MetaResumo({ leads, profileId, estilo }: { leads: UiLead[]; profileId?: string; estilo?: React.CSSProperties }) {
   const mes = primeiroDia();
   const { metas } = useMetas(mes);
   const minhas = (metas ?? []).filter(m => profileId ? m.profile_id === profileId : !!m.profile_id);
@@ -432,7 +430,7 @@ export function MetaResumo({ leads, profileId }: { leads: UiLead[]; profileId?: 
   const fechadoMes = leads.filter(l => l.status === "fechado" && noMes(l.fechado_em, mes) && (!profileId || l.rep_id === profileId))
     .reduce((s, l) => s + Number(l.valor || 0), 0);
   return (
-    <div style={{ minWidth: 220 }}>
+    <div style={{ minWidth: 220, ...estilo }}>
       <div style={{ fontSize: 14, color: "var(--ink-3)" }}>Meta do mês</div>
       <div className="titulo mono" style={{ fontSize: 22, fontWeight: 600 }}>{fmtBRL(fechadoMes)} <span style={{ fontSize: 15, color: "var(--ink-3)", fontWeight: 500 }}>de {fmtBRL(metaValor)}</span></div>
       <Barra atual={fechadoMes} meta={metaValor} />
@@ -503,7 +501,7 @@ export function MetasTela() {
   );
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Metas</h1>
@@ -591,7 +589,7 @@ export function ComissoesTela() {
   }
 
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1100 }}>
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Comissões</h1>
@@ -746,7 +744,7 @@ export function RelatoriosTela() {
   );
   const th = (h: string, i: number) => <th key={h} style={{ textAlign: i === 0 ? "left" : "right", padding: "9px 14px", fontWeight: 500, color: "var(--ink-3)", fontSize: 13 }}>{h}</th>;
   return (
-    <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1200 }}>
+    <div className="page-pad" style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1200 }}>
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <div>
           <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>Relatórios</h1>

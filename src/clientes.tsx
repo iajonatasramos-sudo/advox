@@ -113,7 +113,7 @@ export function Clientes({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 18px", flexWrap: "wrap", background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
         <div className="ring-focus" style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 10px", border: "1px solid var(--line)", background: "var(--surface)", borderRadius: 8, width: 260, maxWidth: "100%" }}>
           <Ic.Search size={13} color="var(--ink-4)" />
-          <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por empresa, contato, cidade ou telefone…" style={{ border: 0, outline: 0, background: "transparent", fontSize: 12.5, width: "100%", color: "var(--ink)" }} />
+          <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por empresa, contato, cidade ou telefone…" style={{ border: 0, outline: 0, background: "transparent", fontSize: 13, width: "100%", color: "var(--ink)" }} />
         </div>
         <Filtro valor={operadora} onChange={setOperadora} vazio="Todas operadoras" opcoes={OPERADORAS_LIST.map(o => [o, o])} />
         <Filtro valor={etapa} onChange={setEtapa} vazio="Todas etapas" opcoes={PIPELINE_COMERCIAL_DB.map(p => [p.id, p.label])} />
@@ -147,11 +147,11 @@ export function Clientes({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
           </div>
         ) : (
           <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 12, overflow: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
                 <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)", textAlign: "left" }}>
                   {["Empresa", "Contato", "Operadora", "Etapa", "Valor", "Fidelidade", ehCoord ? "Consultor" : "WhatsApp", "Criado"].map(h => (
-                    <th key={h} style={{ padding: "9px 12px", fontSize: 13.5, fontWeight: 600, color: "var(--ink-3)", whiteSpace: "nowrap" }}>{h}</th>
+                    <th key={h} style={{ padding: "9px 12px", fontSize: 14, fontWeight: 600, color: "var(--ink-3)", whiteSpace: "nowrap" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -203,10 +203,10 @@ function CartaoCliente({ l, onClick }: { l: UiLead; onClick: () => void }) {
       </div>
       <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.empresa}</div>
       <div style={{ fontSize: 12, color: aberto && d !== null && d <= 60 && !l.advox_caso_id ? "var(--amber-text)" : "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sub}</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 10, fontSize: 11.5, color: "var(--ink-3)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 10, fontSize: 12, color: "var(--ink-3)" }}>
         {l.rep ? <><Avatar name={l.rep.nome} size={22} /><span style={{ color: "var(--ink-2)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.rep.nome.split(" ")[0]}</span></> : <span>—</span>}
         <span style={{ marginLeft: "auto", fontVariantNumeric: "tabular-nums", fontWeight: 600, color: "var(--ink-2)" }}>{fmtBRL(Number(l.valor || 0))}</span>
-        <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 11 }}>{new Date(l.created_at).toLocaleDateString("pt-BR")}</span>
+        <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 12 }}>{new Date(l.created_at).toLocaleDateString("pt-BR")}</span>
       </div>
     </button>
   );

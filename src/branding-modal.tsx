@@ -83,7 +83,7 @@ export function BrandingModal({ revendaId, revendaNome, logoUrl, corPrimaria, on
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
           <span style={{
-            width: 32, height: 32, borderRadius: 5,
+            width: 32, height: 32, borderRadius: 6,
             background: cor, color: "white",
             display: "inline-flex", alignItems: "center", justifyContent: "center",
           }}><Ic.Building size={15} /></span>
@@ -94,7 +94,7 @@ export function BrandingModal({ revendaId, revendaNome, logoUrl, corPrimaria, on
         </div>
 
         {err && (
-          <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "8px 12px", borderRadius: 5, fontSize: 12.5, marginBottom: 14 }}>
+          <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "8px 12px", borderRadius: 6, fontSize: 13, marginBottom: 14 }}>
             {err}
           </div>
         )}
@@ -106,7 +106,7 @@ export function BrandingModal({ revendaId, revendaNome, logoUrl, corPrimaria, on
             border: "1px dashed var(--line-2)", borderRadius: 6,
           }}>
             <div style={{
-              width: 88, height: 56, borderRadius: 5,
+              width: 88, height: 56, borderRadius: 6,
               background: "var(--surface)", border: "1px solid var(--line)",
               display: "flex", alignItems: "center", justifyContent: "center",
               flexShrink: 0, overflow: "hidden",
@@ -114,7 +114,7 @@ export function BrandingModal({ revendaId, revendaNome, logoUrl, corPrimaria, on
               {logoPreview ? (
                 <img src={logoPreview} alt="" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
               ) : (
-                <span style={{ fontSize: 10.5, color: "var(--ink-4)" }}>Sem logo</span>
+                <span style={{ fontSize: 12, color: "var(--ink-4)" }}>Sem logo</span>
               )}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
@@ -142,7 +142,7 @@ export function BrandingModal({ revendaId, revendaNome, logoUrl, corPrimaria, on
                 type="color"
                 value={cor}
                 onChange={(e) => setCor(e.target.value)}
-                style={{ width: 46, height: 36, border: "1px solid var(--line-2)", borderRadius: 5, cursor: "pointer", padding: 0, background: "transparent" }}
+                style={{ width: 46, height: 36, border: "1px solid var(--line-2)", borderRadius: 6, cursor: "pointer", padding: 0, background: "transparent" }}
               />
               <input
                 type="text"
@@ -150,12 +150,12 @@ export function BrandingModal({ revendaId, revendaNome, logoUrl, corPrimaria, on
                 onChange={(e) => setCor(e.target.value)}
                 placeholder="#1e3a8a"
                 style={{
-                  padding: "8px 10px", border: "1px solid var(--line-2)", borderRadius: 5,
+                  padding: "8px 10px", border: "1px solid var(--line-2)", borderRadius: 6,
                   fontSize: 13, fontFamily: "JetBrains Mono, monospace",
                   width: 110, color: "var(--ink)", background: "var(--surface)",
                 }}
               />
-              <div style={{ flex: 1, height: 36, borderRadius: 5, background: cor, border: "1px solid var(--line-2)" }} />
+              <div style={{ flex: 1, height: 36, borderRadius: 6, background: cor, border: "1px solid var(--line-2)" }} />
             </div>
           </Field>
         </div>

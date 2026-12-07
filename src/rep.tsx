@@ -14,6 +14,7 @@ import { useAuth } from "./auth";
 import { supabase } from "./lib/supabase";
 import type { LeadStatus, Operadora, TipoAtividade } from "./lib/database.types";
 import { DocumentosLista } from "./docs";
+import { FidelidadeBadge } from "./ui";
 import { LeadItens, PosVendaCampo, PropostaModal, ImportarLeadsModal, MetaResumo, estaParado, diasNaEtapa } from "./vendas";
 
 export type Lead = UiLead;
@@ -45,59 +46,52 @@ export function RepDashboard({ onOpenLead, onOpenDesbloq }: { onOpenLead: (l: Ui
   const hojeTxt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const mes = new Date().toLocaleDateString("pt-BR", { month: "long" });
   const numero = (rotulo: string, valor: string, nota: string, cor?: string) => (
-    <div>
+    <div style={{ padding: "16px 20px", minWidth: 180, flex: "1 1 180px" }}>
       <div style={{ fontSize: 14, color: "var(--ink-3)" }}>{rotulo}</div>
-      <div className="titulo mono" style={{ fontSize: 28, fontWeight: 600, lineHeight: 1.15, color: cor ?? "var(--ink)" }}>{valor}</div>
-      <div style={{ fontSize: 13, color: "var(--ink-3)" }}>{nota}</div>
+      <div className="titulo mono" style={{ fontSize: 28, fontWeight: 600, lineHeight: 1.15, color: cor ?? "var(--ink)", marginTop: 4 }}>{valor}</div>
+      <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 4 }}>{nota}</div>
     </div>
   );
 
   return (
-    <div className="page-pad" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "22px 24px" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "14px 40px" }}>
-        <div>
-          <h1 className="page-title" style={{ margin: 0, fontSize: 28, fontWeight: 600 }}>Seus leads</h1>
-          <div style={{ fontSize: 14, color: "var(--ink-3)", marginTop: 2 }}>{hojeTxt.charAt(0).toUpperCase() + hojeTxt.slice(1)}</div>
-        </div>
-        {leads !== null && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 36px" }}>
-            {numero("Em negociação", fmtBRL(emAberto), `${abertos.length} ${abertos.length === 1 ? "lead aberto" : "leads abertos"}`)}
-            {numero("No jurídico", String(noJuridico), noJuridico === 1 ? "cliente sendo desbloqueado" : "clientes sendo desbloqueados")}
-            {numero(`Fechado em ${mes}`, fmtBRL(valorMes), `${fechadosMes.length} ${fechadosMes.length === 1 ? "contrato" : "contratos"}`, valorMes ? "var(--green)" : undefined)}
-            <MetaResumo leads={lista} profileId={profile?.id} />
-          </div>
-        )}
+    <div className="page-pad" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "24px 32px" }}>
+      <div>
+        <h1 className="page-title" style={{ margin: 0, fontSize: 32, fontWeight: 600 }}>Seus leads</h1>
+        <div style={{ fontSize: 14, color: "var(--ink-3)", marginTop: 4 }}>{hojeTxt.charAt(0).toUpperCase() + hojeTxt.slice(1)}</div>
       </div>
+      {leads !== null && (
+        <div className="faixa-numeros" style={{ display: "flex", flexWrap: "wrap", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 12 }}>
+          {numero("Em negociação", fmtBRL(emAberto), `${abertos.length} ${abertos.length === 1 ? "lead aberto" : "leads abertos"}`)}
+          {numero("No jurídico", String(noJuridico), noJuridico === 1 ? "cliente sendo desbloqueado" : "clientes sendo desbloqueados")}
+          {numero(`Fechado em ${mes}`, fmtBRL(valorMes), `${fechadosMes.length} ${fechadosMes.length === 1 ? "contrato" : "contratos"}`, valorMes ? "var(--green)" : undefined)}
+          <MetaResumo leads={lista} profileId={profile?.id} estilo={{ padding: "16px 20px", flex: "1 1 220px" }} />
+        </div>
+      )}
 
       {error && (
-        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>
+        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>
           {error}
         </div>
       )}
 
-      <div className="toolbar-row" style={{
-        display: "flex", alignItems: "center", gap: 10,
-        padding: "10px 12px",
-        background: "var(--surface)", border: "1px solid var(--line)",
-        borderRadius: 10,
-      }}>
-        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2 }}>
-          {([["kanban", <Ic.Kanban size={13} />, "Funil"], ["lista", <Ic.List size={13} />, "Lista"]] as const).map(([id, ic, l]) => (
-            <button key={id} onClick={() => setView(id as "kanban" | "lista")} style={{
+      <div className="toolbar-row" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 8, padding: 2 }}>
+          {([["kanban", <Ic.Kanban size={16} />, "Funil"], ["lista", <Ic.List size={16} />, "Lista"]] as const).map(([id, ic, l]) => (
+            <button key={id} onClick={() => setView(id as "kanban" | "lista")} aria-pressed={view === id} style={{
               display: "inline-flex", alignItems: "center", gap: 6,
-              padding: "5px 10px", fontSize: 12, fontWeight: 500,
+              padding: "6px 12px", fontSize: 13, fontWeight: 500,
               background: view === id ? "var(--surface)" : "transparent",
-              border: 0, borderRadius: 4,
+              border: 0, borderRadius: 6,
               color: view === id ? "var(--ink)" : "var(--ink-3)",
               boxShadow: view === id ? "var(--shadow-sm)" : "none",
               cursor: "pointer",
             }}>{ic}{l}</button>
           ))}
         </div>
-        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2 }}>
+        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 8, padding: 2 }}>
           {([["todas", "Todas"], ["nova", "Vendas novas"], ["renovacao", "Renovações"]] as const).map(([id, l]) => (
             <button key={id} onClick={() => setTipo(id)} aria-pressed={tipo === id} style={{
-              padding: "5px 10px", fontSize: 12, fontWeight: 500, border: 0, borderRadius: 4, cursor: "pointer",
+              padding: "6px 12px", fontSize: 13, fontWeight: 500, border: 0, borderRadius: 6, cursor: "pointer",
               background: tipo === id ? "var(--surface)" : "transparent", color: tipo === id ? "var(--ink)" : "var(--ink-3)",
             }}>{l}</button>
           ))}
@@ -144,7 +138,7 @@ export function RepKanban({ filter, onOpenLead, leads: leadsProp, onOpenDesbloq 
   return (
     <>
     {erroMover && (
-      <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5, marginBottom: 8 }}>{erroMover}</div>
+      <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13, marginBottom: 8 }}>{erroMover}</div>
     )}
     {preview && (
       <LeadQuickView lead={source.find(l => l.id === preview.id) ?? preview} onClose={() => setPreview(null)} onOpenFull={onOpenLead} onOpenDesbloq={onOpenDesbloq} />
@@ -156,7 +150,7 @@ export function RepKanban({ filter, onOpenLead, leads: leadsProp, onOpenDesbloq 
         setPerdendo(null);
       }} />
     )}
-    <div style={{ display: "grid", gridTemplateColumns: `repeat(${PIPELINE_COMERCIAL.length}, minmax(260px, 1fr))`, gap: 10, overflowX: "auto", paddingBottom: 4 }}>
+    <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4, alignItems: "stretch" }}>
       {PIPELINE_COMERCIAL.map(col => {
         const items = leads.filter(l => l.status === col.id);
         const total = items.reduce((s, l) => s + Number(l.valor || 0), 0);
@@ -177,20 +171,22 @@ export function RepKanban({ filter, onOpenLead, leads: leadsProp, onOpenDesbloq 
               setDropTarget(null);
             }}
             style={{
-              background: isTarget ? "var(--navy-soft)" : "var(--surface-3)",
+              // Coluna vazia fica estreita (continua aceitando o card arrastado).
+              flex: items.length || isTarget ? "1 0 240px" : "0 0 152px",
+              background: isTarget ? "var(--navy-soft)" : "var(--surface-2)",
               border: `1px ${isTarget ? "dashed" : "solid"} ${isTarget ? "var(--navy)" : "var(--line)"}`,
               borderRadius: 12,
               display: "flex", flexDirection: "column",
-              minHeight: 400, maxHeight: "calc(100vh - 280px)",
-              transition: "background 100ms, border-color 100ms",
+              minHeight: 400, maxHeight: "calc(100vh - 240px)",
+              transition: "background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 12px 6px" }}>
-              <span style={{ width: 7, height: 7, borderRadius: 99, background: col.color }} />
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-2)" }}>{col.label}</span>
-              <span style={{ marginLeft: "auto", fontSize: 11, fontWeight: 600, color: "var(--ink-3)", background: "var(--surface)", border: "1px solid var(--line)", padding: "1px 8px", borderRadius: 99 }}>{items.length}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 12px 4px" }}>
+              <span style={{ width: 8, height: 8, borderRadius: 2, background: col.color, flexShrink: 0 }} />
+              <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{col.label}</span>
+              <span className="mono" style={{ marginLeft: "auto", fontSize: 13, color: "var(--ink-3)" }}>{items.length}</span>
             </div>
-            <div style={{ padding: "0 12px 6px", fontSize: 11.5, color: "var(--ink-3)", minHeight: 18 }}>
-              {items.length > 0 && <span className="mono">{fmtBRL(total)}</span>}
+            <div className="mono" style={{ padding: "0 12px 4px", fontSize: 13, color: "var(--ink-3)", minHeight: 20 }}>
+              {items.length > 0 && fmtBRL(total)}
             </div>
             <div style={{ flex: 1, overflowY: "auto", padding: 8, display: "flex", flexDirection: "column", gap: 8 }}>
               {items.map(l => (
@@ -206,8 +202,8 @@ export function RepKanban({ filter, onOpenLead, leads: leadsProp, onOpenDesbloq 
                 />
               ))}
               {items.length === 0 && (
-                <div style={{ padding: 24, textAlign: "center", color: "var(--ink-4)", fontSize: 11.5 }}>
-                  {isTarget ? "Solte aqui" : "Sem leads"}
+                <div style={{ padding: "16px 4px", textAlign: "center", color: "var(--ink-4)", fontSize: 13 }}>
+                  {isTarget ? "Solte aqui" : "Vazio"}
                 </div>
               )}
             </div>
@@ -226,6 +222,8 @@ function LeadCard({ lead, onClick, onDragStart, onDragEnd, isDragging }: {
   onDragEnd?: () => void;
   isDragging?: boolean;
 }) {
+  const parado = estaParado(lead);
+  const aberto = !["fechado", "perdido"].includes(lead.status);
   return (
     <div
       onClick={onClick}
@@ -235,54 +233,28 @@ function LeadCard({ lead, onClick, onDragStart, onDragEnd, isDragging }: {
       className="grab card-hover"
       style={{
         background: "var(--surface)", border: "1px solid var(--line)",
-        borderRadius: 10, padding: "12px 12px",
+        borderRadius: 8, padding: 12,
         display: "flex", flexDirection: "column", gap: 8,
-        boxShadow: "var(--shadow-sm)",
         cursor: onDragStart ? "grab" : "pointer",
         opacity: isDragging ? 0.4 : 1,
       }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
-        <span className="mono" style={{ fontSize: 10.5, color: "var(--ink-4)", letterSpacing: "0.02em" }}>{lead.telefone ? fmtTelefone(lead.telefone) : "sem WhatsApp"}</span>
-        <OperadoraTag op={lead.operadora} />
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
+        <span style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)", lineHeight: 1.3 }}>{lead.empresa}</span>
+        <span className="mono" style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{fmtBRL(Number(lead.valor || 0))}</span>
       </div>
-      <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.3, letterSpacing: "-0.005em" }}>{lead.empresa}</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <Avatar name={lead.contato} size={20} />
-        <span style={{ fontSize: 11.5, color: "var(--ink-2)" }}>{lead.contato}</span>
+      <div style={{ fontSize: 13, color: "var(--ink-3)", lineHeight: 1.4 }}>
+        {lead.contato}, {lead.operadora}{lead.cidade ? `, ${lead.cidade}` : ""}
+        {lead.tipo_negocio === "renovacao" ? ", renovação" : ""}
       </div>
-      {(lead.cidade || lead.uf) && (
-        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ink-3)" }}>
-          <Ic.Pin size={11} /> {lead.cidade ?? ""}{lead.uf ? `/${lead.uf}` : ""}
-        </div>
-      )}
-      {!["fechado", "perdido"].includes(lead.status) && <div><FidelidadeBadge fim={lead.fim_fidelidade} /></div>}
-      {(estaParado(lead) || lead.tipo_negocio === "renovacao") && (
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", fontSize: 12 }}>
-          {lead.tipo_negocio === "renovacao" && <span style={{ padding: "2px 7px", borderRadius: 99, background: "var(--blue-soft)", color: "var(--ink-2)" }}>Renovação</span>}
-          {estaParado(lead) && <span style={{ padding: "2px 7px", borderRadius: 99, background: "var(--amber-soft)", color: "var(--amber-text)", fontWeight: 600 }}>Parado há {diasNaEtapa(lead)} dias</span>}
-        </div>
-      )}
+      {aberto && <FidelidadeBadge fim={lead.fim_fidelidade} />}
       {lead.status === "perdido" && lead.motivo_perda && (
-        <div style={{ fontSize: 11, color: "var(--ink-3)" }}>Motivo: {lead.motivo_perda}</div>
+        <div style={{ fontSize: 13, color: "var(--ink-3)" }}>Motivo: {lead.motivo_perda}</div>
       )}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 4, paddingTop: 7, borderTop: "1px dashed var(--line)" }}>
-        <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: "var(--ink)" }}>{fmtBRL(Number(lead.valor || 0))}</span>
-        {lead.proximo && lead.proximo !== "—" && (
-          <span style={{ fontSize: 11, color: "var(--ink-3)", display: "inline-flex", alignItems: "center", gap: 4 }}>
-            <Ic.Clock size={10} />{lead.proximo}
-          </span>
-        )}
-      </div>
-      {lead.advox_caso_id && (
-        <div style={{
-          display: "inline-flex", alignItems: "center", gap: 6,
-          padding: "4px 8px",
-          background: "var(--gold-soft)",
-          border: "1px solid var(--gold-border)",
-          borderRadius: 6, fontSize: 11, color: "var(--gold-deep)",
-          marginTop: 2,
-        }}>
-          <Ic.Scale size={11} />No jurídico
+      {(parado || lead.advox_caso_id || (lead.proximo && lead.proximo !== "—")) && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 4, paddingTop: 8, borderTop: "1px solid var(--line)", fontSize: 13 }}>
+          {lead.advox_caso_id && <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--gold-deep)" }}><Ic.Scale size={14} />No jurídico</span>}
+          {parado && <span style={{ color: "var(--amber-text)" }}>Parado há {diasNaEtapa(lead)} dias</span>}
+          {lead.proximo && lead.proximo !== "—" && <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ink-3)" }}><Ic.Clock size={14} />{lead.proximo}</span>}
         </div>
       )}
     </div>
@@ -418,12 +390,12 @@ export function NovoLeadModal({ onClose, lead, inicial }: {
         display: "flex", flexDirection: "column", overflow: "hidden",
       }}>
         <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 28, height: 28, borderRadius: 5, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 28, height: 28, borderRadius: 6, background: "var(--navy)", color: "var(--navy-ink)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
             {editando ? <Ic.Edit size={14} /> : <Ic.Plus size={15} />}
           </span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 14, fontWeight: 600 }}>{editando ? "Editar lead" : "Novo lead"}</div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{editando ? lead?.empresa : "Cadastre um novo cliente em prospecção"}</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{editando ? lead?.empresa : "Cadastre um novo cliente em prospecção"}</div>
           </div>
           <button onClick={onClose} style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 }}>
             <Ic.X size={16} />
@@ -432,7 +404,7 @@ export function NovoLeadModal({ onClose, lead, inicial }: {
 
         <form onSubmit={submit} style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12, overflow: "auto", maxHeight: "calc(92vh - 130px)" }}>
           {err && (
-            <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5 }}>
+            <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>
               {err}
             </div>
           )}
@@ -504,7 +476,7 @@ export function MotivoPerdaModal({ lead, onClose, onConfirm }: { lead: Pick<UiLe
       }}>
         <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)" }}>
           <div style={{ fontSize: 14, fontWeight: 600 }}>Por que este negócio foi perdido?</div>
-          <div style={{ fontSize: 11.5, color: "var(--ink-3)", marginTop: 2 }}>{lead.empresa}</div>
+          <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 2 }}>{lead.empresa}</div>
         </div>
         <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
           {MOTIVOS_PERDA.map(m => (
@@ -533,31 +505,6 @@ export function MotivoPerdaModal({ lead, onClose, onConfirm }: { lead: Pick<UiLe
 }
 
 /** Dias até o fim da fidelidade (negativo = já venceu). */
-function diasParaFidelidade(fim: string | null | undefined): number | null {
-  if (!fim) return null;
-  const [y, m, d] = fim.split("-").map(Number);
-  const alvo = new Date(y, m - 1, d);
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  return Math.round((alvo.getTime() - hoje.getTime()) / 86400000);
-}
-
-export function FidelidadeBadge({ fim }: { fim: string | null | undefined }) {
-  const dias = diasParaFidelidade(fim);
-  if (dias === null || dias > 60) return null;
-  const vencida = dias < 0;
-  return (
-    <span title={`Fim da fidelidade: ${fim!.split("-").reverse().join("/")}`} style={{
-      display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 7px", borderRadius: 4, fontSize: 11, fontWeight: 500,
-      background: vencida ? "var(--green-soft, var(--surface-3))" : "var(--amber-soft)",
-      color: vencida ? "var(--green)" : "var(--amber-text)",
-      border: `1px solid ${vencida ? "var(--line)" : "var(--amber-border)"}`,
-    }}>
-      <Ic.Calendar size={11} />
-      {vencida ? "Fidelidade vencida, sem multa" : dias === 0 ? "Fidelidade vence hoje" : `Fidelidade vence em ${dias}d`}
-    </span>
-  );
-}
-
 /* === Popup do lead (clique no card do kanban) === */
 export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbloq }: {
   lead: UiLead;
@@ -661,7 +608,7 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
         <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid var(--line)", display: "flex", gap: 12, alignItems: "flex-start" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 17, fontWeight: 600, color: "var(--ink)", letterSpacing: "-0.01em" }}>{lead.empresa}</div>
-            <div style={{ marginTop: 4, display: "flex", gap: 10, flexWrap: "wrap", fontSize: 12.5, color: "var(--ink-3)" }}>
+            <div style={{ marginTop: 4, display: "flex", gap: 10, flexWrap: "wrap", fontSize: 13, color: "var(--ink-3)" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><Ic.User size={12} />{lead.contato}</span>
               {lead.telefone && <span className="mono">{fmtTelefone(lead.telefone)}</span>}
               {(lead.cidade || lead.uf) && (
@@ -685,23 +632,22 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
         </div>
 
         <div style={{ padding: "14px 20px", overflowY: "auto", display: "flex", flexDirection: "column", gap: 16 }}>
-          {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "8px 10px", borderRadius: 5, fontSize: 12.5 }}>{erro}</div>}
+          {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "8px 10px", borderRadius: 6, fontSize: 13 }}>{erro}</div>}
 
           {/* Linha do tempo do funil (clique para mover) */}
           <div>
-            <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--ink-4)", marginBottom: 6 }}>Etapa do funil</div>
-            <div style={{ display: "flex", gap: 3 }}>
+            <div style={{ fontSize: 13, fontWeight: 500, color: "var(--ink-3)", marginBottom: 8 }}>Etapa do funil</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
               {PIPELINE_COMERCIAL.map((s, i) => {
                 const atual = s.id === lead.status;
                 const passou = etapaIdx >= 0 && i < etapaIdx && !["perdido"].includes(lead.status);
                 return (
                   <button key={s.id} onClick={() => mover(s.id)} title={`Mover para ${s.label}`} style={{
-                    flex: 1, minWidth: 0, padding: "7px 4px", fontSize: 10.5, fontWeight: atual ? 600 : 500, cursor: "pointer",
+                    padding: "6px 10px", fontSize: 13, fontWeight: atual ? 600 : 500, cursor: "pointer", font: "inherit",
                     border: `1px solid ${atual ? s.color : "var(--line)"}`,
-                    background: atual ? s.color : passou ? "var(--surface-3)" : "var(--surface)",
-                    color: atual ? "#fff" : passou ? "var(--ink-2)" : "var(--ink-3)",
-                    borderRadius: i === 0 ? "5px 2px 2px 5px" : i === PIPELINE_COMERCIAL.length - 1 ? "2px 5px 5px 2px" : 2,
-                    whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+                    background: atual ? `color-mix(in oklch, ${s.color} 14%, var(--surface))` : passou ? "var(--surface-2)" : "var(--surface)",
+                    color: atual || passou ? "var(--ink)" : "var(--ink-3)",
+                    borderRadius: 8, whiteSpace: "nowrap",
                   }}>{s.label}</button>
                 );
               })}
@@ -716,7 +662,7 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
             <Btn variant="ghost" size="sm" icon={<Ic.Whats size={13} />} disabled={!lead.telefone} onClick={() => contatar("whatsapp")}>WhatsApp</Btn>
             <Btn variant="ghost" size="sm" icon={<Ic.Phone size={13} />} disabled={!lead.telefone} onClick={() => contatar("ligacao")}>Ligar</Btn>
             <Btn variant="ghost" size="sm" icon={<Ic.Mail size={13} />} disabled={!lead.email} onClick={() => contatar("email")}>E-mail</Btn>
-            {!lead.telefone && <span style={{ fontSize: 11.5, color: "var(--ink-4)", alignSelf: "center" }}>Cadastre o WhatsApp em Editar para habilitar os botões.</span>}
+            {!lead.telefone && <span style={{ fontSize: 12, color: "var(--ink-4)", alignSelf: "center" }}>Cadastre o WhatsApp em Editar para habilitar os botões.</span>}
           </div>
 
           <div className="grid-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
@@ -728,12 +674,12 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
               </div>
               {tarefas === null ? <span style={{ fontSize: 12, color: "var(--ink-4)" }}>Carregando…</span>
                 : proxima ? (
-                  <div style={{ fontSize: 12.5 }}>
+                  <div style={{ fontSize: 13 }}>
                     <div style={{ fontWeight: 500 }}>
                       {proxima.tipo && proxima.tipo !== "tarefa" && <span style={{ color: "var(--ink-3)", marginRight: 6 }}>{TIPOS_ATIVIDADE.find(x => x.id === proxima.tipo)?.label}</span>}
                       {proxima.descricao}
                     </div>
-                    <div style={{ marginTop: 4, color: proxima.urgencia === "atrasada" ? "var(--rose)" : "var(--ink-3)", fontSize: 11.5, display: "inline-flex", gap: 4, alignItems: "center" }}>
+                    <div style={{ marginTop: 4, color: proxima.urgencia === "atrasada" ? "var(--rose)" : "var(--ink-3)", fontSize: 12, display: "inline-flex", gap: 4, alignItems: "center" }}>
                       <Ic.Clock size={11} />
                       {proxima.quando ? new Date(proxima.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "sem data"}
                       {proxima.urgencia === "atrasada" && " · atrasada"}
@@ -748,7 +694,7 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
             <div style={{ border: "1px solid var(--line)", borderRadius: 6, padding: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>Jurídico</div>
               {lead.advox_caso_id ? (
-                <div style={{ fontSize: 12.5, display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}>
                   <Ic.Scale size={13} /> No jurídico
                   {lead.advox_caso && <StatusPill stage={lead.advox_caso.status} pipeline={PIPELINE_JURIDICO_DB} size="sm" />}
                 </div>
@@ -771,8 +717,8 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
               {notas === null ? <span style={{ fontSize: 12, color: "var(--ink-4)" }}>Carregando…</span>
                 : notas.length === 0 ? <span style={{ fontSize: 12, color: "var(--ink-4)" }}>Nenhuma anotação ainda.</span>
                 : notas.map(n => (
-                  <div key={n.id} style={{ fontSize: 12.5, padding: "7px 10px", background: "var(--surface-2)", borderRadius: 5, border: "1px solid var(--line)" }}>
-                    <div style={{ fontSize: 11, color: "var(--ink-4)", marginBottom: 2 }}>
+                  <div key={n.id} style={{ fontSize: 13, padding: "7px 10px", background: "var(--surface-2)", borderRadius: 6, border: "1px solid var(--line)" }}>
+                    <div style={{ fontSize: 12, color: "var(--ink-4)", marginBottom: 2 }}>
                       {n.autor?.nome ?? "—"} · {new Date(n.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                     </div>
                     <div style={{ whiteSpace: "pre-wrap" }}>{n.texto}</div>
@@ -792,7 +738,7 @@ export function LeadQuickView({ lead: leadProp, onClose, onOpenFull, onOpenDesbl
 
         {/* Rodapé */}
         <div style={{ padding: "12px 20px", borderTop: "1px solid var(--line)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--surface-2)" }}>
-          <span style={{ fontSize: 11.5, color: "var(--ink-4)" }}>Aberto em {new Date(lead.created_at).toLocaleDateString("pt-BR")} · {lead.rep?.nome ?? "—"}</span>
+          <span style={{ fontSize: 12, color: "var(--ink-4)" }}>Aberto em {new Date(lead.created_at).toLocaleDateString("pt-BR")} · {lead.rep?.nome ?? "—"}</span>
           <Btn variant="primary" size="sm" icon={<Ic.ArrowRight size={13} />} onClick={() => { onClose(); onOpenFull(lead); }}>Abrir cadastro completo</Btn>
         </div>
       </div>
@@ -850,7 +796,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
         }} />
       )}
       <div style={{ padding: "12px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 10, background: "var(--surface-2)" }}>
-        <button onClick={onBack} style={{ background: "transparent", border: 0, color: "var(--ink-2)", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5, padding: 4, fontSize: 12.5 }}>
+        <button onClick={onBack} style={{ background: "transparent", border: 0, color: "var(--ink-2)", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5, padding: 4, fontSize: 13 }}>
           <Ic.ArrowLeft size={13} /> Leads
         </button>
         <span style={{ color: "var(--ink-4)" }}>/</span>
@@ -879,7 +825,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
             </div>
             <div style={{ flex: 1 }}>
               <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>{lead.empresa}</h1>
-              <div style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 10, fontSize: 12.5, color: "var(--ink-3)", flexWrap: "wrap" }}>
+              <div style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 10, fontSize: 13, color: "var(--ink-3)", flexWrap: "wrap" }}>
                 {lead.cnpj && <span>CNPJ {lead.cnpj}</span>}
                 {(lead.cidade || lead.uf) && <span>{lead.cidade ?? ""}{lead.uf ? `/${lead.uf}` : ""}</span>}
                 {lead.origem && <span>Origem: {lead.origem}</span>}
@@ -892,7 +838,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
                 {lead.tag && <Badge>{lead.tag}</Badge>}
                 {!["fechado", "perdido"].includes(lead.status) && <FidelidadeBadge fim={lead.fim_fidelidade} />}
                 <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 600, color: "var(--ink)" }} className="mono">{fmtBRL(Number(lead.valor || 0))}</span>
-                <span style={{ fontSize: 11.5, color: "var(--ink-4)" }}>valor estimado</span>
+                <span style={{ fontSize: 12, color: "var(--ink-4)" }}>valor estimado</span>
               </div>
             </div>
           </div>
@@ -908,7 +854,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
                 <Ic.Scale size={20} />
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 13.5, color: "var(--gold-deep)", fontWeight: 500 }}>Caso jurídico vinculado</div>
+                <div style={{ fontSize: 14, color: "var(--gold-deep)", fontWeight: 500 }}>Caso jurídico vinculado</div>
                 <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginTop: 2 }}>
                   {caso.advogado?.nome ? `Advogado: ${caso.advogado.nome}` : "Esperando um advogado ser designado"}
                 </div>
@@ -922,7 +868,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
 
           {/* Edit status inline */}
           <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 6, padding: 14 }}>
-            {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "8px 10px", borderRadius: 5, fontSize: 12, marginBottom: 8 }}>{erro}</div>}
+            {erro && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "8px 10px", borderRadius: 6, fontSize: 12, marginBottom: 8 }}>{erro}</div>}
             <div style={{ fontSize: 12, color: "var(--ink-3)", marginBottom: 8, fontWeight: 500 }}>Mover para</div>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {PIPELINE_COMERCIAL.map(s => {
@@ -934,7 +880,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
                     border: `1px solid ${isCurrent ? "var(--navy)" : "var(--line-2)"}`,
                     background: isCurrent ? "var(--navy)" : "var(--surface)",
                     color: isCurrent ? "var(--navy-ink)" : "var(--ink)",
-                    borderRadius: 5, fontSize: 11.5, fontWeight: 500, cursor: "pointer",
+                    borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer",
                   }}>
                     <span style={{ width: 6, height: 6, borderRadius: 99, background: s.color }} />
                     {s.label}
@@ -1032,7 +978,7 @@ function NotasLead({ leadId }: { leadId: string }) {
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
           {(["nota","ligacao","whatsapp","email"] as const).map(t => (
             <button key={t} onClick={() => setTipoNovo(t)} style={{
-              padding: "4px 9px", fontSize: 11.5,
+              padding: "4px 9px", fontSize: 12,
               background: tipoNovo === t ? "var(--surface-3)" : "transparent",
               border: `1px solid ${tipoNovo === t ? "var(--line-2)" : "transparent"}`,
               color: tipoNovo === t ? "var(--ink)" : "var(--ink-3)",
@@ -1045,7 +991,7 @@ function NotasLead({ leadId }: { leadId: string }) {
 
       <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 6 }}>
         {notas === null ? (
-          <div style={{ padding: 24, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>Carregando histórico…</div>
+          <div style={{ padding: 24, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>Carregando histórico…</div>
         ) : notas.length === 0 ? (
           <Empty icon={<Ic.Clock size={18} />} title="Sem histórico ainda" hint="Adicione a primeira nota acima." />
         ) : (
@@ -1056,10 +1002,10 @@ function NotasLead({ leadId }: { leadId: string }) {
               </span>
               <div style={{ flex: 1 }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
-                  <span style={{ fontSize: 12.5, fontWeight: 500 }}>{n.autor?.nome ?? "—"}</span>
-                  <span style={{ fontSize: 11, color: "var(--ink-4)" }}>{new Date(n.created_at).toLocaleString("pt-BR")}</span>
+                  <span style={{ fontSize: 13, fontWeight: 500 }}>{n.autor?.nome ?? "—"}</span>
+                  <span style={{ fontSize: 12, color: "var(--ink-4)" }}>{new Date(n.created_at).toLocaleString("pt-BR")}</span>
                 </div>
-                <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.5, marginTop: 3 }}>{n.texto}</div>
+                <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5, marginTop: 3 }}>{n.texto}</div>
               </div>
             </div>
           ))
@@ -1077,7 +1023,7 @@ function TarefasLead({ leadId }: { leadId: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+        <span style={{ fontSize: 13, color: "var(--ink-3)" }}>
           {tarefas === null ? "Carregando…" : pendentes.length ? `${pendentes.length} pendente(s)` : "Nenhuma atividade agendada"}
         </span>
         <Btn variant="primary" size="sm" icon={<Ic.Plus size={12} />} onClick={() => setNova(true)}>Agendar atividade</Btn>
@@ -1143,19 +1089,19 @@ export function TarefaRowLive({ t, dense }: { t: UiTarefa; dense?: boolean }) {
         </span>
       )}
       <div style={{ flex: 1, fontSize: 13, color: "var(--ink)", textDecoration: done ? "line-through" : "none" }}>
-        {t.tipo && t.tipo !== "tarefa" && <span style={{ fontSize: 11, color: "var(--ink-3)", marginRight: 6, fontWeight: 500 }}>{TIPOS_ATIVIDADE.find(x => x.id === t.tipo)?.label}</span>}
+        {t.tipo && t.tipo !== "tarefa" && <span style={{ fontSize: 12, color: "var(--ink-3)", marginRight: 6, fontWeight: 500 }}>{TIPOS_ATIVIDADE.find(x => x.id === t.tipo)?.label}</span>}
         {t.descricao}
-        {t.lead?.empresa && <span style={{ color: "var(--ink-4)", fontSize: 11.5, marginLeft: 6 }}>· {t.lead.empresa}</span>}
+        {t.lead?.empresa && <span style={{ color: "var(--ink-4)", fontSize: 12, marginLeft: 6 }}>· {t.lead.empresa}</span>}
       </div>
       <span style={{
-        fontSize: 11, padding: "2px 6px", borderRadius: 3,
+        fontSize: 12, padding: "2px 6px", borderRadius: 4,
         background: t.prioridade === "alta" ? "var(--rose-soft)" : t.prioridade === "media" ? "var(--amber-soft)" : "var(--surface-3)",
         color: t.prioridade === "alta" ? "var(--rose)" : t.prioridade === "media" ? "var(--amber-text)" : "var(--ink-3)",
         border: "1px solid " + (t.prioridade === "alta" ? "var(--rose-border)" : t.prioridade === "media" ? "var(--amber-border)" : "var(--line)"),
         fontWeight: 500,
       }}>{t.prioridade}</span>
       <span style={{
-        fontSize: 11.5, color: t.urgencia === "atrasada" ? "var(--rose)" : "var(--ink-3)",
+        fontSize: 12, color: t.urgencia === "atrasada" ? "var(--rose)" : "var(--ink-3)",
         display: "inline-flex", alignItems: "center", gap: 4,
         minWidth: 110, justifyContent: "flex-end",
       }}>
@@ -1195,7 +1141,7 @@ export function RepTarefas() {
       </header>
 
       {error && (
-        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 5, fontSize: 12.5 }}>
+        <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "10px 14px", borderRadius: 6, fontSize: 13 }}>
           Erro ao carregar tarefas: {error}
         </div>
       )}
@@ -1214,7 +1160,7 @@ export function RepTarefas() {
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <span style={{ width: 6, height: 6, borderRadius: 99, background: g.color }} />
                 {g.label}
-                <span style={{ fontSize: 11, color: "var(--ink-4)" }}>{items.length}</span>
+                <span style={{ fontSize: 12, color: "var(--ink-4)" }}>{items.length}</span>
               </span>
             } noPad>
               <div>{items.map(t => <TarefaRowLive key={t.id} t={t} />)}</div>
@@ -1277,12 +1223,12 @@ export function NovaTarefaModal({ onClose, leadId: leadFixo }: { onClose: () => 
           <button onClick={onClose} style={{ background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 }}><Ic.X size={16} /></button>
         </div>
         <form onSubmit={submit} style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
-          {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 5, fontSize: 12.5 }}>{err}</div>}
+          {err && <div style={{ background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 6, fontSize: 13 }}>{err}</div>}
           <Field label="Tipo">
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {TIPOS_ATIVIDADE.map(ti => (
                 <button type="button" key={ti.id} onClick={() => setTipo(ti.id)} style={{
-                  padding: "6px 11px", borderRadius: 5, fontSize: 12, fontWeight: 500, cursor: "pointer",
+                  padding: "6px 11px", borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer",
                   border: `1.5px solid ${tipo === ti.id ? "var(--navy)" : "var(--line-2)"}`,
                   background: tipo === ti.id ? "var(--navy)" : "var(--surface)",
                   color: tipo === ti.id ? "var(--navy-ink)" : "var(--ink)",
@@ -1352,11 +1298,11 @@ export function RepCasos({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
         ) : (casos ?? []).length === 0 ? (
           <Empty icon={<Ic.Scale size={20} />} title="Nenhum caso jurídico ainda" hint="Use Desbloquear cliente para indicar um lead ao escritório." />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
                 {["Cliente", "Etapa no jurídico", "Advogado", "Próximo passo", "Multa", ""].map(h => (
-                  <th key={h} style={{ textAlign: "left", padding: "9px 12px", fontWeight: 500, color: "var(--ink-3)", fontSize: 13.5 }}>{h}</th>
+                  <th key={h} style={{ textAlign: "left", padding: "9px 12px", fontWeight: 500, color: "var(--ink-3)", fontSize: 14 }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -1368,7 +1314,7 @@ export function RepCasos({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
                     onMouseEnter={e=>e.currentTarget.style.background="var(--hover)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
                     <td style={{ padding: "10px 12px" }}>
                       <div style={{ fontWeight: 500 }}>{c.lead?.empresa ?? "—"}</div>
-                      <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{c.lead?.contato ?? ""}</div>
+                      <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{c.lead?.contato ?? ""}</div>
                     </td>
                     <td style={{ padding: "10px 12px" }}><StatusPill stage={c.status} pipeline={PIPELINE_JURIDICO_DB} size="sm" /></td>
                     <td style={{ padding: "10px 12px" }}>{c.advogado?.nome ?? "—"}</td>

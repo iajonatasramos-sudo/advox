@@ -115,11 +115,11 @@ export function PersonaSwitcher() {
         border: `1.5px solid ${imp ? "var(--amber)" : aberto ? "var(--navy)" : "var(--line)"}`,
         background: imp ? "var(--amber-soft)" : "var(--surface)",
       }}>
-        <span style={{ width: 24, height: 24, borderRadius: 99, background: imp ? "var(--amber)" : "var(--ink)", color: "white", fontSize: 10, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+        <span style={{ width: 24, height: 24, borderRadius: 99, background: imp ? "var(--amber)" : "var(--ink)", color: "white", fontSize: 12, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
           {profile.nome.split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase()}
         </span>
         <span style={{ textAlign: "left", lineHeight: 1.1 }}>
-          <span style={{ display: "block", fontSize: 11, fontWeight: 500, color: imp ? "var(--amber-text)" : "var(--ink-4)" }}>Vendo como</span>
+          <span style={{ display: "block", fontSize: 12, fontWeight: 500, color: imp ? "var(--amber-text)" : "var(--ink-4)" }}>Vendo como</span>
           <span style={{ display: "block", fontSize: 12, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{profile.nome} · {rotuloPapel(profile.papel)}</span>
         </span>
         <Ic.ChevronDown size={12} color="var(--ink-3)" />
@@ -138,7 +138,7 @@ export function PersonaSwitcher() {
             </div>
           </div>
           {imp && (
-            <button onClick={voltar} disabled={!!ocupado} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", border: 0, borderBottom: "1px solid var(--line)", background: "var(--amber-soft)", cursor: "pointer", textAlign: "left", fontSize: 12.5, fontWeight: 600, color: "var(--amber-text)" }}>
+            <button onClick={voltar} disabled={!!ocupado} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", border: 0, borderBottom: "1px solid var(--line)", background: "var(--amber-soft)", cursor: "pointer", textAlign: "left", fontSize: 13, fontWeight: 600, color: "var(--amber-text)" }}>
               <Ic.ArrowLeft size={13} /> {ocupado === "voltar" ? "Voltando…" : `Voltar para ${imp.adminNome} (admin)`}
             </button>
           )}
@@ -157,10 +157,10 @@ export function PersonaSwitcher() {
                       style={{ display: "flex", alignItems: "center", gap: 9, width: "100%", padding: "7px 8px", border: 0, borderRadius: 8, cursor: bloqueado ? "default" : "pointer", textAlign: "left", background: atual ? "var(--navy-soft)" : "transparent", opacity: bloqueado ? 0.5 : 1 }}>
                       <Avatar name={p.nome} size={26} />
                       <span style={{ flex: 1, minWidth: 0 }}>
-                        <span style={{ display: "block", fontSize: 12.5, fontWeight: 600, color: atual ? "var(--navy)" : "var(--ink)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nome}</span>
-                        <span style={{ display: "block", fontSize: 11, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{g.rotulo}{p.revenda?.nome ? ` · ${p.revenda.nome}` : ""}</span>
+                        <span style={{ display: "block", fontSize: 13, fontWeight: 600, color: atual ? "var(--navy)" : "var(--ink)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nome}</span>
+                        <span style={{ display: "block", fontSize: 12, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{g.rotulo}{p.revenda?.nome ? ` · ${p.revenda.nome}` : ""}</span>
                       </span>
-                      {ocupado === p.id ? <span style={{ fontSize: 11, color: "var(--ink-3)" }}>entrando…</span> : atual ? <Ic.Check size={13} color="var(--navy)" /> : null}
+                      {ocupado === p.id ? <span style={{ fontSize: 12, color: "var(--ink-3)" }}>entrando…</span> : atual ? <Ic.Check size={13} color="var(--navy)" /> : null}
                     </button>
                   );
                 })}
@@ -202,7 +202,7 @@ export function FaixaImpersonacao() {
       </span>
       <button onClick={voltar} disabled={voltando} style={{
         display: "inline-flex", alignItems: "center", gap: 5, border: "1px solid rgba(255,255,255,0.7)", background: "rgba(255,255,255,0.15)",
-        color: "white", borderRadius: 99, padding: "3px 10px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
+        color: "white", borderRadius: 99, padding: "3px 10px", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
       }}>
         <Ic.ArrowLeft size={11} /> {voltando ? "Voltando…" : `Voltar para ${imp.adminNome}`}
       </button>

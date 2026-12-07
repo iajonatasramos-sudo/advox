@@ -115,7 +115,7 @@ export function AparenciaSection() {
                 {o.nome}
                 {ativo && <span style={{ marginLeft: "auto", color: "var(--navy)", display: "inline-flex" }}><Ic.CheckCircle size={14} /></span>}
               </span>
-              <span style={{ fontSize: 11.5, color: "var(--ink-3)", lineHeight: 1.4 }}>
+              <span style={{ fontSize: 12, color: "var(--ink-3)", lineHeight: 1.4 }}>
                 {o.texto}
                 {o.id === "sistema" && ativo && <> Agora: <strong>{temaEfetivo("sistema") === "dark" ? "Dark" : "White"}</strong>.</>}
               </span>

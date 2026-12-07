@@ -43,46 +43,46 @@ type NavItem = {
 
 const NAV: Record<Persona, NavItem[]> = {
   rep: [
-    { id: "dashboard",  label: "Painel",          icon: <Ic.Dashboard size={14} /> },
-    { id: "agenda",     label: "Minha agenda",    icon: <Ic.Calendar size={14} /> },
-    { id: "clientes",   label: "Clientes",        icon: <Ic.Users size={14} /> },
-    { id: "fidelidade", label: "Fidelidade",      icon: <Ic.Clock size={14} /> },
-    { id: "posvenda",   label: "Pós-venda",       icon: <Ic.Flag size={14} /> },
-    { id: "tarefas",    label: "Tarefas",         icon: <Ic.Check size={14} /> },
-    { id: "casos",      label: "Leads no jurídico", icon: <Ic.Scale size={14} /> },
-    { id: "comissoes",  label: "Comissões",       icon: <Ic.Money size={14} /> },
-    { id: "relatorios", label: "Relatórios",      icon: <Ic.Pipeline size={14} /> },
-    { id: "advoxchat",  label: "Painel AdvoxChat", icon: <Ic.Whats size={14} /> },
+    { id: "dashboard",  label: "Painel",          icon: <Ic.Dashboard size={16} /> },
+    { id: "agenda",     label: "Minha agenda",    icon: <Ic.Calendar size={16} /> },
+    { id: "clientes",   label: "Clientes",        icon: <Ic.Users size={16} /> },
+    { id: "fidelidade", label: "Fidelidade",      icon: <Ic.Clock size={16} /> },
+    { id: "posvenda",   label: "Pós-venda",       icon: <Ic.Flag size={16} /> },
+    { id: "tarefas",    label: "Tarefas",         icon: <Ic.Check size={16} /> },
+    { id: "casos",      label: "Leads no jurídico", icon: <Ic.Scale size={16} /> },
+    { id: "comissoes",  label: "Comissões",       icon: <Ic.Money size={16} /> },
+    { id: "relatorios", label: "Relatórios",      icon: <Ic.Pipeline size={16} /> },
+    { id: "advoxchat",  label: "Painel AdvoxChat", icon: <Ic.Whats size={16} /> },
   ],
   coord: [
-    { id: "dashboard", label: "Painel",            icon: <Ic.Dashboard size={14} /> },
-    { id: "agenda",    label: "Minha agenda",      icon: <Ic.Calendar size={14} /> },
-    { id: "clientes",  label: "Clientes",          icon: <Ic.Briefcase size={14} /> },
-    { id: "fidelidade", label: "Fidelidade",       icon: <Ic.Clock size={14} /> },
-    { id: "posvenda",  label: "Pós-venda",         icon: <Ic.Flag size={14} /> },
-    { id: "time",      label: "Meu time",          icon: <Ic.Users size={14} /> },
-    { id: "leads",     label: "Leads da equipe",   icon: <Ic.Briefcase size={14} /> },
-    { id: "casos",     label: "Leads no jurídico", icon: <Ic.Scale size={14} /> },
-    { id: "tarefas",   label: "Tarefas da equipe", icon: <Ic.Check size={14} /> },
-    { id: "metas",     label: "Metas",             icon: <Ic.Spark size={14} /> },
-    { id: "comissoes", label: "Comissões",         icon: <Ic.Money size={14} /> },
-    { id: "relatorios", label: "Relatórios",       icon: <Ic.Pipeline size={14} /> },
-    { id: "advoxchat", label: "Painel AdvoxChat",  icon: <Ic.Whats size={14} /> },
+    { id: "dashboard", label: "Painel",            icon: <Ic.Dashboard size={16} /> },
+    { id: "agenda",    label: "Minha agenda",      icon: <Ic.Calendar size={16} /> },
+    { id: "clientes",  label: "Clientes",          icon: <Ic.Briefcase size={16} /> },
+    { id: "fidelidade", label: "Fidelidade",       icon: <Ic.Clock size={16} /> },
+    { id: "posvenda",  label: "Pós-venda",         icon: <Ic.Flag size={16} /> },
+    { id: "time",      label: "Meu time",          icon: <Ic.Users size={16} /> },
+    { id: "leads",     label: "Leads da equipe",   icon: <Ic.Briefcase size={16} /> },
+    { id: "casos",     label: "Leads no jurídico", icon: <Ic.Scale size={16} /> },
+    { id: "tarefas",   label: "Tarefas da equipe", icon: <Ic.Check size={16} /> },
+    { id: "metas",     label: "Metas",             icon: <Ic.Spark size={16} /> },
+    { id: "comissoes", label: "Comissões",         icon: <Ic.Money size={16} /> },
+    { id: "relatorios", label: "Relatórios",       icon: <Ic.Pipeline size={16} /> },
+    { id: "advoxchat", label: "Painel AdvoxChat",  icon: <Ic.Whats size={16} /> },
   ],
   adv: [
-    { id: "dashboard", label: "Painel",  icon: <Ic.Dashboard size={14} /> },
-    { id: "prazos",    label: "Prazos",  icon: <Ic.Calendar size={14} /> },
+    { id: "dashboard", label: "Painel",  icon: <Ic.Dashboard size={16} /> },
+    { id: "prazos",    label: "Prazos",  icon: <Ic.Calendar size={16} /> },
   ],
   admin: [
-    { id: "dashboard",      label: "Visão geral",     icon: <Ic.Dashboard size={14} /> },
-    { id: "revendas",       label: "Revendas",        icon: <Ic.Building size={14} /> },
-    { id: "representantes", label: "Pessoas",  icon: <Ic.Users size={14} /> },
-    { id: "advogados",      label: "Advogados",       icon: <Ic.Gavel size={14} /> },
-    { id: "leads",          label: "Todos os leads",  icon: <Ic.Briefcase size={14} /> },
-    { id: "casos",          label: "Todos os casos",  icon: <Ic.Scale size={14} /> },
-    { id: "advoxchat",      label: "Painel AdvoxChat", icon: <Ic.Whats size={14} /> },
-    { id: "auditoria",      label: "Auditoria",       icon: <Ic.Audit size={14} /> },
-    { id: "config",         label: "Configurações",   icon: <Ic.Settings size={14} /> },
+    { id: "dashboard",      label: "Visão geral",     icon: <Ic.Dashboard size={16} /> },
+    { id: "revendas",       label: "Revendas",        icon: <Ic.Building size={16} /> },
+    { id: "representantes", label: "Pessoas",  icon: <Ic.Users size={16} /> },
+    { id: "advogados",      label: "Advogados",       icon: <Ic.Gavel size={16} /> },
+    { id: "leads",          label: "Todos os leads",  icon: <Ic.Briefcase size={16} /> },
+    { id: "casos",          label: "Todos os casos",  icon: <Ic.Scale size={16} /> },
+    { id: "advoxchat",      label: "Painel AdvoxChat", icon: <Ic.Whats size={16} /> },
+    { id: "auditoria",      label: "Auditoria",       icon: <Ic.Audit size={16} /> },
+    { id: "config",         label: "Configurações",   icon: <Ic.Settings size={16} /> },
   ],
 };
 
@@ -112,7 +112,7 @@ function AppInner({ profile }: { profile: Profile }) {
   const persona: Persona = PAPEL_TO_PERSONA[profile.papel] ?? "rep";
   // Proprietário tem a tela de revendas da empresa.
   const navItems: NavItem[] = profile.papel === "proprietario"
-    ? NAV.coord.flatMap(n => n.id === "time" ? [n, { id: "revendas", label: "Revendas", icon: <Ic.Building size={14} /> }] : [n])
+    ? NAV.coord.flatMap(n => n.id === "time" ? [n, { id: "revendas", label: "Revendas", icon: <Ic.Building size={16} /> }] : [n])
     : NAV[persona];
   // A extensão abre o painel com ?painel=advoxchat&aba=… (ver main.tsx).
   const [inicio] = useState(() => {
@@ -302,7 +302,7 @@ function Topbar({ user, persona, titulo, revendaInfo, onOpenNotif, onOpenPerfil,
         </button>
       )}
       {isMobile ? <Wordmark compact /> : (
-        <div style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "var(--ink-2)", whiteSpace: "nowrap" }}>{titulo}</div>
+        <div className="only-mobile" style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{titulo}</div>
       )}
       <div style={{ flex: 1 }} />
 
@@ -312,11 +312,11 @@ function Topbar({ user, persona, titulo, revendaInfo, onOpenNotif, onOpenPerfil,
           <button onClick={onOpenDesbloq} title="Cliente preso em contrato abusivo? Indique ao jurídico." style={{
             display: "inline-flex", alignItems: "center", gap: 7,
             background: "var(--gold)", color: "var(--gold-ink)", border: 0,
-            padding: "9px 14px", borderRadius: 10, fontWeight: 600, fontSize: 12.5,
+            padding: "9px 14px", borderRadius: 10, fontWeight: 600, fontSize: 13,
             cursor: "pointer", whiteSpace: "nowrap",
             boxShadow: "0 6px 16px -6px color-mix(in oklch, var(--gold) 60%, transparent)",
           }}>
-            <Ic.Unlock size={14} /><span className="only-desktop">Desbloquear cliente</span>
+            <Ic.Unlock size={16} /><span className="only-desktop">Desbloquear cliente</span>
           </button>
         )}
 
@@ -325,13 +325,13 @@ function Topbar({ user, persona, titulo, revendaInfo, onOpenNotif, onOpenPerfil,
           borderRadius: 10, padding: "8px 9px", position: "relative",
           color: "var(--ink-2)", cursor: "pointer", flexShrink: 0,
         }}>
-          <Ic.Bell size={14} />
+          <Ic.Bell size={16} />
           {unread > 0 && (
             <span style={{
               position: "absolute", top: -2, right: -2,
               minWidth: 16, height: 16, padding: "0 4px", borderRadius: 99,
               background: "var(--rose)", color: "white",
-              fontSize: 10, fontWeight: 600,
+              fontSize: 12, fontWeight: 600,
               display: "inline-flex", alignItems: "center", justifyContent: "center",
               border: "1.5px solid var(--surface)",
             }}>{unread > 9 ? "9+" : unread}</span>
@@ -346,8 +346,8 @@ function Topbar({ user, persona, titulo, revendaInfo, onOpenNotif, onOpenPerfil,
         }}>
           <Avatar name={user.nome} size={30} />
           <div className="only-desktop" style={{ textAlign: "left" }}>
-            <div style={{ fontSize: 12.5, fontWeight: 600 }}>{user.nome}</div>
-            <div style={{ fontSize: 10.5, color: "var(--ink-3)" }}>{user.papel || personaInfo.label}</div>
+            <div style={{ fontSize: 13, fontWeight: 600 }}>{user.nome}</div>
+            <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{user.papel || personaInfo.label}</div>
           </div>
           <span className="only-desktop"><Ic.ChevronDown size={12} color="var(--ink-4)" /></span>
         </button>
@@ -357,7 +357,7 @@ function Topbar({ user, persona, titulo, revendaInfo, onOpenNotif, onOpenPerfil,
           borderRadius: 10, padding: "8px 9px",
           color: "var(--ink-2)", cursor: "pointer", flexShrink: 0,
         }}>
-          <Ic.Logout size={14} />
+          <Ic.Logout size={16} />
         </button>
       </div>
     </div>
@@ -417,7 +417,7 @@ function Sidebar({ persona, items, route, setRoute, drawerOpen, revendaInfo }: S
               position: "relative",
               display: "flex", alignItems: "center", gap: 11,
               padding: "10px 12px",
-              fontSize: 14.5, fontWeight: active ? 600 : 500,
+              fontSize: 15, fontWeight: active ? 600 : 500,
               background: active ? "var(--sidebar-ativo)" : "transparent",
               border: 0,
               color: active ? "var(--sidebar-ink)" : "var(--sidebar-ink-2)",
@@ -428,7 +428,7 @@ function Sidebar({ persona, items, route, setRoute, drawerOpen, revendaInfo }: S
               <span style={{ flex: 1 }}>{it.label}</span>
               {it.badge && (
                 <span style={{
-                  fontSize: 11.5, fontWeight: 600,
+                  fontSize: 12, fontWeight: 600,
                   background: active ? "var(--ceu)" : "var(--sidebar-ativo)", color: active ? "#01153f" : "var(--sidebar-ink-2)",
                   padding: "1px 7px", borderRadius: 99,
                 }}>{it.badge}</span>
@@ -442,9 +442,9 @@ function Sidebar({ persona, items, route, setRoute, drawerOpen, revendaInfo }: S
         <button onClick={signOut} className="nav-lateral" style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: "transparent", border: 0, borderRadius: 6,
-          color: "var(--sidebar-ink-3)", fontSize: 13.5, cursor: "pointer", padding: "6px 8px",
+          color: "var(--sidebar-ink-3)", fontSize: 14, cursor: "pointer", padding: "6px 8px",
         }}>
-          <Ic.Logout size={14} /> Sair
+          <Ic.Logout size={16} /> Sair
         </button>
       </div>
     </aside>

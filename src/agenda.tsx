@@ -155,7 +155,7 @@ export function AgendaCalendario({ onOpenLead }: { onOpenLead: (l: UiLead) => vo
         {visao !== "atrasadas" && (
           <div style={{ ...segBox, alignItems: "center" }}>
             <button onClick={() => navegar(-1)} style={segBtn(false)} aria-label="Anterior"><Ic.ArrowLeft size={12} /></button>
-            <span style={{ fontSize: 12.5, fontWeight: 600, padding: "0 10px", minWidth: 150, textAlign: "center", textTransform: visao === "dia" ? "capitalize" : undefined }}>{rotuloPeriodo}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, padding: "0 10px", minWidth: 150, textAlign: "center", textTransform: visao === "dia" ? "capitalize" : undefined }}>{rotuloPeriodo}</span>
             <button onClick={() => navegar(1)} style={segBtn(false)} aria-label="Próximo"><Ic.ArrowRight size={12} /></button>
           </div>
         )}
@@ -222,7 +222,7 @@ function Semana({ inicio, doDia, onNova, onAbrir }: { inicio: Date; doDia: (d: D
         return (
           <div key={i} style={{ borderRight: i < 6 ? "1px solid var(--line)" : 0, display: "flex", flexDirection: "column", minWidth: 0, background: eHoje ? "color-mix(in oklch, var(--navy) 3%, var(--surface))" : undefined }}>
             <div style={{ textAlign: "center", padding: "10px 4px 8px", borderBottom: "1px solid var(--line)", background: eHoje ? "var(--navy-soft)" : "var(--surface-2)" }}>
-              <div style={{ fontSize: 12.5, fontWeight: 600, color: eHoje ? "var(--navy)" : "var(--ink-3)" }}>{DIAS[d.getDay()]}</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: eHoje ? "var(--navy)" : "var(--ink-3)" }}>{DIAS[d.getDay()]}</div>
               <div style={{ fontSize: 19, fontWeight: 700, color: eHoje ? "var(--navy)" : "var(--ink)" }}>{d.getDate()}</div>
             </div>
             <div style={{ padding: 6, display: "flex", flexDirection: "column", gap: 5, flex: 1 }}>
@@ -244,7 +244,7 @@ function Mes({ ref_, doDia, onNova, onAbrir, onDia }: { ref_: Date; doDia: (d: D
   return (
     <div style={{ overflowX: "auto" }}>
       <div className="agenda-mes-cab" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(110px, 1fr))", borderBottom: "1px solid var(--line)", background: "var(--surface-2)" }}>
-        {DIAS.map(d => <div key={d} style={{ textAlign: "center", padding: "8px 0", fontSize: 12.5, fontWeight: 600, color: "var(--ink-3)" }}>{d}</div>)}
+        {DIAS.map(d => <div key={d} style={{ textAlign: "center", padding: "8px 0", fontSize: 13, fontWeight: 600, color: "var(--ink-3)" }}>{d}</div>)}
       </div>
       <div className="agenda-mes-grade" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(110px, 1fr))" }}>
         {celulas.map((d, i) => {
@@ -257,11 +257,11 @@ function Mes({ ref_, doDia, onNova, onAbrir, onDia }: { ref_: Date; doDia: (d: D
               background: eHoje ? "var(--navy-soft)" : doMes ? "var(--surface)" : "var(--surface-2)", display: "flex", flexDirection: "column", gap: 3,
             }}>
               <button onClick={() => onDia(d)} style={{
-                alignSelf: "flex-start", border: 0, cursor: "pointer", fontSize: 11.5, fontWeight: 600, borderRadius: 99, minWidth: 22, height: 22,
+                alignSelf: "flex-start", border: 0, cursor: "pointer", fontSize: 12, fontWeight: 600, borderRadius: 99, minWidth: 22, height: 22,
                 background: eHoje ? "var(--navy)" : "transparent", color: eHoje ? "var(--navy-ink)" : doMes ? "var(--ink-2)" : "var(--ink-4)",
               }}>{d.getDate()}</button>
               {itens.slice(0, 3).map(t => <CartaoTarefa key={t.id} t={t} compacto onClick={() => onAbrir(t)} />)}
-              {itens.length > 3 && <button onClick={() => onDia(d)} style={{ border: 0, background: "transparent", fontSize: 11, color: "var(--navy)", cursor: "pointer", textAlign: "left", padding: 0 }}>+{itens.length - 3} mais</button>}
+              {itens.length > 3 && <button onClick={() => onDia(d)} style={{ border: 0, background: "transparent", fontSize: 12, color: "var(--navy)", cursor: "pointer", textAlign: "left", padding: 0 }}>+{itens.length - 3} mais</button>}
             </div>
           );
         })}
@@ -294,7 +294,7 @@ function CartaoTarefa({ t, onClick, compacto }: { t: UiTarefa; onClick: () => vo
         {t.quando && temHora(t.quando) && <span style={{ color: atrasada ? "var(--rose)" : "var(--ink-3)", fontWeight: 600, marginRight: 4 }}>{hhmm(t.quando)}</span>}
         {t.descricao}
       </span>
-      {!compacto && t.lead && <span style={{ fontSize: 10.5, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.lead.empresa}</span>}
+      {!compacto && t.lead && <span style={{ fontSize: 12, color: "var(--ink-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.lead.empresa}</span>}
     </button>
   );
 }
@@ -310,7 +310,7 @@ function LinhaTarefa({ t, onAbrir, onMudou, mostrarData }: { t: UiTarefa; onAbri
       >{t.completed && <Ic.Check size={11} />}</button>
       <button onClick={onAbrir} style={{ flex: 1, minWidth: 0, textAlign: "left", border: 0, background: "transparent", cursor: "pointer", padding: 0 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", textDecoration: t.completed ? "line-through" : undefined }}>{t.descricao}</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 3, fontSize: 11.5, color: "var(--ink-3)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 3, fontSize: 12, color: "var(--ink-3)" }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: COR_TIPO[t.tipo], fontWeight: 600 }}>
             <span style={{ width: 7, height: 7, borderRadius: 99, background: COR_TIPO[t.tipo] }} />{rotuloTipo(t.tipo)}
           </span>
@@ -394,7 +394,7 @@ function AtividadeModal({ dia, tarefa, onClose, onOpenLead }: { dia?: Date; tare
                 <Ic.Briefcase size={13} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 600 }}>{leadSel.empresa}</div>
-                  <div style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{leadSel.contato}</div>
+                  <div style={{ fontSize: 12, color: "var(--ink-3)" }}>{leadSel.contato}</div>
                 </div>
                 {onOpenLead && <Btn size="sm" variant="link" onClick={onOpenLead}>Abrir ficha</Btn>}
                 {meu && <Btn size="sm" variant="ghost" onClick={() => setLeadId("")}>Trocar</Btn>}
@@ -402,14 +402,14 @@ function AtividadeModal({ dia, tarefa, onClose, onOpenLead }: { dia?: Date; tare
             ) : (
               <div style={{ border: "1px solid var(--line)", borderRadius: 8, overflow: "hidden" }}>
                 <div style={{ padding: "7px 10px", fontSize: 12, color: "var(--amber-text)", background: "var(--amber-soft)", display: "flex", alignItems: "center", gap: 6 }}>
-                  <Ic.Briefcase size={12} /> Atividade sem cliente <span style={{ marginLeft: "auto", fontSize: 11 }}>(escolha abaixo para vincular)</span>
+                  <Ic.Briefcase size={12} /> Atividade sem cliente <span style={{ marginLeft: "auto", fontSize: 12 }}>(escolha abaixo para vincular)</span>
                 </div>
                 <div style={{ padding: 8, borderTop: "1px solid var(--line)" }}>
                   <Input full size="sm" icon={<Ic.Search size={12} />} value={buscaLead} onChange={e => setBuscaLead(e.target.value)} placeholder="Buscar cliente por empresa ou contato…" />
                 </div>
                 <div style={{ maxHeight: 150, overflowY: "auto", borderTop: "1px solid var(--line)" }}>
                   {leadsFiltrados.map(l => (
-                    <button key={l.id} type="button" onClick={() => setLeadId(l.id)} className="nav-item" style={{ display: "flex", width: "100%", gap: 8, padding: "6px 10px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left", fontSize: 12.5 }}>
+                    <button key={l.id} type="button" onClick={() => setLeadId(l.id)} className="nav-item" style={{ display: "flex", width: "100%", gap: 8, padding: "6px 10px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left", fontSize: 13 }}>
                       <span style={{ fontWeight: 600 }}>{l.empresa}</span><span style={{ color: "var(--ink-3)" }}>{l.contato}</span>
                     </button>
                   ))}
@@ -463,7 +463,7 @@ function EtiquetasView({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
     <div style={{ padding: "14px 18px" }}>
       <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}><b style={{ color: "var(--ink)" }}>{pendentes}</b> atividades pendentes</span>
+          <span style={{ fontSize: 13, color: "var(--ink-3)" }}><b style={{ color: "var(--ink)" }}>{pendentes}</b> atividades pendentes</span>
           <div style={{ flex: 1 }} />
           <div style={{ width: 220 }}><Input full size="sm" icon={<Ic.Search size={12} />} value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar…" /></div>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-2)", cursor: "pointer" }}>
@@ -480,7 +480,7 @@ function EtiquetasView({ onOpenLead }: { onOpenLead: (l: UiLead) => void }) {
                 style={{ display: "flex", alignItems: "center", gap: 7, border: 0, background: "transparent", cursor: "pointer", padding: "4px 0", fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>
                 <span style={{ display: "inline-flex", transform: fechado ? "rotate(-90deg)" : undefined, transition: "transform .15s" }}><Ic.ChevronDown size={13} /></span>
                 <span style={{ width: 8, height: 8, borderRadius: 99, background: COR_TIPO[tp.id] }} />{tp.label}
-                <span style={{ fontSize: 11, color: "var(--ink-4)", fontWeight: 500 }}>{itens.length}</span>
+                <span style={{ fontSize: 12, color: "var(--ink-4)", fontWeight: 500 }}>{itens.length}</span>
               </button>
               {!fechado && (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 6 }}>
@@ -578,8 +578,8 @@ function NotasPanel() {
               }}>
                 <Ic.Doc size={13} />
                 <span style={{ minWidth: 0 }}>
-                  <span style={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "var(--ink)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{n.titulo}</span>
-                  {n.categoria && <span style={{ fontSize: 11, color: "var(--ink-3)" }}>{n.categoria}</span>}
+                  <span style={{ display: "block", fontSize: 13, fontWeight: 600, color: "var(--ink)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{n.titulo}</span>
+                  {n.categoria && <span style={{ fontSize: 12, color: "var(--ink-3)" }}>{n.categoria}</span>}
                 </span>
               </button>
             ))}
@@ -592,7 +592,7 @@ function NotasPanel() {
             <Input full autoFocus value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título da nota" />
             <Input full size="sm" value={categoria} onChange={e => setCategoria(e.target.value)} placeholder="Categoria (opcional), ex.: Reunião" />
             <textarea value={conteudo} onChange={e => setConteudo(e.target.value)} rows={18} placeholder="Escreva aqui…" style={{
-              width: "100%", resize: "vertical", border: "1px solid var(--line)", borderRadius: 8, padding: 12, fontFamily: "inherit", fontSize: 13.5, lineHeight: 1.6, color: "var(--ink)", background: "var(--surface)",
+              width: "100%", resize: "vertical", border: "1px solid var(--line)", borderRadius: 8, padding: 12, fontFamily: "inherit", fontSize: 14, lineHeight: 1.6, color: "var(--ink)", background: "var(--surface)",
             }} />
             <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
               <Btn onClick={() => setEditando(false)}>Cancelar</Btn>
@@ -604,7 +604,7 @@ function NotasPanel() {
             <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
               <div style={{ flex: 1 }}>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em" }}>{atual.titulo}</h2>
-                <div style={{ fontSize: 11.5, color: "var(--ink-4)", marginTop: 4, display: "flex", gap: 8 }}>
+                <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 4, display: "flex", gap: 8 }}>
                   <span>Atualizada em {new Date(atual.updated_at).toLocaleDateString("pt-BR")}</span>
                   {atual.categoria && <span>· {atual.categoria}</span>}
                 </div>
@@ -637,7 +637,7 @@ const segBtn = (on: boolean): React.CSSProperties => ({
   background: on ? "var(--navy)" : "transparent", color: on ? "var(--navy-ink)" : "var(--ink-2)",
 });
 export const chip = (on: boolean, cor: string): React.CSSProperties => ({
-  display: "inline-flex", alignItems: "center", gap: 5, cursor: "pointer", borderRadius: 99, padding: "3px 10px", fontSize: 11.5, fontWeight: 600,
+  display: "inline-flex", alignItems: "center", gap: 5, cursor: "pointer", borderRadius: 99, padding: "3px 10px", fontSize: 12, fontWeight: 600,
   border: `1px solid ${on ? cor : "var(--line)"}`, background: on ? cor : "var(--surface)", color: on ? "white" : "var(--ink-2)",
 });
 const selectChip: React.CSSProperties = { border: "1px solid var(--navy)", color: "var(--navy)", background: "var(--navy-soft)", borderRadius: 8, padding: "5px 8px", fontSize: 12, fontWeight: 600, fontFamily: "inherit" };
@@ -646,4 +646,4 @@ export const shell: React.CSSProperties = { maxWidth: "100%", maxHeight: "90vh",
 export const modalHead: React.CSSProperties = { padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 };
 export const iconeHead: React.CSSProperties = { width: 28, height: 28, borderRadius: 8, background: "var(--navy)", color: "white", display: "inline-flex", alignItems: "center", justifyContent: "center" };
 export const xBtn: React.CSSProperties = { background: "transparent", border: 0, color: "var(--ink-3)", cursor: "pointer", padding: 6 };
-export const erroBox: React.CSSProperties = { background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 8, fontSize: 12.5 };
+export const erroBox: React.CSSProperties = { background: "var(--rose-soft)", border: "1px solid var(--rose-border)", color: "var(--rose)", padding: "9px 12px", borderRadius: 8, fontSize: 13 };

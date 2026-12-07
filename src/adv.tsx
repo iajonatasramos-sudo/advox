@@ -78,7 +78,7 @@ export function AdvDashboard({ onOpenCaso }: { onOpenCaso: (c: UiCaso) => void }
         background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 6,
       }}>
         <Input icon={<Ic.Search size={13} />} placeholder="Buscar por cliente…" value="" onChange={()=>{}} />
-        <div style={{ marginLeft: "auto", fontSize: 11.5, color: "var(--ink-3)", display: "inline-flex", alignItems: "center", gap: 4 }}>
+        <div style={{ marginLeft: "auto", fontSize: 12, color: "var(--ink-3)", display: "inline-flex", alignItems: "center", gap: 4 }}>
           <Ic.Info size={11} /> Arraste cards entre colunas para atualizar status.
         </div>
       </div>
@@ -139,7 +139,7 @@ function AdvKanban({ onOpenCaso, casos }: { onOpenCaso: (c: UiCaso) => void; cas
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", borderBottom: "1px solid var(--line)" }}>
               <span style={{ width: 6, height: 6, borderRadius: 99, background: col.color }} />
               <span style={{ fontSize: 12, fontWeight: 600 }}>{col.label}</span>
-              <span style={{ fontSize: 11, color: "var(--ink-4)" }}>{items.length}</span>
+              <span style={{ fontSize: 12, color: "var(--ink-4)" }}>{items.length}</span>
             </div>
             <div style={{ flex: 1, overflowY: "auto", padding: 8, display: "flex", flexDirection: "column", gap: 8 }}>
               {items.map(c => (
@@ -153,7 +153,7 @@ function AdvKanban({ onOpenCaso, casos }: { onOpenCaso: (c: UiCaso) => void; cas
                   isDragging={dragId === c.id}
                 />
               ))}
-              {items.length === 0 && <div style={{ padding: 20, fontSize: 11.5, color: "var(--ink-4)", textAlign: "center" }}>{isTarget ? "Solte aqui" : "Vazio"}</div>}
+              {items.length === 0 && <div style={{ padding: 20, fontSize: 12, color: "var(--ink-4)", textAlign: "center" }}>{isTarget ? "Solte aqui" : "Vazio"}</div>}
             </div>
           </div>
         );
@@ -180,7 +180,7 @@ function CasoCard({ caso, onClick, onDragStart, onDragEnd, isDragging }: {
       style={{
         background: "var(--surface)",
         border: `1px solid ${overdue ? "oklch(0.80 0.08 25)" : "var(--line)"}`,
-        borderRadius: 5, padding: "10px 11px",
+        borderRadius: 6, padding: "10px 11px",
         display: "flex", flexDirection: "column", gap: 7,
         cursor: onDragStart ? "grab" : "pointer",
         opacity: isDragging ? 0.4 : 1,
@@ -193,10 +193,10 @@ function CasoCard({ caso, onClick, onDragStart, onDragEnd, isDragging }: {
       <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>{caso.lead?.empresa ?? "—"}</div>
       <div style={{ fontSize: 13, color: "var(--ink-3)" }}>{caso.lead?.contato}</div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 6, borderTop: "1px dashed var(--line)", marginTop: 2 }}>
-        <span style={{ fontSize: 11, color: overdue ? "var(--rose)" : "var(--ink-3)", display: "inline-flex", alignItems: "center", gap: 4, fontWeight: overdue ? 500 : 400 }}>
+        <span style={{ fontSize: 12, color: overdue ? "var(--rose)" : "var(--ink-3)", display: "inline-flex", alignItems: "center", gap: 4, fontWeight: overdue ? 500 : 400 }}>
           <Ic.Clock size={10} /> {caso.dias_indicacao}d desde indicação
         </span>
-        <span className="mono" style={{ fontSize: 11, color: "var(--ink-3)" }}>{fmtBRL(Number(caso.multa || 0))}</span>
+        <span className="mono" style={{ fontSize: 12, color: "var(--ink-3)" }}>{fmtBRL(Number(caso.multa || 0))}</span>
       </div>
     </div>
   );
@@ -226,13 +226,13 @@ export function AdvCasoDetail({ caso: casoProp, onBack }: { caso: UiCaso; onBack
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
       <div style={{ padding: "12px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 10, background: "var(--surface-2)" }}>
-        <button onClick={onBack} style={{ background: "transparent", border: 0, color: "var(--ink-2)", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5, padding: 4, fontSize: 12.5 }}>
+        <button onClick={onBack} style={{ background: "transparent", border: 0, color: "var(--ink-2)", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5, padding: 4, fontSize: 13 }}>
           <Ic.ArrowLeft size={13} /> Casos
         </button>
         <span style={{ color: "var(--ink-4)" }}>/</span>
         <span style={{ fontSize: 14, color: "var(--ink)" }}>{caso.lead?.empresa ?? "Cliente sem nome"}</span>
         <div style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }}>
-          <span style={{ fontSize: 11.5, color: "var(--ink-3)" }}>SLA atual</span>
+          <span style={{ fontSize: 12, color: "var(--ink-3)" }}>SLA atual</span>
           <span style={{
             fontSize: 12, fontWeight: 600,
             color: caso.sla_dias > 5 ? "var(--rose)" : "var(--ink)",
@@ -254,7 +254,7 @@ export function AdvCasoDetail({ caso: casoProp, onBack }: { caso: UiCaso; onBack
               <StatusPill stage={caso.status} pipeline={PIPELINE_JURIDICO_DB} />
               {caso.lead?.operadora && <OperadoraTag op={caso.lead.operadora} />}
               <Badge>{caso.tipo}</Badge>
-              <span style={{ fontSize: 12.5, color: "var(--ink-2)" }}>Multa estimada: <span className="mono" style={{ fontWeight: 600 }}>{fmtBRL(Number(caso.multa || 0))}</span></span>
+              <span style={{ fontSize: 13, color: "var(--ink-2)" }}>Multa estimada: <span className="mono" style={{ fontWeight: 600 }}>{fmtBRL(Number(caso.multa || 0))}</span></span>
             </div>
           </div>
 
@@ -272,8 +272,8 @@ export function AdvCasoDetail({ caso: casoProp, onBack }: { caso: UiCaso; onBack
                     border: `1px solid ${isCurrent ? "var(--navy)" : "var(--line-2)"}`,
                     background: isCurrent ? "var(--navy)" : "var(--surface)",
                     color: isCurrent ? "var(--navy-ink)" : "var(--ink)",
-                    borderRadius: 5,
-                    fontSize: 11.5, fontWeight: 500, cursor: isCurrent ? "default" : "pointer",
+                    borderRadius: 6,
+                    fontSize: 12, fontWeight: 500, cursor: isCurrent ? "default" : "pointer",
                   }}>
                     <span style={{ width: 6, height: 6, borderRadius: 99, background: stage.color }} />
                     {stage.label}
@@ -355,14 +355,14 @@ function CasoNotas({ casoId }: { casoId: string }) {
         <textarea value={novo} onChange={e=>setNovo(e.target.value)} placeholder="Adicionar nota…"
           style={{ width: "100%", minHeight: 56, border: 0, outline: 0, resize: "vertical", fontFamily: "inherit", fontSize: 13, lineHeight: 1.5, background: "transparent" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 6 }}>
-          <label style={{ fontSize: 11.5, color: "var(--ink-2)", display: "inline-flex", alignItems: "center", gap: 5 }}>
+          <label style={{ fontSize: 12, color: "var(--ink-2)", display: "inline-flex", alignItems: "center", gap: 5 }}>
             <input type="checkbox" checked={interno} onChange={e=>setInterno(e.target.checked)} /> Nota interna (só visível para o time jurídico)
           </label>
           <Btn variant="primary" size="sm" style={{ marginLeft: "auto" }} onClick={submit} disabled={!novo.trim()}>Adicionar</Btn>
         </div>
       </div>
       <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 6 }}>
-        {notas === null ? <div style={{ padding: 20, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>Carregando…</div>
+        {notas === null ? <div style={{ padding: 20, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>Carregando…</div>
           : notas.length === 0 ? <Empty icon={<Ic.Clock size={18} />} title="Sem notas ainda" />
           : notas.map((n, i) => (
             <div key={n.id} style={{ display: "flex", gap: 12, padding: "12px 14px", borderBottom: i < notas.length - 1 ? "1px solid var(--line)" : 0, background: n.interno ? "color-mix(in oklch, var(--amber-soft) 60%, transparent)" : "transparent" }}>
@@ -371,11 +371,11 @@ function CasoNotas({ casoId }: { casoId: string }) {
               </span>
               <div style={{ flex: 1 }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
-                  <span style={{ fontSize: 12.5, fontWeight: 500 }}>{n.autor?.nome ?? "—"}</span>
-                  <span style={{ fontSize: 11, color: "var(--ink-4)" }}>{new Date(n.created_at).toLocaleString("pt-BR")}</span>
+                  <span style={{ fontSize: 13, fontWeight: 500 }}>{n.autor?.nome ?? "—"}</span>
+                  <span style={{ fontSize: 12, color: "var(--ink-4)" }}>{new Date(n.created_at).toLocaleString("pt-BR")}</span>
                   {n.interno && <Badge bg="var(--gold-soft)" border="var(--gold-border)" color="var(--gold-deep)">Interno</Badge>}
                 </div>
-                <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.5, marginTop: 3 }}>{n.texto}</div>
+                <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5, marginTop: 3 }}>{n.texto}</div>
               </div>
             </div>
           ))}
@@ -425,11 +425,11 @@ export function AdvPrazos() {
                   flexShrink: 0,
                 }}>
                   <span style={{ fontSize: 14, fontWeight: 700 }} className="mono">{parseDateOnly(p.data).getDate()}</span>
-                  <span style={{ fontSize: 9 }}>{["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][parseDateOnly(p.data).getMonth()]}</span>
+                  <span style={{ fontSize: 12 }}>{["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][parseDateOnly(p.data).getMonth()]}</span>
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{p.tipo}</div>
-                  <div style={{ fontSize: 11.5, color: "var(--ink-3)", marginTop: 3 }}>
+                  <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 3 }}>
                     {p.local ?? ""}
                   </div>
                 </div>

@@ -59,7 +59,7 @@ export function PerfilScreen({ user }: { user: User }) {
         <Avatar name={profile?.nome ?? user.nome} size={64} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 16, fontWeight: 600 }}>{profile?.nome ?? user.nome}</div>
-          <div style={{ fontSize: 12.5, color: "var(--ink-3)", marginTop: 3, wordBreak: "break-word" }}>
+          <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 3, wordBreak: "break-word" }}>
             {user.papel} · {profile?.email ?? user.email}
           </div>
           <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
@@ -82,7 +82,7 @@ export function PerfilScreen({ user }: { user: User }) {
           background: msg.kind === "ok" ? "var(--green-soft)" : "var(--rose-soft)",
           border: `1px solid ${msg.kind === "ok" ? "oklch(0.85 0.06 145)" : "var(--rose-border)"}`,
           color: msg.kind === "ok" ? "var(--green)" : "var(--rose)",
-          padding: "9px 12px", borderRadius: 5, fontSize: 12.5,
+          padding: "9px 12px", borderRadius: 6, fontSize: 13,
         }}>{msg.text}</div>
       )}
 
@@ -140,7 +140,7 @@ function SegurancaTab() {
             background: msg.kind === "ok" ? "var(--green-soft)" : "var(--rose-soft)",
             border: `1px solid ${msg.kind === "ok" ? "oklch(0.85 0.06 145)" : "var(--rose-border)"}`,
             color: msg.kind === "ok" ? "var(--green)" : "var(--rose)",
-            padding: "9px 12px", borderRadius: 5, fontSize: 12.5, marginBottom: 12,
+            padding: "9px 12px", borderRadius: 6, fontSize: 13, marginBottom: 12,
           }}>{msg.text}</div>
         )}
         <div className="grid-3col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14 }}>
@@ -218,11 +218,11 @@ function LGPDTab({ signOut }: { signOut: () => Promise<void> }) {
           background: msg.kind === "ok" ? "var(--green-soft)" : "var(--rose-soft)",
           border: `1px solid ${msg.kind === "ok" ? "oklch(0.85 0.06 145)" : "var(--rose-border)"}`,
           color: msg.kind === "ok" ? "var(--green)" : "var(--rose)",
-          padding: "9px 12px", borderRadius: 5, fontSize: 12.5,
+          padding: "9px 12px", borderRadius: 6, fontSize: 13,
         }}>{msg.text}</div>
       )}
       <Section title="Seus dados">
-        <p style={{ margin: 0, fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.6 }}>
+        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
           Sob a LGPD, você tem o direito de exportar todos os seus dados pessoais armazenados no Advox em formato legível, ou de solicitar a suspensão e exclusão completa da sua conta.
         </p>
         <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
@@ -244,15 +244,15 @@ function AceitesView() {
     if (!profile?.id) return;
     meusAceites(profile.id).then(setList);
   }, [profile?.id]);
-  if (!list) return <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>Carregando…</div>;
+  if (!list) return <div style={{ fontSize: 13, color: "var(--ink-3)" }}>Carregando…</div>;
   if (list.length === 0) return (
-    <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+    <div style={{ fontSize: 13, color: "var(--ink-3)" }}>
       Nenhum aceite registrado.{" "}
       <span style={{ color: "var(--ink-4)" }}>(Versão atual: Termos {TERMOS_VERSAO} · Política {POLITICA_VERSAO})</span>
     </div>
   );
   return (
-    <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.6 }}>
+    <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
       {list.map((a, i) => (
         <KV key={i}
           k={a.tipo === "termos_uso" ? "Termos de Uso" : "Política de Privacidade"}
@@ -293,17 +293,17 @@ export function NotifPanel({ open, onClose }: { open: boolean; onClose: () => vo
           <span style={{ fontSize: 13, fontWeight: 600 }}>Notificações</span>
           {unread > 0 && <Badge dotColor="var(--rose)" bg="var(--rose-soft)" border="oklch(0.85 0.05 25)" color="var(--rose)">{unread} novas</Badge>}
           <button onClick={async () => { if (profile?.id) await marcarTodasLidas(profile.id); }}
-            style={{ marginLeft: "auto", background: "transparent", border: 0, color: "var(--ink-3)", fontSize: 11.5, cursor: "pointer" }}>
+            style={{ marginLeft: "auto", background: "transparent", border: 0, color: "var(--ink-3)", fontSize: 12, cursor: "pointer" }}>
             Marcar tudo lido
           </button>
         </div>
         <div style={{ overflow: "auto", flex: 1 }}>
           {items === null ? (
-            <div style={{ padding: 24, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>Carregando…</div>
+            <div style={{ padding: 24, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>Carregando…</div>
           ) : items.length === 0 ? (
-            <div style={{ padding: 30, textAlign: "center", color: "var(--ink-3)", fontSize: 12.5 }}>
+            <div style={{ padding: 30, textAlign: "center", color: "var(--ink-3)", fontSize: 13 }}>
               Sem notificações no momento.
-              <div style={{ marginTop: 8, fontSize: 11, color: "var(--ink-4)" }}>
+              <div style={{ marginTop: 8, fontSize: 12, color: "var(--ink-4)" }}>
                 Você será avisado quando casos avançarem, sua conta for aprovada, etc.
               </div>
             </div>
@@ -316,13 +316,13 @@ export function NotifPanel({ open, onClose }: { open: boolean; onClose: () => vo
                 background: n.lida ? "transparent" : "var(--navy-soft)",
                 cursor: "pointer",
               }}>
-              <span style={{ width: 26, height: 26, borderRadius: 5, background: "var(--surface-3)", color: "var(--ink-2)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <span style={{ width: 26, height: 26, borderRadius: 6, background: "var(--surface-3)", color: "var(--ink-2)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 {icone(n.tipo)}
               </span>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 12.5, color: "var(--ink)", fontWeight: 500, lineHeight: 1.4 }}>{n.titulo}</div>
+                <div style={{ fontSize: 13, color: "var(--ink)", fontWeight: 500, lineHeight: 1.4 }}>{n.titulo}</div>
                 {n.texto && <div style={{ fontSize: 12, color: "var(--ink-2)", lineHeight: 1.45, marginTop: 2 }}>{n.texto}</div>}
-                <div style={{ fontSize: 11, color: "var(--ink-4)", marginTop: 3 }}>{new Date(n.created_at).toLocaleString("pt-BR")}</div>
+                <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 3 }}>{new Date(n.created_at).toLocaleString("pt-BR")}</div>
               </div>
               {!n.lida && <span style={{ width: 6, height: 6, borderRadius: 99, background: "var(--navy)", marginTop: 6 }} />}
             </div>
@@ -388,7 +388,7 @@ function OnbCard({ icon, titulo, desc, cta, highlight }: { icon: React.ReactNode
         display: "inline-flex", alignItems: "center", justifyContent: "center",
       }}>{icon}</span>
       <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>{titulo}</div>
-      <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.5, flex: 1 }}>{desc}</div>
+      <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5, flex: 1 }}>{desc}</div>
       <div style={{ marginTop: 4 }}>{cta}</div>
     </div>
   );
@@ -409,7 +409,7 @@ export function ErrorScreen({ code = 404, onBack }: { code?: number; onBack: () 
     <div style={{ padding: 60, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", minHeight: "60vh" }}>
       <div className="mono" style={{ fontSize: 80, fontWeight: 700, color: "var(--ink-4)", letterSpacing: "-0.05em", lineHeight: 1 }}>{code}</div>
       <h1 style={{ margin: "16px 0 8px", fontSize: 22, fontWeight: 600 }}>{t.titulo}</h1>
-      <p style={{ maxWidth: 480, color: "var(--ink-2)", fontSize: 13.5, lineHeight: 1.55, margin: 0 }}>{t.desc}</p>
+      <p style={{ maxWidth: 480, color: "var(--ink-2)", fontSize: 14, lineHeight: 1.55, margin: 0 }}>{t.desc}</p>
       <div style={{ marginTop: 20, display: "flex", gap: 8 }}>
         <Btn variant="primary" onClick={onBack}>{t.cta}</Btn>
       </div>
