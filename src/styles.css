@@ -463,3 +463,14 @@ button.org-cartao:hover { border-color: var(--line-2); box-shadow: var(--shadow-
 .logo-escuro { display: none; }
 :root[data-tema="grey"] .logo-claro, :root[data-tema="dark"] .logo-claro { display: none; }
 :root[data-tema="grey"] .logo-escuro, :root[data-tema="dark"] .logo-escuro { display: block; }
+
+/* ---------- Proposta: só a folha vai para a impressão ---------- */
+.so-imprimir { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  body * { visibility: hidden !important; }
+  .proposta-impressao, .proposta-impressao * { visibility: visible !important; }
+  .proposta-impressao { position: absolute; left: 0; top: 0; width: 100%; max-width: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .proposta-impressao .nao-imprimir { display: none !important; }
+  .proposta-impressao .so-imprimir { display: block !important; }
+}

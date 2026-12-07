@@ -21,6 +21,7 @@ import {
   type Persona, type Representante, type User as MockUser,
 } from "./data";
 import { useLiveNotificacoes, useRevendaInfo, useApplyRevendaTheme, rotuloPapel, type UiLead as Lead, type UiCaso as Caso } from "./lib/data-live";
+import { RadarFidelidade, PosVendaTela, MetasTela, ComissoesTela, RelatoriosTela, rodarRadarDiario } from "./vendas";
 import { useAuth, AuthGate, PendingApproval, AuthLoading, ProfileErrorScreen, NovaSenha, type Profile } from "./auth";
 
 const PAPEL_TO_PERSONA: Record<Profile["papel"], Persona> = {
@@ -45,18 +46,27 @@ const NAV: Record<Persona, NavItem[]> = {
     { id: "dashboard",  label: "Painel",          icon: <Ic.Dashboard size={14} /> },
     { id: "agenda",     label: "Minha agenda",    icon: <Ic.Calendar size={14} /> },
     { id: "clientes",   label: "Clientes",        icon: <Ic.Users size={14} /> },
+    { id: "fidelidade", label: "Fidelidade",      icon: <Ic.Clock size={14} /> },
+    { id: "posvenda",   label: "Pós-venda",       icon: <Ic.Flag size={14} /> },
     { id: "tarefas",    label: "Tarefas",         icon: <Ic.Check size={14} /> },
     { id: "casos",      label: "Leads no jurídico", icon: <Ic.Scale size={14} /> },
+    { id: "comissoes",  label: "Comissões",       icon: <Ic.Money size={14} /> },
+    { id: "relatorios", label: "Relatórios",      icon: <Ic.Pipeline size={14} /> },
     { id: "advoxchat",  label: "Painel AdvoxChat", icon: <Ic.Whats size={14} /> },
   ],
   coord: [
     { id: "dashboard", label: "Painel",            icon: <Ic.Dashboard size={14} /> },
     { id: "agenda",    label: "Minha agenda",      icon: <Ic.Calendar size={14} /> },
     { id: "clientes",  label: "Clientes",          icon: <Ic.Briefcase size={14} /> },
+    { id: "fidelidade", label: "Fidelidade",       icon: <Ic.Clock size={14} /> },
+    { id: "posvenda",  label: "Pós-venda",         icon: <Ic.Flag size={14} /> },
     { id: "time",      label: "Meu time",          icon: <Ic.Users size={14} /> },
     { id: "leads",     label: "Leads da equipe",   icon: <Ic.Briefcase size={14} /> },
     { id: "casos",     label: "Leads no jurídico", icon: <Ic.Scale size={14} /> },
     { id: "tarefas",   label: "Tarefas da equipe", icon: <Ic.Check size={14} /> },
+    { id: "metas",     label: "Metas",             icon: <Ic.Spark size={14} /> },
+    { id: "comissoes", label: "Comissões",         icon: <Ic.Money size={14} /> },
+    { id: "relatorios", label: "Relatórios",       icon: <Ic.Pipeline size={14} /> },
     { id: "advoxchat", label: "Painel AdvoxChat",  icon: <Ic.Whats size={14} /> },
   ],
   adv: [
@@ -144,6 +154,8 @@ function AppInner({ profile }: { profile: Profile }) {
     if (inicio) window.history.replaceState(null, "", window.location.pathname);
   }, [inicio]);
   useEffect(() => { if (!isMobile) setDrawerOpen(false); }, [isMobile]);
+  // Radar de fidelidade: cria as tarefas de ligação do dia (uma vez por dia).
+  useEffect(() => { if (persona === "rep" || persona === "coord") rodarRadarDiario(); }, [persona]);
   useEffect(() => { setDrawerOpen(false); }, [route, persona, openLead, openCaso]);
 
   const renderMain = () => {
@@ -156,6 +168,10 @@ function AppInner({ profile }: { profile: Profile }) {
       if (route === "clientes")   return <Clientes onOpenLead={setOpenLead} />;
       if (route === "advoxchat")  return <PainelAdvoxChat onOpenLead={setOpenLead} abaInicial={inicio?.aba} />;
       if (route === "tarefas")    return <RepTarefas />;
+      if (route === "fidelidade") return <RadarFidelidade onOpenLead={setOpenLead} onDesbloquear={() => setModal(true)} />;
+      if (route === "posvenda")   return <PosVendaTela onOpenLead={setOpenLead} />;
+      if (route === "comissoes")  return <ComissoesTela />;
+      if (route === "relatorios") return <RelatoriosTela />;
       if (route === "casos")      return <RepCasos onOpenLead={setOpenLead} />;
       if (route === "perfil")     return <PerfilScreen user={user} />;
     }
@@ -169,6 +185,11 @@ function AppInner({ profile }: { profile: Profile }) {
       if (route === "leads")     return <CoordLeads onOpenLead={setOpenLead} focusRep={coordFocusRep} onClearFocus={() => setCoordFocusRep(undefined)} />;
       if (route === "casos")     return <CoordCasos onOpenLead={setOpenLead} />;
       if (route === "tarefas")   return <CoordTarefas />;
+      if (route === "fidelidade") return <RadarFidelidade onOpenLead={setOpenLead} onDesbloquear={() => setModal(true)} />;
+      if (route === "posvenda")  return <PosVendaTela onOpenLead={setOpenLead} />;
+      if (route === "metas")     return <MetasTela />;
+      if (route === "comissoes") return <ComissoesTela />;
+      if (route === "relatorios") return <RelatoriosTela />;
       if (route === "perfil")    return <PerfilScreen user={user} />;
     }
     if (persona === "adv") {

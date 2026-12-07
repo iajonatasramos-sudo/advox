@@ -10,6 +10,13 @@ import { iniciarTema } from "./tema";
 
 iniciarTema();
 
+// App instalável (PWA): só em produção, para não atrapalhar o Vite em dev.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((e) => console.warn("[Advox] service worker:", e));
+  });
+}
+
 /**
  * Vínculo com a extensão AdvoxChat: o botão "Painel AdvoxChat" abre
  * `/?painel=advoxchat#advox_th=<token_hash>`. Trocamos o hash por uma sessão

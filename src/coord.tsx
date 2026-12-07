@@ -13,6 +13,7 @@ import {
   type UiLead,
 } from "./lib/data-live";
 import { BrandingModal } from "./branding-modal";
+import { MetaResumo, estaParado, diasAteFidelidade } from "./vendas";
 
 /* === Tipo do rep no time (do Supabase) === */
 type TeamRepRow = {
@@ -102,8 +103,12 @@ export function CoordDashboard({ onOpenLead, onIr }: { onOpenLead: (l: UiLead) =
   const pendencias: { texto: string; tom: string; acao?: { rotulo: string; rota: string } }[] = [];
   if (tarefasAtrasadas.length) pendencias.push({ texto: `${tarefasAtrasadas.length} ${tarefasAtrasadas.length === 1 ? "tarefa atrasada" : "tarefas atrasadas"} no time`, tom: "var(--rose)", acao: { rotulo: "Ver tarefas", rota: "tarefas" } });
   if (pendentes) pendencias.push({ texto: `${pendentes} ${pendentes === 1 ? "consultor esperando" : "consultores esperando"} aprovação`, tom: "var(--amber)", acao: { rotulo: "Aprovar", rota: "time" } });
-  const parados = abertos.filter(l => !l.proximo).length;
-  if (parados) pendencias.push({ texto: `${parados} ${parados === 1 ? "lead sem próximo passo" : "leads sem próximo passo"}`, tom: "var(--ink-4)", acao: { rotulo: "Ver leads", rota: "leads" } });
+  const parados = abertos.filter(estaParado).length;
+  if (parados) pendencias.push({ texto: `${parados} ${parados === 1 ? "lead parado" : "leads parados"} na mesma etapa`, tom: "var(--amber)", acao: { rotulo: "Ver relatório", rota: "relatorios" } });
+  const fidelidade = lista.filter(l => { const d = diasAteFidelidade(l); return d !== null && d >= 0 && d <= 30 && l.status !== "perdido"; }).length;
+  if (fidelidade) pendencias.push({ texto: `${fidelidade} ${fidelidade === 1 ? "cliente com fidelidade" : "clientes com fidelidade"} terminando em 30 dias`, tom: "var(--gold)", acao: { rotulo: "Ver fidelidade", rota: "fidelidade" } });
+  const semPosVenda = lista.filter(l => l.status === "fechado" && !l.pos_venda).length;
+  if (semPosVenda) pendencias.push({ texto: `${semPosVenda} ${semPosVenda === 1 ? "venda fechada sem" : "vendas fechadas sem"} acompanhamento de pós-venda`, tom: "var(--ink-4)", acao: { rotulo: "Ver pós-venda", rota: "posvenda" } });
 
   return (
     <div className="page-pad" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1240 }}>
@@ -136,6 +141,7 @@ export function CoordDashboard({ onOpenLead, onIr }: { onOpenLead: (l: UiLead) =
             <div className="titulo mono" style={{ fontSize: 28, fontWeight: 600, lineHeight: 1.1 }}>{noJuridico}</div>
             <div style={{ fontSize: 13, color: "var(--ink-3)" }}>{noJuridico === 1 ? "cliente sendo desbloqueado" : "clientes sendo desbloqueados"}</div>
           </div>
+          <MetaResumo leads={lista} />
         </div>
         <Funil leads={lista} onEtapa={onIr ? () => onIr("leads") : undefined} />
       </section>

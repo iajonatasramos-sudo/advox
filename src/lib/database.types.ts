@@ -18,9 +18,41 @@ export type CasoStatus =
   | "contratou" | "documentacao" | "extrajudicial"
   | "judicial" | "liberado" | "naoliberado" | "recusou";
 
+export type TipoNegocio = "nova" | "renovacao";
+export type PosVenda = "pedido_enviado" | "analise_operadora" | "pendencia" | "portabilidade" | "instalacao_agendada" | "ativado" | "cancelado";
+export type Produto = "movel" | "fibra" | "fixo" | "internet_dedicada" | "aparelho" | "outro";
+export type TipoVenda = "nova" | "portabilidade" | "migracao" | "renovacao";
+
 export type Database = {
   public: {
     Tables: {
+      lead_itens: {
+        Row: {
+          id: string; lead_id: string; produto: Produto; plano: string | null;
+          quantidade: number; valor_unit: number; tipo_venda: TipoVenda;
+          created_at: string; updated_at: string;
+        };
+        Insert: Partial<Omit<Database["public"]["Tables"]["lead_itens"]["Row"], "id" | "created_at" | "updated_at">> & { lead_id: string; produto: Produto };
+        Update: Partial<Database["public"]["Tables"]["lead_itens"]["Row"]>;
+      };
+      metas: {
+        Row: {
+          id: string; empresa_id: string; profile_id: string | null; revenda_id: string | null;
+          mes: string; valor: number; vendas: number; created_by: string | null;
+          created_at: string; updated_at: string;
+        };
+        Insert: Partial<Omit<Database["public"]["Tables"]["metas"]["Row"], "id" | "created_at" | "updated_at">> & { empresa_id: string; mes: string };
+        Update: Partial<Database["public"]["Tables"]["metas"]["Row"]>;
+      };
+      regras_comissao: {
+        Row: {
+          id: string; empresa_id: string; operadora: string; produto: Produto; tipo_venda: TipoVenda | null;
+          percentual: number; valor_fixo: number; estorno_dias: number; ativo: boolean;
+          created_at: string; updated_at: string;
+        };
+        Insert: Partial<Omit<Database["public"]["Tables"]["regras_comissao"]["Row"], "id" | "created_at" | "updated_at">> & { empresa_id: string; operadora: string; produto: Produto };
+        Update: Partial<Database["public"]["Tables"]["regras_comissao"]["Row"]>;
+      };
       revendas: {
         Row: {
           id: string;
@@ -86,10 +118,17 @@ export type Database = {
           email: string | null;
           fim_fidelidade: string | null;  // date (YYYY-MM-DD)
           motivo_perda: string | null;
+          tipo_negocio: TipoNegocio;      // venda nova × renovação (0024)
+          lead_origem_id: string | null;  // lead do qual esta renovação veio
+          status_mudou_em: string;        // trigger: quando entrou na etapa atual
+          fechado_em: string | null;      // trigger: quando virou "fechado"
+          pos_venda: PosVenda | null;
+          pos_venda_obs: string | null;
+          pos_venda_em: string | null;
           created_at: string;
           updated_at: string;
         };
-        Insert: Partial<Omit<Database["public"]["Tables"]["leads"]["Row"], "id" | "created_at" | "updated_at">> & {
+        Insert: Partial<Omit<Database["public"]["Tables"]["leads"]["Row"], "id" | "created_at" | "updated_at" | "status_mudou_em" | "fechado_em" | "pos_venda_em">> & {
           empresa: string; contato: string; operadora: Operadora;
           valor: number; status: LeadStatus; rep_id: string; revenda_id: string;
         };
@@ -129,6 +168,7 @@ export type Database = {
           tipo: TipoAtividade;
           completed: boolean;
           completed_at: string | null;
+          origem: string | null;         // "radar_60" etc. (tarefas automáticas)
           created_at: string;
         };
         Insert: Partial<Omit<Database["public"]["Tables"]["tarefas"]["Row"], "id" | "created_at">> & {

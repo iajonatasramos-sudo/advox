@@ -14,6 +14,7 @@ import { useAuth } from "./auth";
 import { supabase } from "./lib/supabase";
 import type { LeadStatus, Operadora, TipoAtividade } from "./lib/database.types";
 import { DocumentosLista } from "./docs";
+import { LeadItens, PosVendaCampo, PropostaModal, ImportarLeadsModal, MetaResumo, estaParado, diasNaEtapa } from "./vendas";
 
 export type Lead = UiLead;
 
@@ -29,9 +30,12 @@ export function RepDashboard({ onOpenLead, onOpenDesbloq }: { onOpenLead: (l: Ui
   const [view, setView] = useState<"kanban" | "lista">("kanban");
   const [filter, setFilter] = useState("");
   const [showNovo, setShowNovo] = useState(false);
-  const { leads, error } = useLiveLeads({ repId: profile?.id });
+  const [importar, setImportar] = useState(false);
+  const [tipo, setTipo] = useState<"todas" | "nova" | "renovacao">("todas");
+  const { leads: todosLeads, error } = useLiveLeads({ repId: profile?.id });
+  const leads = todosLeads && tipo !== "todas" ? todosLeads.filter(l => (l.tipo_negocio ?? "nova") === tipo) : todosLeads;
 
-  const lista = leads ?? [];
+  const lista = todosLeads ?? [];
   const abertos = lista.filter(l => !["fechado", "perdido"].includes(l.status));
   const emAberto = abertos.reduce((s, l) => s + Number(l.valor || 0), 0);
   const noJuridico = lista.filter(l => l.status === "travado" || l.status === "aguardando").length;
@@ -60,6 +64,7 @@ export function RepDashboard({ onOpenLead, onOpenDesbloq }: { onOpenLead: (l: Ui
             {numero("Em negociação", fmtBRL(emAberto), `${abertos.length} ${abertos.length === 1 ? "lead aberto" : "leads abertos"}`)}
             {numero("No jurídico", String(noJuridico), noJuridico === 1 ? "cliente sendo desbloqueado" : "clientes sendo desbloqueados")}
             {numero(`Fechado em ${mes}`, fmtBRL(valorMes), `${fechadosMes.length} ${fechadosMes.length === 1 ? "contrato" : "contratos"}`, valorMes ? "var(--green)" : undefined)}
+            <MetaResumo leads={lista} profileId={profile?.id} />
           </div>
         )}
       </div>
@@ -89,8 +94,17 @@ export function RepDashboard({ onOpenLead, onOpenDesbloq }: { onOpenLead: (l: Ui
             }}>{ic}{l}</button>
           ))}
         </div>
-        <Input icon={<Ic.Search size={13} />} placeholder="Buscar empresa ou contato" value={filter} onChange={e=>setFilter(e.target.value)} style={{ minWidth: 320 }} />
+        <div className="seg-rola" style={{ display: "inline-flex", background: "var(--surface-3)", border: "1px solid var(--line)", borderRadius: 5, padding: 2 }}>
+          {([["todas", "Todas"], ["nova", "Vendas novas"], ["renovacao", "Renovações"]] as const).map(([id, l]) => (
+            <button key={id} onClick={() => setTipo(id)} aria-pressed={tipo === id} style={{
+              padding: "5px 10px", fontSize: 12, fontWeight: 500, border: 0, borderRadius: 4, cursor: "pointer",
+              background: tipo === id ? "var(--surface)" : "transparent", color: tipo === id ? "var(--ink)" : "var(--ink-3)",
+            }}>{l}</button>
+          ))}
+        </div>
+        <Input icon={<Ic.Search size={13} />} placeholder="Buscar empresa ou contato" value={filter} onChange={e=>setFilter(e.target.value)} style={{ minWidth: 260 }} />
         <div className="toolbar-actions" style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
+          <Btn variant="ghost" size="sm" icon={<Ic.Upload size={13} />} onClick={() => setImportar(true)}>Importar planilha</Btn>
           <Btn variant="primary" size="sm" icon={<Ic.Plus size={13} />} onClick={() => setShowNovo(true)}>Novo lead</Btn>
         </div>
       </div>
@@ -100,6 +114,7 @@ export function RepDashboard({ onOpenLead, onOpenDesbloq }: { onOpenLead: (l: Ui
         : <RepLista filter={filter} onOpenLead={onOpenLead} leads={leads} />}
 
       {showNovo && <NovoLeadModal onClose={() => setShowNovo(false)} />}
+      {importar && <ImportarLeadsModal onClose={() => setImportar(false)} />}
     </div>
   );
 }
@@ -241,6 +256,12 @@ function LeadCard({ lead, onClick, onDragStart, onDragEnd, isDragging }: {
         </div>
       )}
       {!["fechado", "perdido"].includes(lead.status) && <div><FidelidadeBadge fim={lead.fim_fidelidade} /></div>}
+      {(estaParado(lead) || lead.tipo_negocio === "renovacao") && (
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", fontSize: 12 }}>
+          {lead.tipo_negocio === "renovacao" && <span style={{ padding: "2px 7px", borderRadius: 99, background: "var(--blue-soft)", color: "var(--ink-2)" }}>Renovação</span>}
+          {estaParado(lead) && <span style={{ padding: "2px 7px", borderRadius: 99, background: "var(--amber-soft)", color: "var(--amber-text)", fontWeight: 600 }}>Parado há {diasNaEtapa(lead)} dias</span>}
+        </div>
+      )}
       {lead.status === "perdido" && lead.motivo_perda && (
         <div style={{ fontSize: 11, color: "var(--ink-3)" }}>Motivo: {lead.motivo_perda}</div>
       )}
@@ -784,6 +805,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
   const { profile } = useAuth();
   const [tab, setTab] = useState("historico");
   const [editando, setEditando] = useState(false);
+  const [proposta, setProposta] = useState(false);
   const [perdendo, setPerdendo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   // Re-busca lead atualizado em tempo real (segue mudanças remotas)
@@ -843,6 +865,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
           <Btn variant="ghost" size="sm" icon={<Ic.Mail size={13} />} disabled={!lead.email}
             title={lead.email ?? "Cadastre o e-mail do contato"}
             onClick={() => contatar("email")}>Email</Btn>
+          <Btn variant="ghost" size="sm" icon={<Ic.Doc size={13} />} onClick={() => setProposta(true)}>Proposta</Btn>
           <Btn variant="ghost" size="sm" icon={<Ic.Edit size={13} />} onClick={() => setEditando(true)}>Editar</Btn>
           {!caso && <Btn variant="gold" size="sm" icon={<Ic.Unlock size={13} />} onClick={onOpenDesbloq}>Indicar para Advox</Btn>}
         </div>
@@ -857,9 +880,11 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
             <div style={{ flex: 1 }}>
               <h1 className="page-title" style={{ margin: 0, fontSize: 26, fontWeight: 600 }}>{lead.empresa}</h1>
               <div style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 10, fontSize: 12.5, color: "var(--ink-3)", flexWrap: "wrap" }}>
-                {lead.cnpj && <><span><span className="mono">{lead.cnpj}</span></span><span>·</span></>}
-                {(lead.cidade || lead.uf) && <><span>{lead.cidade ?? ""}{lead.uf ? `/${lead.uf}` : ""}</span><span>·</span></>}
-                <span>Origem: {lead.origem ?? "—"}</span>
+                {lead.cnpj && <span>CNPJ {lead.cnpj}</span>}
+                {(lead.cidade || lead.uf) && <span>{lead.cidade ?? ""}{lead.uf ? `/${lead.uf}` : ""}</span>}
+                {lead.origem && <span>Origem: {lead.origem}</span>}
+                {lead.tipo_negocio === "renovacao" && <Badge>Renovação</Badge>}
+                {estaParado(lead) && <span style={{ color: "var(--amber-text)", fontWeight: 600 }}>Parado há {diasNaEtapa(lead)} dias nesta etapa</span>}
               </div>
               <div style={{ marginTop: 10, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 <StatusPillDB stage={lead.status} />
@@ -919,6 +944,9 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
             </div>
           </div>
 
+          <PosVendaCampo lead={lead} />
+          <LeadItens lead={lead} />
+
           <Tabs active={tab} onChange={setTab} tabs={[
             { id: "historico", label: "Histórico", icon: <Ic.Clock size={13} /> },
             { id: "tarefas", label: "Tarefas", icon: <Ic.Check size={13} /> },
@@ -930,6 +958,7 @@ export function RepLeadDetail({ lead: leadProp, onBack, onOpenDesbloq }: { lead:
           {tab === "tarefas" && <TarefasLead leadId={lead.id} />}
           {tab === "documentos" && <DocumentosLista parent={{ kind: "lead", id: lead.id }} />}
           {tab === "comercial" && <DadosComerciais lead={lead} />}
+          {proposta && <PropostaModal lead={lead} onClose={() => setProposta(false)} />}
         </div>
 
         <aside style={{ borderLeft: "1px solid var(--line)", background: "var(--surface-2)", overflow: "auto" }}>
