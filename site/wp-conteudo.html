@@ -1,0 +1,670 @@
+<!-- wp:html -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- WordPress: tira margens e larguras do tema ---------- */
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0!important;background:#01153f!important}
+.wp-site-blocks{padding:0!important;margin:0!important}
+.wp-site-blocks>*,.wp-block-post-content,.wp-block-post-content>*,.entry-content>*{margin-block-start:0!important;margin-block-end:0!important;max-width:none!important;padding:0!important}
+.wp-block-post-content{margin:0!important}
+
+/* ---------- tokens ---------- */
+#advox{
+  /* escuro: azul-noite da marca */
+  --n-bg:#01153f; --n-card:#0a2252; --n-raised:#12306a; --n-line:rgba(238,242,248,.10);
+  --n-tx:#eef2f8; --n-tx2:#b4c0d4; --n-tx3:#8a9ab5;
+  /* claro */
+  --l-bg:#f5f7fa; --l-card:#ffffff; --l-raised:#eceff4; --l-line:rgba(14,26,51,.09);
+  --l-tx:#0e1a33; --l-tx2:#4b5565; --l-tx3:#667085;
+  /* marca */
+  --azul:#0070e0; --azul-2:#005fc2; --azul-tx:#0058b8; --ceu:#00b0f0;
+  --verde:#16a34a; --vermelho:#dc2626; --ambar:#c98a0b;
+  --t-hero:clamp(40px,5vw,72px); --t-h2:clamp(32px,3.2vw,44px); --t-h3:20px; --t-lead:19px; --t-body:16px; --t-sm:14px; --t-xs:13px;
+  --r-ctl:8px; --r-card:16px; --r-win:16px;
+  --margem:clamp(20px,3vw,40px); --largura:1280px;
+  --titulo:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;
+  --texto:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  font-family:var(--texto);font-size:var(--t-body);line-height:1.5;color:var(--l-tx);
+  background:var(--n-bg);-webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+#advox *,#advox *::before,#advox *::after{box-sizing:border-box}
+#advox h1,#advox h2,#advox h3,#advox p,#advox ul,#advox ol,#advox li,#advox figure,#advox dl,#advox dt,#advox dd{margin:0;padding:0}
+#advox ul,#advox ol{list-style:none}
+#advox h1,#advox h2,#advox h3{font:inherit;color:inherit}
+#advox a{color:inherit;text-decoration:none}
+#advox img{display:block;max-width:100%;height:auto}
+#advox button,#advox input,#advox select{font:inherit;color:inherit}
+#advox :focus-visible{outline:2px solid var(--ceu);outline-offset:2px}
+#advox .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#advox .tab{font-variant-numeric:tabular-nums}
+#advox .caixa{max-width:var(--largura);margin:0 auto;padding:0 var(--margem)}
+#advox .titulo{font-family:var(--titulo);font-weight:500;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+#advox .h2{font-size:var(--t-h2)}
+#advox .lead{font-size:var(--t-lead);line-height:1.55}
+
+/* botões */
+#advox .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-ctl);cursor:pointer;
+  font-family:var(--texto);font-weight:500;font-size:var(--t-body);height:48px;padding:0 20px;white-space:nowrap;
+  transition:background-color .16s var(--ease),color .16s var(--ease),transform .16s var(--ease)}
+#advox .btn:active{transform:scale(.98)}
+#advox .btn-claro{background:#fff;color:var(--l-tx)}
+#advox .btn-claro:hover{background:#dfe8f5}
+#advox .btn-azul{background:var(--azul);color:#fff}
+#advox .btn-azul:hover{background:var(--azul-2)}
+#advox .btn-sec{background:var(--n-raised);color:var(--n-tx)}
+#advox .btn-sec:hover{background:#1a3b7c}
+#advox .btn-p{height:36px;padding:0 16px;font-size:var(--t-sm)}
+#advox .link{font-size:var(--t-sm);font-weight:500;color:var(--n-tx2);transition:color .16s var(--ease)}
+#advox .link:hover{color:var(--n-tx)}
+#advox .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;flex:none;
+  background:var(--n-raised);color:var(--n-tx2);font-size:var(--t-xs);font-weight:500;font-variant-numeric:tabular-nums;transition:background-color .16s var(--ease),color .16s var(--ease)}
+
+/* barras de sinal: a assinatura (fidelidade) */
+#advox .sinal{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
+#advox .sinal i{display:block;width:3px;border-radius:1px;background:currentColor;opacity:.22}
+#advox .sinal i:nth-child(1){height:4px}#advox .sinal i:nth-child(2){height:6px}#advox .sinal i:nth-child(3){height:9px}#advox .sinal i:nth-child(4){height:12px}
+#advox .sinal i.on{opacity:1}
+#advox .s-vermelho{color:var(--vermelho)}#advox .s-ambar{color:var(--ambar)}#advox .s-verde{color:var(--verde)}#advox .s-azul{color:var(--azul)}
+
+/* ---------- HERO ---------- */
+#advox .hero{position:relative;background:var(--n-bg);color:var(--n-tx);overflow:hidden}
+#advox .hero-foto{position:absolute;top:0;right:0;width:58%;height:100%;object-fit:cover;object-position:62% 20%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 45%);mask-image:linear-gradient(to right,transparent 0,#000 45%);opacity:.9} /* taste-skill-ignore: máscara que funde a foto no fundo */
+#advox .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:200px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(1,21,63,.6),rgba(1,21,63,0))} /* taste-skill-ignore: véu neutro sobre a foto, atrás do menu */
+#advox .topo{position:relative;z-index:2;display:flex;align-items:center;gap:32px;height:72px}
+#advox .marca img{width:132px;height:auto}
+#advox .topo-links{display:flex;gap:24px}
+#advox .topo-acesso{margin-left:auto;display:flex;align-items:center;gap:20px}
+#advox .topo-acesso .link{color:var(--n-tx)}
+#advox .hero-txt{position:relative;z-index:2;max-width:640px;padding-top:96px}
+#advox .hero h1{font-size:var(--t-hero)}
+#advox .hero-sub{margin-top:20px;max-width:34rem;color:var(--n-tx2)}
+#advox .hero-acoes{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* janela do produto subindo da borda */
+#advox .janela{position:relative;z-index:2;margin-top:72px;height:420px;background:#eef1f6;border-radius:var(--r-win) var(--r-win) 0 0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 -8px 40px rgba(0,0,0,.25);color:var(--l-tx);padding:20px 20px 0} /* taste-skill-ignore: janela flutuando sobre a foto */
+#advox .jan-topo{display:flex;align-items:baseline;gap:12px;height:32px}
+#advox .jan-topo b{font-family:var(--titulo);font-weight:500;font-size:24px;letter-spacing:-.01em}
+#advox .jan-topo span{font-size:var(--t-xs);color:var(--l-tx2)}
+#advox .kanban{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#advox .col-k{display:grid;gap:8px;align-content:start}
+#advox .col-k h3{display:flex;justify-content:space-between;font-size:var(--t-xs);font-weight:600;color:var(--l-tx2);padding:0 4px 4px}
+#advox .col-k h3 span{color:var(--l-tx3);font-weight:500}
+#advox .lc{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 2px rgba(14,26,51,.06), 0 0 0 1px var(--l-line)} /* taste-skill-ignore: cartão do kanban */
+#advox .lc-1{display:flex;justify-content:space-between;gap:8px;font-size:var(--t-sm);font-weight:600}
+#advox .lc-1 .v{color:var(--azul-tx)}
+#advox .lc-2{font-size:12px;color:var(--l-tx3);margin-top:2px}
+#advox .lc-3{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:600;color:var(--l-tx2)}
+#advox .lc.sel{box-shadow:0 0 0 2px var(--vermelho), 0 4px 12px rgba(220,38,38,.12)} /* taste-skill-ignore: cartão em alerta */
+#advox .aviso{position:absolute;right:24px;top:-28px;width:320px;background:#fff;color:var(--l-tx);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:0 12px 32px rgba(1,21,63,.28), 0 0 0 1px var(--l-line)} /* taste-skill-ignore: aviso sobre a janela */
+#advox .aviso .sinal{margin-top:4px}
+#advox .aviso b{display:block;font-size:var(--t-sm);font-weight:600}
+#advox .aviso .av-t{display:block;font-size:var(--t-xs);color:var(--l-tx2);margin-top:2px}
+
+/* ---------- seções ---------- */
+#advox .sec{padding:112px 0}
+#advox .sec-claro{background:var(--l-bg);color:var(--l-tx)}
+#advox .sec-branco{background:var(--l-card);color:var(--l-tx)}
+#advox .sec-escuro{background:var(--n-bg);color:var(--n-tx)}
+#advox .sec-cab{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:48px}
+#advox .sec-cab h2{grid-column:1/7}
+#advox .sec-cab p{grid-column:8/13;color:var(--l-tx2)}
+#advox .sec-escuro .sec-cab p{color:var(--n-tx2)}
+
+/* fidelidade */
+#advox .fid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+#advox .fid-txt p.lead{margin-top:16px;color:var(--l-tx2)}
+#advox .campo-fid{margin-top:40px}
+#advox .campo-fid label{display:block;font-size:var(--t-sm);font-weight:500;color:var(--l-tx2);margin-bottom:8px}
+#advox .campo-fid input{display:block;width:100%;border:0;border-bottom:2px solid rgba(14,26,51,.18);background:transparent;border-radius:0;
+  font-family:var(--titulo);font-weight:500;font-size:44px;letter-spacing:-.02em;line-height:1.2;padding:4px 0 8px;color:var(--l-tx);outline:none;
+  transition:border-color .16s var(--ease)}
+#advox .campo-fid input:focus{border-bottom-color:var(--azul)}
+#advox .exemplos{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#advox .exemplos span{font-size:var(--t-sm);color:var(--l-tx3);margin-right:4px}
+#advox .exemplos button{height:36px;padding:0 12px;border:0;border-radius:6px;background:var(--l-raised);font-size:var(--t-sm);font-weight:500;color:var(--l-tx);cursor:pointer;transition:background-color .16s var(--ease)}
+#advox .exemplos button:hover{background:#dfe4ec}
+#advox .radar{background:#fff;border-radius:var(--r-card);padding:28px;box-shadow:0 8px 24px rgba(14,26,51,.06), 0 0 0 1px var(--l-line)} /* taste-skill-ignore: cartão do radar */
+#advox .radar-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#advox .radar-dias{font-family:var(--titulo);font-weight:500;font-size:56px;line-height:1;letter-spacing:-.02em}
+#advox .radar-sub{font-size:var(--t-sm);color:var(--l-tx2);margin-top:8px}
+#advox .selo{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;background:var(--l-bg);font-size:var(--t-sm);font-weight:600;color:var(--l-tx);white-space:nowrap}
+#advox .linhas{margin-top:24px;display:grid;gap:4px}
+#advox .linha{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;height:48px;padding:0 12px;border-radius:8px;background:var(--l-bg);font-size:var(--t-sm)}
+#advox .linha b{font-weight:600}
+#advox .linha .q{color:var(--l-tx2)}
+#advox .tag{font-size:12px;font-weight:600;height:24px;line-height:24px;padding:0 8px;border-radius:4px;background:#e5f1fd;color:var(--azul-tx);white-space:nowrap}
+#advox .tag.cinza{background:var(--l-raised);color:var(--l-tx2)}
+#advox .tag.vermelho{background:#fdecec;color:#b42318}
+#advox .tag.verde{background:#e7f6ec;color:#15803d}
+#advox .radar-pe{margin-top:16px;font-size:var(--t-sm);color:var(--l-tx2)}
+#advox .radar-pe b{color:var(--l-tx);font-weight:600}
+
+/* recursos */
+#advox .grade{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+#advox .card{grid-column:span 4;background:var(--l-bg);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:20px}
+#advox .card.c8{grid-column:span 8}#advox .card.c6{grid-column:span 6}
+#advox .card h3{font-size:var(--t-h3);font-weight:500;line-height:1.3}
+#advox .card .d{font-size:var(--t-sm);color:var(--l-tx2);margin-top:4px;max-width:44ch}
+#advox .frag{background:#fff;border-radius:10px;padding:16px;box-shadow:0 0 0 1px var(--l-line);margin-top:auto} /* taste-skill-ignore: contorno do recorte da tela */
+#advox .barra-funil{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}
+#advox .barra-funil i{display:block;background:#c9d3e3}
+#advox .barra-funil i.f{background:var(--azul)}
+#advox .legenda{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 16px}
+#advox .legenda li{display:flex;justify-content:space-between;gap:8px;font-size:var(--t-xs);color:var(--l-tx2)}
+#advox .legenda li b{color:var(--l-tx);font-weight:600}
+#advox .legenda li.f{color:var(--azul-tx)}#advox .legenda li.f b{color:var(--azul-tx)}
+#advox .parado{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:8px;background:var(--l-bg);font-size:var(--t-sm)}
+#advox .parado b{font-weight:600}
+#advox .parado span{color:var(--l-tx3)}
+#advox .lista-r li{display:flex;align-items:center;gap:12px;height:44px;font-size:var(--t-sm)}
+#advox .lista-r li+li{box-shadow:inset 0 1px 0 var(--l-line)} /* taste-skill-ignore: divisória de lista */
+#advox .lista-r .nm{flex:1;font-weight:500}
+#advox .lista-r li em{font-style:normal;color:var(--l-tx2)}
+#advox .chat{display:grid;gap:8px;justify-items:start}
+#advox .bolha{display:flex;align-items:center;gap:10px;background:#f0f2f5;border-radius:10px;padding:10px 12px;width:min(100%,300px)}
+#advox .play{width:28px;height:28px;border-radius:50%;background:#00a884;flex:none;position:relative}
+#advox .play::after{content:"";position:absolute;left:11px;top:9px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+#advox .onda{flex:1;display:flex;align-items:center;gap:2px;height:20px}
+#advox .onda i{flex:1;background:#8696a0;border-radius:1px;height:35%}
+#advox .onda i:nth-child(3n){height:85%}#advox .onda i:nth-child(4n+1){height:60%}#advox .onda i:nth-child(5n+2){height:100%}
+#advox .bolha small{font-size:12px;color:var(--l-tx2)}
+#advox .btn-tr{height:28px;padding:0 10px;border-radius:6px;background:var(--azul);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center}
+#advox .transc{background:#d9fdd3;border-radius:10px;padding:10px 12px;font-size:var(--t-sm);line-height:1.45;color:#111b21;max-width:360px}
+#advox .tabela{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
+#advox .tabela td{height:40px;padding:0 4px;box-shadow:inset 0 -1px 0 var(--l-line)} /* taste-skill-ignore: divisória da tabela */
+#advox .tabela td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+#advox .tabela td.t{color:var(--l-tx2)}
+#advox .tabela tr:last-child td{box-shadow:none;font-weight:600}
+#advox .fig{font-family:var(--titulo);font-weight:500;font-size:32px;letter-spacing:-.01em;line-height:1}
+#advox .fig-sub{font-size:var(--t-xs);color:var(--l-tx2);margin-top:8px}
+#advox .passos li{display:flex;align-items:center;gap:10px;height:32px;font-size:var(--t-sm);color:var(--l-tx2)}
+#advox .passos li i{width:8px;height:8px;border-radius:50%;background:#c9d3e3;flex:none}
+#advox .passos li.ok i{background:var(--azul)}
+#advox .passos li.agora{color:var(--l-tx);font-weight:600}
+#advox .passos li.agora i{background:var(--verde);box-shadow:0 0 0 4px #e7f6ec} /* taste-skill-ignore: indicador de etapa atual */
+#advox .trilho{margin-top:12px;height:8px;border-radius:4px;background:var(--l-raised);overflow:hidden}
+#advox .trilho i{display:block;height:100%;width:77%;background:var(--azul);border-radius:4px;transform-origin:left;transition:transform .9s var(--ease)}
+
+/* jurídico */
+#advox .etapas{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
+#advox .etapas-lista{display:grid;gap:4px}
+#advox .etapa-bt{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--n-tx2);
+  font-size:var(--t-body);font-weight:500;text-align:left;cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease)}
+#advox .etapa-bt:hover{background:var(--n-card);color:var(--n-tx)}
+#advox .etapa-bt[aria-selected="true"]{background:var(--n-raised);color:var(--n-tx)}
+#advox .etapa-bt[aria-selected="true"] .num{background:var(--ceu);color:var(--n-bg)}
+#advox .etapa-painel{background:var(--n-card);border-radius:var(--r-card);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;min-height:320px}
+#advox .etapa-painel[hidden]{display:none}
+#advox .etapa-painel h3{font-family:var(--titulo);font-weight:500;font-size:32px;letter-spacing:-.01em;line-height:1.1}
+#advox .etapa-painel p{margin-top:12px;color:var(--n-tx2);font-size:var(--t-body);line-height:1.6}
+#advox .mini{background:#fff;color:var(--l-tx);border-radius:12px;padding:20px}
+#advox .mini-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--t-sm);font-weight:600}
+#advox .mini .linhas{margin-top:12px}
+#advox .mini .linha{height:44px}
+
+/* para quem */
+#advox .papeis li{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;padding:28px 0;box-shadow:inset 0 -1px 0 var(--l-line)} /* taste-skill-ignore: divisória de lista */
+#advox .papeis li:first-child{box-shadow:inset 0 1px 0 var(--l-line), inset 0 -1px 0 var(--l-line)} /* taste-skill-ignore: divisória de lista */
+#advox .papeis b{grid-column:1/6;font-family:var(--titulo);font-weight:500;font-size:var(--t-h2);letter-spacing:-.02em;line-height:1}
+#advox .papeis span{grid-column:6/13;font-size:var(--t-lead);color:var(--l-tx2)}
+
+/* dúvidas */
+#advox .faq{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+#advox .faq-cab p{margin-top:16px;color:var(--l-tx2)}
+#advox .faq dl{display:grid}
+#advox .faq-item{padding:24px 0;box-shadow:inset 0 -1px 0 var(--l-line)} /* taste-skill-ignore: divisória de lista */
+#advox .faq-item:first-child{padding-top:0}
+#advox .faq dt{font-size:var(--t-h3);font-weight:500;line-height:1.35}
+#advox .faq dd{margin-top:8px;color:var(--l-tx2);line-height:1.6;max-width:62ch}
+
+/* avaliar */
+#advox .aval{display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center}
+#advox .aval-txt p.lead{margin-top:20px;color:var(--n-tx2);max-width:30rem}
+#advox .aval-passos{margin-top:32px;display:grid;gap:12px}
+#advox .aval-passos li{display:flex;gap:12px;align-items:center;font-size:var(--t-body);color:var(--n-tx2)}
+#advox .dialogo{background:#fff;color:var(--l-tx);border-radius:var(--r-card);padding:32px;box-shadow:0 24px 48px rgba(0,0,0,.28)} /* taste-skill-ignore: formulário aberto sobre a seção */
+#advox .dialogo h3{font-family:var(--titulo);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+#advox .dialogo .sub{font-size:var(--t-sm);color:var(--l-tx2);margin-top:4px}
+#advox .campos{margin-top:24px;display:grid;gap:16px}
+#advox .campo label,#advox .campo .rot{display:block;font-size:var(--t-xs);font-weight:600;color:var(--l-tx2);margin-bottom:6px}
+#advox .campo input,#advox .campo select{width:100%;height:44px;border:1px solid #c9d1dd;border-radius:var(--r-ctl);padding:0 12px;font-size:16px;background:#fff;color:var(--l-tx);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)} /* taste-skill-ignore: campo de formulário */
+#advox .campo input:focus,#advox .campo select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px #cfe5fb} /* taste-skill-ignore: anel de foco do campo */
+#advox .campo input[aria-invalid="true"]{border-color:var(--vermelho)}
+#advox .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#advox .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--l-raised);border-radius:var(--r-ctl);padding:4px;gap:4px}
+#advox .seg label{position:relative;margin:0;display:flex;align-items:center;justify-content:center;height:36px;border-radius:4px;font-size:var(--t-sm);font-weight:500;color:var(--l-tx2);cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease)}
+#advox .seg input{position:absolute;opacity:0;pointer-events:none}
+#advox .seg label:has(input:checked){background:#fff;color:var(--l-tx);box-shadow:0 1px 2px rgba(14,26,51,.08)} /* taste-skill-ignore: opção escolhida */
+#advox .seg label:has(input:focus-visible){outline:2px solid var(--azul);outline-offset:1px}
+#advox .aceite{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-xs);line-height:1.5;color:var(--l-tx2)}
+#advox .aceite input{margin-top:2px;width:18px;height:18px;accent-color:var(--azul);flex:none}
+#advox .aceite a{color:var(--azul-tx);text-decoration:underline}
+#advox .enviar{margin-top:20px;width:100%}
+#advox .enviar[disabled]{opacity:.6;cursor:wait}
+#advox .erro-msg{margin-top:8px;font-size:var(--t-xs);color:#b42318;min-height:1.2em}
+#advox .ok{display:none}
+#advox .ok .sinal{height:24px;gap:4px;color:var(--verde)}
+#advox .ok .sinal i{width:6px;border-radius:2px}
+#advox .ok .sinal i:nth-child(1){height:8px}#advox .ok .sinal i:nth-child(2){height:12px}#advox .ok .sinal i:nth-child(3){height:18px}#advox .ok .sinal i:nth-child(4){height:24px}
+#advox .ok h3{margin-top:16px}
+#advox .ok p{margin-top:8px;font-size:15px;color:var(--l-tx2);line-height:1.55}
+#advox .ok a{color:var(--azul-tx);text-decoration:underline}
+#advox .ok:focus{outline:none}
+#advox .dialogo.enviado form{display:none}
+#advox .dialogo.enviado .ok{display:block}
+#advox .mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden} /* taste-skill-ignore: campo-isca contra robôs */
+
+/* rodapé: a marca em barras de sinal */
+#advox .rodape{background:#010f2e;color:var(--n-tx);padding:80px 0 32px}
+#advox .blocos{display:flex;align-items:flex-end;gap:6px;height:176px}
+#advox .blocos span{flex:1;display:flex;align-items:flex-end;justify-content:center;border-radius:8px 8px 0 0;font-family:var(--titulo);font-weight:600;
+  font-size:clamp(56px,9vw,128px);line-height:.8;color:#010f2e;overflow:hidden;transform-origin:bottom;transition:transform .7s var(--ease)}
+#advox .blocos span:nth-child(1){height:40%;background:#12306a;color:#5f7fb8}
+#advox .blocos span:nth-child(2){height:55%;background:#1a4a99}
+#advox .blocos span:nth-child(3){height:70%;background:#0062c8}
+#advox .blocos span:nth-child(4){height:85%;background:#0089e0}
+#advox .blocos span:nth-child(5){height:100%;background:var(--ceu)}
+#advox .rod-links{margin-top:56px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+#advox .rod-col{grid-column:span 2}
+#advox .rod-col h3{font-size:var(--t-xs);font-weight:600;color:var(--n-tx3);margin-bottom:12px}
+#advox .rod-col a{display:block;font-size:var(--t-sm);color:var(--n-tx2);padding:4px 0;transition:color .16s var(--ease)}
+#advox .rod-col a:hover{color:var(--n-tx)}
+#advox .rod-contato{grid-column:9/13;font-size:var(--t-sm);line-height:1.7;color:var(--n-tx2)}
+#advox .rod-fim{margin-top:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:var(--t-xs);color:var(--n-tx3)}
+#advox .creditos{margin-top:16px;font-size:var(--t-xs);line-height:1.5;color:var(--n-tx3);max-width:75ch}
+#advox .creditos a{text-decoration:underline}
+
+/* ---------- movimento: uma entrada curta ---------- */
+#advox .js .rev{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i,0) * 50ms)}
+#advox .js .rev.vis{opacity:1;transform:none}
+#advox .js .blocos span{transform:scaleY(.3)}
+#advox .js .blocos.vis span{transform:none}
+#advox .js .blocos.vis span:nth-child(2){transition-delay:.05s}#advox .js .blocos.vis span:nth-child(3){transition-delay:.1s}#advox .js .blocos.vis span:nth-child(4){transition-delay:.15s}#advox .js .blocos.vis span:nth-child(5){transition-delay:.2s}
+#advox .js .trilho i{transform:scaleX(0)}
+#advox .js .vis .trilho i{transform:none}
+@media (prefers-reduced-motion:reduce){
+  #advox *,#advox *::before,#advox *::after{transition-duration:.01ms!important;transition-delay:0s!important}
+  #advox .js .rev,#advox .js .blocos span,#advox .js .trilho i{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1080px){
+  #advox .topo-links{display:none}
+  #advox .hero-foto{width:75%;opacity:.55}
+  #advox .kanban{grid-template-columns:repeat(3,1fr)}
+  #advox .kanban .col-k:nth-child(4){display:none}
+  #advox .sec{padding:88px 0}
+  #advox .sec-cab{grid-template-columns:1fr;gap:16px}
+  #advox .sec-cab h2,#advox .sec-cab p{grid-column:1}
+  #advox .fid{grid-template-columns:1fr;gap:40px}
+  #advox .card,#advox .card.c6{grid-column:span 6}
+  #advox .card.c8{grid-column:span 12}
+  #advox .etapas{grid-template-columns:1fr}
+  #advox .etapas-lista{display:flex;flex-wrap:wrap;gap:8px}
+  #advox .etapa-bt{width:auto;height:48px;white-space:nowrap}
+  #advox .faq{grid-template-columns:1fr;gap:32px}
+  #advox .aval{grid-template-columns:1fr;gap:48px}
+  #advox .rod-col{grid-column:span 3}
+  #advox .rod-contato{grid-column:1/13}
+}
+
+/* ---------- celular ---------- */
+@media (max-width:700px){
+  #advox{--margem:20px}
+  #advox .marca img{width:108px}
+  #advox .topo{gap:12px;height:64px}
+  #advox .topo-acesso{gap:16px}
+  #advox .hero-txt{padding-top:56px}
+  #advox .hero-foto{width:100%;height:520px;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)} /* taste-skill-ignore: máscara da foto no celular */
+  #advox .hero-sub{font-size:17px}
+  #advox .hero-acoes .btn{flex:1 1 auto}
+  #advox .janela{margin-top:72px;height:360px;padding:52px 12px 0}
+  #advox .jan-topo span{display:none}
+  #advox .kanban{grid-template-columns:1fr}
+  #advox .kanban .col-k:nth-child(1),#advox .kanban .col-k:nth-child(3),#advox .kanban .col-k:nth-child(4){display:none}
+  #advox .aviso{left:12px;right:12px;width:auto;top:-32px}
+  #advox .sec{padding:72px 0}
+  #advox .campo-fid input{font-size:34px}
+  #advox .radar{padding:20px}
+  #advox .radar-dias{font-size:44px}
+  #advox .radar-topo{flex-direction:column}
+  #advox .linha{grid-template-columns:56px 1fr;height:auto;min-height:48px;padding:10px 12px;row-gap:4px}
+  #advox .linha .tag{grid-column:2;justify-self:start}
+  #advox .card,#advox .card.c8,#advox .card.c6{grid-column:span 12;padding:20px}
+  #advox .legenda{grid-template-columns:repeat(2,1fr)}
+  #advox .etapas-lista{display:grid;gap:4px}
+  #advox .etapa-bt{width:100%}
+  #advox .etapa-painel{grid-template-columns:1fr;padding:20px;gap:20px;min-height:0}
+  #advox .etapa-painel h3{font-size:26px}
+  #advox .papeis li{grid-template-columns:1fr;gap:8px;padding:20px 0}
+  #advox .papeis b,#advox .papeis span{grid-column:1}
+  #advox .papeis b{font-size:32px}
+  #advox .papeis span{font-size:17px}
+  #advox .dialogo{padding:20px}
+  #advox .duas{grid-template-columns:1fr}
+  #advox .blocos{height:112px;gap:4px}
+  #advox .blocos span{font-size:15vw;border-radius:6px 6px 0 0}
+  #advox .rod-col{grid-column:span 6}
+  #advox .rod-fim{flex-direction:column;align-items:flex-start}
+}
+</style>
+
+<div id="advox">
+<div class="raiz">
+
+<!-- HERO -->
+<header class="hero" id="topo">
+  <img class="hero-foto" src="https://advoxtelecom.com.br/wp-content/uploads/2026/12/advox-torre-paulista.jpg" alt="Torre de transmissão no alto de um prédio da Avenida Paulista, em São Paulo, contra o céu azul" width="1800" height="1350" fetchpriority="high">
+  <div class="caixa">
+    <nav class="topo" aria-label="Principal">
+      <a class="marca" href="#topo" aria-label="Advox Telecom, início"><img src="https://advoxtelecom.com.br/wp-content/uploads/2026/12/advox-logo-branco.png" alt="Advox Telecom" width="900" height="219"></a>
+      <div class="topo-links">
+        <a class="link" href="#fidelidade">Fidelidade</a>
+        <a class="link" href="#recursos">Recursos</a>
+        <a class="link" href="#juridico">Jurídico</a>
+        <a class="link" href="#duvidas">Dúvidas</a>
+      </div>
+      <div class="topo-acesso">
+        <a class="link" href="https://app.advoxtelecom.com.br/">Entrar</a>
+        <a class="btn btn-claro btn-p" href="https://app.advoxtelecom.com.br/?cadastro">Criar conta</a>
+      </div>
+    </nav>
+
+    <div class="hero-txt">
+      <h1 class="titulo rev">Feche mais linhas</h1>
+      <p class="hero-sub lead rev" style="--i:1">O CRM das revendas de telecom empresarial. Funil, aviso do fim da fidelidade, WhatsApp e jurídico no mesmo lugar.</p>
+      <div class="hero-acoes rev" style="--i:2">
+        <a class="btn btn-claro" href="#avaliar">Avaliar o Advox</a>
+        <a class="btn btn-sec" href="#fidelidade">Ver como funciona</a>
+      </div>
+    </div>
+
+    <div class="janela rev" style="--i:3" data-ui aria-label="Prévia do funil de leads do Advox" role="img">
+      <div class="jan-topo"><b>Seus leads</b><span>Dezembro de 2026 · 23 em aberto</span></div>
+      <div class="kanban">
+        <div class="col-k">
+          <h3>Novo lead <span class="tab">6</span></h3>
+          <div class="lc"><div class="lc-1"><span>Grupo Andrade Saúde</span><span class="v tab">R$ 2.400</span></div><div class="lc-2">Fernanda Lima · Claro · Santos</div><div class="lc-3"><span class="sinal s-azul"><i class="on"></i><i></i><i></i><i></i></span>Fidelidade: 74 dias</div></div>
+          <div class="lc"><div class="lc-1"><span>Padaria Real</span><span class="v tab">R$ 380</span></div><div class="lc-2">Sérgio Moura · TIM · Osasco</div></div>
+          <div class="lc"><div class="lc-1"><span>Mercado Bom Preço</span><span class="v tab">R$ 1.640</span></div><div class="lc-2">Lúcia Ramos · Vivo · Guarulhos</div></div>
+        </div>
+        <div class="col-k">
+          <h3>Em contato <span class="tab">5</span></h3>
+          <div class="lc sel"><div class="lc-1"><span>Logística Mont Blanc</span><span class="v tab">R$ 7.250</span></div><div class="lc-2">Roberto Fonseca · TIM · Curitiba</div><div class="lc-3"><span class="sinal s-vermelho"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Fidelidade: 7 dias</div></div>
+          <div class="lc"><div class="lc-1"><span>Escola Horizonte</span><span class="v tab">R$ 1.150</span></div><div class="lc-2">Ana Prado · Vivo · Campinas</div><div class="lc-3"><span class="sinal s-ambar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Fidelidade: 28 dias</div></div>
+        </div>
+        <div class="col-k">
+          <h3>Proposta enviada <span class="tab">7</span></h3>
+          <div class="lc"><div class="lc-1"><span>Construtora Vértice</span><span class="v tab">R$ 4.800</span></div><div class="lc-2">Paulo Andrade · Vivo · Curitiba</div><div class="lc-3"><span class="sinal s-ambar"><i class="on"></i><i class="on"></i><i></i><i></i></span>Fidelidade: 45 dias</div></div>
+          <div class="lc"><div class="lc-1"><span>Clínica Bem Viver</span><span class="v tab">R$ 960</span></div><div class="lc-2">Rita Campos · Claro · Sorocaba</div></div>
+        </div>
+        <div class="col-k">
+          <h3>Negociação final <span class="tab">4</span></h3>
+          <div class="lc"><div class="lc-1"><span>Transportes Rota Sul</span><span class="v tab">R$ 12.600</span></div><div class="lc-2">Marcos Tavares · Claro · Joinville</div><div class="lc-3"><span class="sinal s-verde"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Livre da multa</div></div>
+          <div class="lc"><div class="lc-1"><span>Hotel Serra Azul</span><span class="v tab">R$ 2.100</span></div><div class="lc-2">Júlia Nogueira · TIM · Atibaia</div></div>
+        </div>
+      </div>
+      <div class="aviso"><span class="sinal s-vermelho" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><div><b>Fidelidade termina em 7 dias</b><span class="av-t">Logística Mont Blanc · tarefa criada: ligar hoje</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- FIDELIDADE -->
+<section class="sec sec-claro" id="fidelidade" aria-labelledby="fid-titulo">
+  <div class="caixa fid">
+    <div class="fid-txt">
+      <h2 class="titulo h2 rev" id="fid-titulo">Digite quando termina a fidelidade de um cliente</h2>
+      <p class="lead rev" style="--i:1">O Advox cria a tarefa e o aviso 60, 30 e 7 dias antes e mostra o dia em que o cliente fica livre da multa para trocar de operadora.</p>
+      <div class="campo-fid rev" style="--i:2">
+        <label for="fid-data">Fim da fidelidade</label>
+        <input id="fid-data" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="15 de março" aria-describedby="fid-resposta">
+      </div>
+      <div class="exemplos rev" style="--i:3">
+        <span>Experimente</span>
+        <button type="button" data-ex="daqui a 25 dias">daqui a 25 dias</button>
+        <button type="button" data-ex="6 meses">6 meses</button>
+        <button type="button" data-ex="10/01/2027">10/01/2027</button>
+      </div>
+    </div>
+    <div class="radar rev" style="--i:2" id="fid-resposta" aria-live="polite" data-ui>
+      <div class="radar-topo">
+        <div>
+          <div class="radar-dias tab" id="fid-dias">98 dias</div>
+          <div class="radar-sub" id="fid-sub">até o cliente ficar livre da multa</div>
+        </div>
+        <span class="selo"><span class="sinal" id="fid-badge" aria-hidden="true" style="color:var(--azul)"><i class="on"></i><i></i><i></i><i></i></span><span id="fid-badge-txt">Fidelidade: 98 dias</span></span>
+      </div>
+      <ul class="linhas" id="fid-linhas">
+        <li class="linha"><b class="tab">60 dias</b><span class="q tab">14/01/2027 · ligar para o cliente</span><span class="tag">Agendado</span></li>
+        <li class="linha"><b class="tab">30 dias</b><span class="q tab">13/02/2027 · tarefa e aviso</span><span class="tag">Agendado</span></li>
+        <li class="linha"><b class="tab">7 dias</b><span class="q tab">08/03/2027 · prioridade alta</span><span class="tag">Agendado</span></li>
+      </ul>
+      <p class="radar-pe" id="fid-livre">Livre da multa em <b class="tab">15/03/2027</b>. É a hora de levar a proposta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="sec sec-branco" id="recursos" aria-labelledby="rec-titulo">
+  <div class="caixa">
+    <div class="sec-cab">
+      <h2 class="titulo h2 rev" id="rec-titulo">Tudo da venda telecom num lugar só</h2>
+      <p class="lead rev" style="--i:1">Do primeiro contato à linha ativada, com o que cada consultor, gerente e dono de revenda precisa ver.</p>
+    </div>
+    <div class="grade">
+      <article class="card c8 rev">
+        <div><h3>Funil de 8 etapas</h3><p class="d">Do novo lead ao fechado, arrastando o cartão. Lead parado há dias fica marcado.</p></div>
+        <div class="frag" data-ui>
+          <div class="barra-funil" aria-hidden="true"><i style="flex:12"></i><i style="flex:9"></i><i style="flex:7"></i><i style="flex:3"></i><i style="flex:2"></i><i style="flex:4"></i><i class="f" style="flex:6"></i><i style="flex:5"></i></div>
+          <ul class="legenda">
+            <li>Novo lead <b class="tab">12</b></li><li>Em contato <b class="tab">9</b></li><li>Proposta enviada <b class="tab">7</b></li><li>Travado <b class="tab">3</b></li>
+            <li>Aguardando liberação <b class="tab">2</b></li><li>Negociação final <b class="tab">4</b></li><li class="f">Fechado <b class="tab">6</b></li><li>Perdido <b class="tab">5</b></li>
+          </ul>
+          <div class="parado"><b>Escola Horizonte</b><span>Em contato · parado há 9 dias</span></div>
+        </div>
+      </article>
+      <article class="card rev" style="--i:1">
+        <div><h3>Radar da fidelidade</h3><p class="d">Tarefa e aviso 60, 30 e 7 dias antes do fim.</p></div>
+        <ul class="frag lista-r" data-ui>
+          <li><span class="sinal s-vermelho"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="nm">Logística Mont Blanc</span><em class="tab">7 dias</em></li>
+          <li><span class="sinal s-ambar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="nm">Escola Horizonte</span><em class="tab">28 dias</em></li>
+          <li><span class="sinal s-ambar"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="nm">Construtora Vértice</span><em class="tab">45 dias</em></li>
+          <li><span class="sinal s-azul"><i class="on"></i><i></i><i></i><i></i></span><span class="nm">Grupo Andrade Saúde</span><em class="tab">74 dias</em></li>
+        </ul>
+      </article>
+      <article class="card c6 rev">
+        <div><h3>WhatsApp com o CRM ao lado</h3><p class="d">A extensão AdvoxChat abre o lead da conversa e transcreve áudio.</p></div>
+        <div class="frag chat" data-ui>
+          <div class="bolha"><span class="play" aria-hidden="true"></span><span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small class="tab">0:24</small></div>
+          <span class="btn-tr">Transcrever</span>
+          <p class="transc">Oi, aqui é o Paulo da Vértice. Pode mandar a proposta das 12 linhas que eu passo pro financeiro hoje.</p>
+        </div>
+      </article>
+      <article class="card c6 rev" style="--i:1">
+        <div><h3>Linhas, fibra e aparelhos</h3><p class="d">Cada item da venda com seu tipo: nova, portabilidade, migração ou renovação.</p></div>
+        <div class="frag" data-ui>
+          <table class="tabela">
+            <tr><td>12 linhas móveis</td><td class="t">Portabilidade</td><td class="tab">R$ 2.880</td></tr>
+            <tr><td>Fibra 500 Mega</td><td class="t">Nova</td><td class="tab">R$ 1.200</td></tr>
+            <tr><td>8 aparelhos</td><td class="t">Nova</td><td class="tab">R$ 720</td></tr>
+            <tr><td>Construtora Vértice</td><td class="t">Total por mês</td><td class="tab">R$ 4.800</td></tr>
+          </table>
+        </div>
+      </article>
+      <article class="card rev">
+        <div><h3>Comissões</h3><p class="d">Por operadora e produto, com prazo de estorno.</p></div>
+        <div class="frag" data-ui><div class="fig tab">R$ 1.240,00</div><p class="fig-sub tab">Vivo · móvel · estorno até 12/06/2027</p></div>
+      </article>
+      <article class="card rev" style="--i:1">
+        <div><h3>Pós-venda</h3><p class="d">Do pedido à ativação das linhas.</p></div>
+        <ul class="frag passos" data-ui>
+          <li class="ok"><i></i>Pedido enviado</li><li class="ok"><i></i>Análise da operadora</li><li class="ok"><i></i>Portabilidade</li><li class="agora"><i></i>Ativado</li>
+        </ul>
+      </article>
+      <article class="card rev" style="--i:2">
+        <div><h3>Metas do mês</h3><p class="d">Por consultor e por revenda, com o que falta para bater.</p></div>
+        <div class="frag" data-ui><div class="fig tab">R$ 38.400</div><p class="fig-sub tab">de R$ 50.000 · faltam R$ 11.600</p><div class="trilho"><i></i></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JURÍDICO -->
+<section class="sec sec-escuro" id="juridico" aria-labelledby="jur-titulo">
+  <div class="caixa">
+    <div class="sec-cab">
+      <h2 class="titulo h2 rev" id="jur-titulo">Cliente preso na multa vira venda</h2>
+      <p class="lead rev" style="--i:1">Muita empresa quer trocar de operadora e não troca por causa da multa. O consultor manda o caso para o escritório de advocacia parceiro sem sair do funil e acompanha cada passo.</p>
+    </div>
+    <div class="etapas rev" style="--i:2">
+      <div class="etapas-lista" role="tablist" aria-label="Do cliente travado à venda fechada">
+        <button class="etapa-bt" role="tab" id="tab-1" aria-controls="pn-1" aria-selected="true"><span class="num">1</span>Cliente travado</button>
+        <button class="etapa-bt" role="tab" id="tab-2" aria-controls="pn-2" aria-selected="false" tabindex="-1"><span class="num">2</span>Desbloquear cliente</button>
+        <button class="etapa-bt" role="tab" id="tab-3" aria-controls="pn-3" aria-selected="false" tabindex="-1"><span class="num">3</span>Análise jurídica</button>
+        <button class="etapa-bt" role="tab" id="tab-4" aria-controls="pn-4" aria-selected="false" tabindex="-1"><span class="num">4</span>Cliente liberado</button>
+        <button class="etapa-bt" role="tab" id="tab-5" aria-controls="pn-5" aria-selected="false" tabindex="-1"><span class="num">5</span>Venda fechada</button>
+      </div>
+      <div>
+        <div class="etapa-painel" role="tabpanel" id="pn-1" aria-labelledby="tab-1">
+          <div><h3>Cliente travado</h3><p>O cliente quer trocar, mas a multa da fidelidade segura. O lead vai para a etapa Travado e não some da sua lista.</p></div>
+          <div class="mini" data-ui><div class="mini-topo"><span>Logística Mont Blanc</span><span class="tag vermelho">Travado</span></div><ul class="linhas"><li class="linha"><b>Contrato</b><span class="q">TIM · 24 meses · 30 linhas</span><span></span></li><li class="linha"><b>Multa</b><span class="q tab">R$ 18.400 se sair hoje</span><span></span></li></ul></div>
+        </div>
+        <div class="etapa-painel" role="tabpanel" id="pn-2" aria-labelledby="tab-2" hidden>
+          <div><h3>Desbloquear cliente</h3><p>Em quatro passos o consultor envia o caso: cliente, contrato, tipo de caso e confirmação. Os documentos vão junto.</p></div>
+          <div class="mini" data-ui><div class="mini-topo"><span>Desbloquear cliente</span><span class="tag">Passo 3 de 4</span></div><ul class="linhas"><li class="linha"><b>Cliente</b><span class="q">Logística Mont Blanc</span><span class="tag cinza">Feito</span></li><li class="linha"><b>Contrato</b><span class="q">TIM · 30 linhas</span><span class="tag cinza">Feito</span></li><li class="linha"><b>Caso</b><span class="q">Multa de fidelidade</span><span class="tag">Agora</span></li></ul></div>
+        </div>
+        <div class="etapa-painel" role="tabpanel" id="pn-3" aria-labelledby="tab-3" hidden>
+          <div><h3>Análise jurídica</h3><p>O escritório parceiro analisa o contrato e conversa com o cliente. Cada mudança de status chega para você no sininho.</p></div>
+          <div class="mini" data-ui><div class="mini-topo"><span>Caso da Mont Blanc</span><span class="tag">Em análise</span></div><ul class="linhas"><li class="linha"><b>Ontem</b><span class="q">Caso recebido pelo escritório</span><span class="tag cinza">Feito</span></li><li class="linha"><b>Hoje</b><span class="q">Contrato em análise</span><span class="tag">Agora</span></li></ul></div>
+        </div>
+        <div class="etapa-painel" role="tabpanel" id="pn-4" aria-labelledby="tab-4" hidden>
+          <div><h3>Cliente liberado</h3><p>Resolvido o contrato, o lead volta para Negociação final com a proposta que você já tinha montado.</p></div>
+          <div class="mini" data-ui><div class="mini-topo"><span>Logística Mont Blanc</span><span class="selo"><span class="sinal s-verde" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Livre da multa</span></div><ul class="linhas"><li class="linha"><b>Etapa</b><span class="q">Negociação final</span><span></span></li></ul></div>
+        </div>
+        <div class="etapa-painel" role="tabpanel" id="pn-5" aria-labelledby="tab-5" hidden>
+          <div><h3>Venda fechada</h3><p>Você fecha, o pós-venda acompanha a ativação e a comissão entra no seu relatório do mês.</p></div>
+          <div class="mini" data-ui><div class="mini-topo"><span>Fechado no mês</span><span class="tag verde">Ativado</span></div><div class="fig tab" style="margin-top:12px">R$ 7.250</div><p class="fig-sub tab">30 linhas · TIM · comissão de R$ 1.860,00</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="sec sec-claro" aria-labelledby="quem-titulo">
+  <div class="caixa">
+    <div class="sec-cab">
+      <h2 class="titulo h2 rev" id="quem-titulo">Cada um vê o que precisa</h2>
+    </div>
+    <ul class="papeis">
+      <li class="rev"><b>Consultor</b><span>Funil, agenda e WhatsApp num lugar só</span></li>
+      <li class="rev" style="--i:1"><b>Gerente</b><span>Equipe, metas e o que está parado</span></li>
+      <li class="rev" style="--i:2"><b>Revenda</b><span>Comissões, relatórios e sua marca no sistema</span></li>
+      <li class="rev" style="--i:3"><b>Jurídico</b><span>Casos, prazos e documentos</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="sec sec-branco" id="duvidas" aria-labelledby="faq-titulo">
+  <div class="caixa faq">
+    <div class="faq-cab">
+      <h2 class="titulo h2 rev" id="faq-titulo">Dúvidas</h2>
+      <p class="rev" style="--i:1">O que mais perguntam antes da apresentação.</p>
+    </div>
+    <dl>
+      <div class="faq-item rev"><dt>Funciona com qualquer operadora?</dt><dd>Sim. Cada lead guarda a operadora do cliente, e as regras de comissão podem ser diferentes para cada operadora e produto.</dd></div>
+      <div class="faq-item rev"><dt>Preciso instalar alguma coisa?</dt><dd>Não. O Advox abre no navegador do computador e do celular. A extensão AdvoxChat, para usar o CRM dentro do WhatsApp Web, é opcional e roda no Chrome.</dd></div>
+      <div class="faq-item rev"><dt>Consigo trazer meus leads de uma planilha?</dt><dd>Sim. Salve a planilha em CSV e importe. O Advox reconhece as colunas mais comuns, como empresa, contato, telefone, operadora e fim da fidelidade.</dd></div>
+      <div class="faq-item rev"><dt>Um consultor vê os leads do outro?</dt><dd>Não. O consultor vê só os próprios leads, o gerente vê a equipe dele e o dono vê a revenda inteira.</dd></div>
+      <div class="faq-item rev"><dt>Como funciona a avaliação?</dt><dd>Você deixa seu contato aqui embaixo e chamamos no WhatsApp para marcar uma apresentação. Depois dela, sua equipe testa com os próprios leads.</dd></div>
+      <div class="faq-item rev"><dt>Quanto custa?</dt><dd>Depende do tamanho da equipe. Na apresentação montamos a proposta para a sua revenda.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- AVALIAR -->
+<section class="sec sec-escuro" id="avaliar" aria-labelledby="cta-titulo">
+  <div class="caixa aval">
+    <div class="aval-txt">
+      <h2 class="titulo h2 rev" id="cta-titulo">Avalie o Advox com sua equipe</h2>
+      <p class="lead rev" style="--i:1">Deixe seu contato. Chamamos você no WhatsApp para marcar a apresentação, e depois sua equipe testa com os próprios leads.</p>
+      <ol class="aval-passos rev" style="--i:2">
+        <li><span class="num">1</span>Você deixa o contato</li>
+        <li><span class="num">2</span>Chamamos no WhatsApp e marcamos a apresentação</li>
+        <li><span class="num">3</span>Sua equipe testa com os próprios leads</li>
+      </ol>
+    </div>
+    <div class="rev" style="--i:2">
+      <div class="dialogo" data-ui id="dialogo">
+        <form id="form-avaliar" novalidate>
+          <h3>Agendar apresentação</h3>
+          <p class="sub">Leva menos de um minuto</p>
+          <div class="campos">
+            <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required placeholder="Paulo Andrade"></div>
+            <div class="duas">
+              <div class="campo"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(41) 99999-0000"></div>
+              <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="voce@revenda.com.br"></div>
+            </div>
+            <div class="campo"><label for="f-empresa">Revenda ou empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required placeholder="Conecta Sul Telecom"></div>
+            <div class="campo">
+              <span class="rot" id="rot-cargo">Você é</span>
+              <div class="seg" role="radiogroup" aria-labelledby="rot-cargo">
+                <label><input type="radio" name="cargo" value="Dono da revenda" checked><span>Dono</span></label>
+                <label><input type="radio" name="cargo" value="Gerente"><span>Gerente</span></label>
+                <label><input type="radio" name="cargo" value="Consultor"><span>Consultor</span></label>
+              </div>
+            </div>
+            <div class="campo"><label for="f-equipe">Tamanho da equipe</label>
+              <select id="f-equipe" name="equipe">
+                <option>Só eu</option><option selected>2 a 5 consultores</option><option>6 a 20 consultores</option><option>21 a 50 consultores</option><option>Mais de 50 consultores</option>
+              </select>
+            </div>
+            <div class="mel" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
+            <label class="aceite"><input type="checkbox" name="aceite" id="f-aceite" required><span>Aceito ser contatado pelo WhatsApp sobre o Advox. Veja a <a href="https://app.advoxtelecom.com.br/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+          </div>
+          <button class="btn btn-azul enviar" type="submit" id="f-enviar">Quero avaliar</button>
+          <p class="erro-msg" id="f-erro" role="alert"></p>
+        </form>
+        <div class="ok" tabindex="-1" id="ok">
+          <span class="sinal" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <h3>Recebemos seu contato</h3>
+          <p>Em breve chamamos você no WhatsApp para marcar a apresentação. Se quiser, já pode <a href="https://app.advoxtelecom.com.br/?cadastro">criar sua conta</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="caixa">
+    <div class="blocos" role="img" aria-label="Advox"><span aria-hidden="true">A</span><span aria-hidden="true">D</span><span aria-hidden="true">V</span><span aria-hidden="true">O</span><span aria-hidden="true">X</span></div>
+    <div class="rod-links">
+      <div class="rod-col"><h3>Produto</h3><a href="#fidelidade">Fidelidade</a><a href="#recursos">Recursos</a><a href="#juridico">Jurídico</a><a href="#duvidas">Dúvidas</a></div>
+      <div class="rod-col"><h3>Acesso</h3><a href="https://app.advoxtelecom.com.br/">Entrar</a><a href="https://app.advoxtelecom.com.br/?cadastro">Criar conta</a><a href="#avaliar">Avaliar</a></div>
+      <div class="rod-col"><h3>Legal</h3><a href="https://app.advoxtelecom.com.br/privacidade">Privacidade</a></div>
+      <div class="rod-contato"><p>Advox Telecom</p><p>CRM para revendas de telecom empresarial</p><p>app.advoxtelecom.com.br</p></div>
+    </div>
+    <div class="rod-fim"><span>© 2026 Advox Telecom</span><a class="btn btn-claro btn-p" href="#avaliar">Avaliar o Advox</a></div>
+    <p class="creditos">Foto do topo: “Avenida Paulista (3409348486)”, de Rodrigo Soldon, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, via Wikimedia Commons.</p>
+  </div>
+</footer>
+
+</div>
+</div>
+
+<script src="data:text/javascript;charset=utf-8;base64,CihmdW5jdGlvbigpewogIHZhciBXRUJIT09LID0gImh0dHBzOi8vbjhuLnRoZWh1YmRvYy5jb20vd2ViaG9vay9hZHZveC1hdmFsaWFjYW8iOwogIHZhciByYWl6ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2Fkdm94IC5yYWl6Iik7CiAgaWYgKCFyYWl6KSByZXR1cm47CiAgcmFpei5jbGFzc0xpc3QuYWRkKCJqcyIpOwogIHZhciBzZW1Nb3YgPSB3aW5kb3cubWF0Y2hNZWRpYSgiKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSkiKS5tYXRjaGVzOwoKICAvKiB1bWEgZW50cmFkYSBjdXJ0YTogc29iZSAxMnB4IGUgYXBhcmVjZSwgdW1hIHZleiAqLwogIHZhciBhbHZvcyA9IHJhaXoucXVlcnlTZWxlY3RvckFsbCgiLnJldiwgLmJsb2NvcyIpOwogIGlmICgiSW50ZXJzZWN0aW9uT2JzZXJ2ZXIiIGluIHdpbmRvdyAmJiAhc2VtTW92KSB7CiAgICB2YXIgaW8gPSBuZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoZnVuY3Rpb24oZXMpewogICAgICBlcy5mb3JFYWNoKGZ1bmN0aW9uKGUpeyBpZiAoZS5pc0ludGVyc2VjdGluZykgeyBlLnRhcmdldC5jbGFzc0xpc3QuYWRkKCJ2aXMiKTsgaW8udW5vYnNlcnZlKGUudGFyZ2V0KTsgfSB9KTsKICAgIH0sIHsgcm9vdE1hcmdpbjogIjBweCAwcHggLTYlIDBweCIsIHRocmVzaG9sZDogMC4xIH0pOwogICAgYWx2b3MuZm9yRWFjaChmdW5jdGlvbihlbCl7IGlvLm9ic2VydmUoZWwpOyB9KTsKICB9IGVsc2UgewogICAgYWx2b3MuZm9yRWFjaChmdW5jdGlvbihlbCl7IGVsLmNsYXNzTGlzdC5hZGQoInZpcyIpOyB9KTsKICB9CgogIC8qIC0tLS0tLS0tLS0gZmlkZWxpZGFkZTogZGlnaXRlIGEgZGF0YSAtLS0tLS0tLS0tICovCiAgdmFyIE1FU0VTID0gWyJqYW5laXJvIiwiZmV2ZXJlaXJvIiwibWFyY28iLCJhYnJpbCIsIm1haW8iLCJqdW5obyIsImp1bGhvIiwiYWdvc3RvIiwic2V0ZW1icm8iLCJvdXR1YnJvIiwibm92ZW1icm8iLCJkZXplbWJybyJdOwogIGZ1bmN0aW9uIHNlbUFjZW50byhzKXsgcmV0dXJuIHMubm9ybWFsaXplKCJORkQiKS5yZXBsYWNlKC9bzIAtza9dL2csIiIpLnRvTG93ZXJDYXNlKCkudHJpbSgpOyB9CiAgZnVuY3Rpb24gaG9qZSgpeyB2YXIgZCA9IG5ldyBEYXRlKCk7IGQuc2V0SG91cnMoMCwwLDAsMCk7IHJldHVybiBkOyB9CiAgZnVuY3Rpb24gc29tYURpYXMoZCxuKXsgdmFyIHggPSBuZXcgRGF0ZShkKTsgeC5zZXREYXRlKHguZ2V0RGF0ZSgpK24pOyByZXR1cm4geDsgfQogIGZ1bmN0aW9uIGZtdChkKXsgcmV0dXJuIFN0cmluZyhkLmdldERhdGUoKSkucGFkU3RhcnQoMiwiMCIpKyIvIitTdHJpbmcoZC5nZXRNb250aCgpKzEpLnBhZFN0YXJ0KDIsIjAiKSsiLyIrZC5nZXRGdWxsWWVhcigpOyB9CiAgZnVuY3Rpb24gbW9udGFyKGRkLG1tLGFhLGgpewogICAgaWYgKG1tPDB8fG1tPjExfHxkZDwxfHxkZD4zMSkgcmV0dXJuIG51bGw7CiAgICB2YXIgZCA9IG5ldyBEYXRlKGFhPT09bnVsbD8gaC5nZXRGdWxsWWVhcigpIDogYWEsIG1tLCBkZCk7CiAgICBpZiAoZC5nZXRNb250aCgpIT09bW0pIHJldHVybiBudWxsOwogICAgaWYgKGFhPT09bnVsbCAmJiBkIDwgaCkgZC5zZXRGdWxsWWVhcihkLmdldEZ1bGxZZWFyKCkrMSk7CiAgICByZXR1cm4gZDsKICB9CiAgZnVuY3Rpb24gbGVyRGF0YSh0eHQpewogICAgdmFyIHMgPSBzZW1BY2VudG8odHh0KSwgaCA9IGhvamUoKSwgbTsKICAgIGlmICghcykgcmV0dXJuIG51bGw7CiAgICBpZiAocyA9PT0gImhvamUiKSByZXR1cm4gaDsKICAgIGlmIChzID09PSAiYW1hbmhhIikgcmV0dXJuIHNvbWFEaWFzKGgsMSk7CiAgICBpZiAoKG0gPSBzLm1hdGNoKC9eKD86ZGFxdWkgYSB8ZW0gKT8oXGR7MSw0fSlccyooZGlhfGRpYXN8c2VtYW5hfHNlbWFuYXN8bWVzfG1lc2VzfGFub3xhbm9zKSQvKSkpIHsKICAgICAgdmFyIG4gPSArbVsxXSwgdSA9IG1bMl07CiAgICAgIGlmICh1LmluZGV4T2YoImRpYSIpPT09MCkgcmV0dXJuIHNvbWFEaWFzKGgsbik7CiAgICAgIGlmICh1LmluZGV4T2YoInNlbWFuYSIpPT09MCkgcmV0dXJuIHNvbWFEaWFzKGgsbio3KTsKICAgICAgdmFyIHggPSBuZXcgRGF0ZShoKTsKICAgICAgaWYgKHUuaW5kZXhPZigibWVzIik9PT0wKSB4LnNldE1vbnRoKHguZ2V0TW9udGgoKStuKTsgZWxzZSB4LnNldEZ1bGxZZWFyKHguZ2V0RnVsbFllYXIoKStuKTsKICAgICAgcmV0dXJuIHg7CiAgICB9CiAgICBpZiAoKG0gPSBzLm1hdGNoKC9eKFxkezEsMn0pW1wvLlwtXShcZHsxLDJ9KSg/OltcLy5cLV0oXGR7Miw0fSkpPyQvKSkpIHsKICAgICAgdmFyIGFhID0gbVszXT8gK21bM10gOiBudWxsOwogICAgICBpZiAoYWEhPT1udWxsICYmIGFhPDEwMCkgYWEgKz0gMjAwMDsKICAgICAgcmV0dXJuIG1vbnRhcigrbVsxXSwgK21bMl0tMSwgYWEsIGgpOwogICAgfQogICAgaWYgKChtID0gcy5tYXRjaCgvXihcZHsxLDJ9KVxzK2RlXHMrKFthLXpdKykoPzpccytkZVxzKyhcZHs0fSkpPyQvKSkpIHsKICAgICAgdmFyIG1pID0gTUVTRVMuZmluZEluZGV4KGZ1bmN0aW9uKG4peyByZXR1cm4gbi5pbmRleE9mKG1bMl0uc2xpY2UoMCwzKSk9PT0wOyB9KTsKICAgICAgaWYgKG1pPDApIHJldHVybiBudWxsOwogICAgICByZXR1cm4gbW9udGFyKCttWzFdLCBtaSwgbVszXT8gK21bM10gOiBudWxsLCBoKTsKICAgIH0KICAgIHJldHVybiBudWxsOwogIH0KICB2YXIgY2FtcG8gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZmlkLWRhdGEiKTsKICB2YXIgZWxEaWFzID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImZpZC1kaWFzIiksIGVsU3ViID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImZpZC1zdWIiKTsKICB2YXIgZWxCYWRnZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJmaWQtYmFkZ2UiKSwgZWxCYWRnZVR4dCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJmaWQtYmFkZ2UtdHh0Iik7CiAgdmFyIGVsTGluaGFzID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImZpZC1saW5oYXMiKSwgZWxMaXZyZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJmaWQtbGl2cmUiKTsKICBmdW5jdGlvbiBiYXJyYXMobil7IGVsQmFkZ2UucXVlcnlTZWxlY3RvckFsbCgiaSIpLmZvckVhY2goZnVuY3Rpb24oaSxrKXsgaS5jbGFzc0xpc3QudG9nZ2xlKCJvbiIsIGs8bik7IH0pOyB9CiAgZnVuY3Rpb24gYXR1YWxpemFyKCl7CiAgICB2YXIgZCA9IGxlckRhdGEoY2FtcG8udmFsdWUpOwogICAgaWYgKCFkKSB7CiAgICAgIGVsRGlhcy50ZXh0Q29udGVudCA9ICJEYXRhPyI7CiAgICAgIGVsU3ViLnRleHRDb250ZW50ID0gIlRlbnRlIDE1LzAzLzIwMjcsIDIwIGRlIG1haW8gb3UgZGFxdWkgYSA0MCBkaWFzIjsKICAgICAgZWxCYWRnZS5zdHlsZS5jb2xvciA9ICJ2YXIoLS1sLXR4MykiOyBlbEJhZGdlVHh0LnRleHRDb250ZW50ID0gIlNlbSBkYXRhIjsgYmFycmFzKDApOwogICAgICBlbExpbmhhcy5pbm5lckhUTUwgPSAiIjsgZWxMaXZyZS50ZXh0Q29udGVudCA9ICIiOwogICAgICByZXR1cm47CiAgICB9CiAgICB2YXIgaCA9IGhvamUoKSwgZGlhcyA9IE1hdGgucm91bmQoKGQgLSBoKS84NjQwMDAwMCksIGxpdnJlID0gZGlhcyA8IDA7CiAgICB2YXIgbiA9IGxpdnJlfHxkaWFzPD03ID8gNCA6IGRpYXM8PTMwID8gMyA6IGRpYXM8PTYwID8gMiA6IDE7CiAgICBlbEJhZGdlLnN0eWxlLmNvbG9yID0gbGl2cmUgPyAidmFyKC0tdmVyZGUpIiA6IGRpYXM8PTcgPyAidmFyKC0tdmVybWVsaG8pIiA6IGRpYXM8PTYwID8gInZhcigtLWFtYmFyKSIgOiAidmFyKC0tYXp1bCkiOwogICAgYmFycmFzKG4pOwogICAgaWYgKGxpdnJlKSB7CiAgICAgIGVsRGlhcy50ZXh0Q29udGVudCA9ICJMaXZyZSI7CiAgICAgIGVsU3ViLnRleHRDb250ZW50ID0gImEgZmlkZWxpZGFkZSB0ZXJtaW5vdSBow6EgIiArICgtZGlhcykgKyAoZGlhcz09PS0xPyIgZGlhIjoiIGRpYXMiKTsKICAgICAgZWxCYWRnZVR4dC50ZXh0Q29udGVudCA9ICJMaXZyZSBkYSBtdWx0YSI7CiAgICB9IGVsc2UgaWYgKGRpYXMgPT09IDApIHsKICAgICAgZWxEaWFzLnRleHRDb250ZW50ID0gIkhvamUiOwogICAgICBlbFN1Yi50ZXh0Q29udGVudCA9ICJhIGZpZGVsaWRhZGUgdGVybWluYSBob2plIjsKICAgICAgZWxCYWRnZVR4dC50ZXh0Q29udGVudCA9ICJGaWRlbGlkYWRlIHRlcm1pbmEgaG9qZSI7CiAgICB9IGVsc2UgewogICAgICBlbERpYXMudGV4dENvbnRlbnQgPSBkaWFzICsgKGRpYXM9PT0xPyIgZGlhIjoiIGRpYXMiKTsKICAgICAgZWxTdWIudGV4dENvbnRlbnQgPSAiYXTDqSBvIGNsaWVudGUgZmljYXIgbGl2cmUgZGEgbXVsdGEiOwogICAgICBlbEJhZGdlVHh0LnRleHRDb250ZW50ID0gIkZpZGVsaWRhZGU6ICIgKyBkaWFzICsgKGRpYXM9PT0xPyIgZGlhIjoiIGRpYXMiKTsKICAgIH0KICAgIHZhciBtYXJjb3MgPSBbWzYwLCJsaWdhciBwYXJhIG8gY2xpZW50ZSJdLFszMCwidGFyZWZhIGUgYXZpc28iXSxbNywicHJpb3JpZGFkZSBhbHRhIl1dOwogICAgZWxMaW5oYXMuaW5uZXJIVE1MID0gbWFyY29zLm1hcChmdW5jdGlvbihtayl7CiAgICAgIHZhciBxID0gc29tYURpYXMoZCwtbWtbMF0pLCBwYXNzb3UgPSBxIDwgaCwgZWhIb2plID0gK3EgPT09ICtoOwogICAgICB2YXIgdGFnID0gbGl2cmUgPyAnPHNwYW4gY2xhc3M9InRhZyBjaW56YSI+RW5jZXJyYWRvPC9zcGFuPicKICAgICAgICA6IGVoSG9qZSA/ICc8c3BhbiBjbGFzcz0idGFnIHZlcm1lbGhvIj5Ib2plPC9zcGFuPicKICAgICAgICA6IHBhc3NvdSA/ICc8c3BhbiBjbGFzcz0idGFnIGNpbnphIj5Kw6EgcGFzc291PC9zcGFuPicKICAgICAgICA6ICc8c3BhbiBjbGFzcz0idGFnIj5BZ2VuZGFkbzwvc3Bhbj4nOwogICAgICByZXR1cm4gJzxsaSBjbGFzcz0ibGluaGEiPjxiIGNsYXNzPSJ0YWIiPicrbWtbMF0rJyBkaWFzPC9iPjxzcGFuIGNsYXNzPSJxIHRhYiI+JytmbXQocSkrJyDCtyAnK21rWzFdKyc8L3NwYW4+Jyt0YWcrJzwvbGk+JzsKICAgIH0pLmpvaW4oIiIpOwogICAgZWxMaXZyZS5pbm5lckhUTUwgPSBsaXZyZQogICAgICA/ICdDbGllbnRlIGxpdnJlIGRlc2RlIDxiIGNsYXNzPSJ0YWIiPicrZm10KGQpKyc8L2I+LiBQb2RlIGxldmFyIGEgcHJvcG9zdGEgaG9qZS4nCiAgICAgIDogJ0xpdnJlIGRhIG11bHRhIGVtIDxiIGNsYXNzPSJ0YWIiPicrZm10KGQpKyc8L2I+LiDDiSBhIGhvcmEgZGUgbGV2YXIgYSBwcm9wb3N0YS4nOwogIH0KICBjYW1wby5hZGRFdmVudExpc3RlbmVyKCJpbnB1dCIsIGF0dWFsaXphcik7CiAgcmFpei5xdWVyeVNlbGVjdG9yQWxsKCJbZGF0YS1leF0iKS5mb3JFYWNoKGZ1bmN0aW9uKGIpewogICAgYi5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uKCl7IGNhbXBvLnZhbHVlID0gYi5nZXRBdHRyaWJ1dGUoImRhdGEtZXgiKTsgYXR1YWxpemFyKCk7IGNhbXBvLmZvY3VzKCk7IH0pOwogIH0pOwogIGF0dWFsaXphcigpOwoKICAvKiAtLS0tLS0tLS0tIGV0YXBhcyBkbyBqdXLDrWRpY28gKGFiYXMpIC0tLS0tLS0tLS0gKi8KICB2YXIgYWJhcyA9IEFycmF5LnByb3RvdHlwZS5zbGljZS5jYWxsKHJhaXoucXVlcnlTZWxlY3RvckFsbCgiLmV0YXBhLWJ0IikpOwogIGZ1bmN0aW9uIGFicmlyKGFiYSwgZm9jbyl7CiAgICBhYmFzLmZvckVhY2goZnVuY3Rpb24oYSl7CiAgICAgIHZhciBzZWwgPSBhID09PSBhYmE7CiAgICAgIGEuc2V0QXR0cmlidXRlKCJhcmlhLXNlbGVjdGVkIiwgc2VsID8gInRydWUiIDogImZhbHNlIik7CiAgICAgIGEudGFiSW5kZXggPSBzZWwgPyAwIDogLTE7CiAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGEuZ2V0QXR0cmlidXRlKCJhcmlhLWNvbnRyb2xzIikpLmhpZGRlbiA9ICFzZWw7CiAgICB9KTsKICAgIGlmIChmb2NvKSBhYmEuZm9jdXMoKTsKICB9CiAgYWJhcy5mb3JFYWNoKGZ1bmN0aW9uKGEsIGkpewogICAgYS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uKCl7IGFicmlyKGEpOyB9KTsKICAgIGEuYWRkRXZlbnRMaXN0ZW5lcigia2V5ZG93biIsIGZ1bmN0aW9uKGV2KXsKICAgICAgaWYgKGV2LmtleSA9PT0gIkFycm93UmlnaHQiIHx8IGV2LmtleSA9PT0gIkFycm93RG93biIpIHsgZXYucHJldmVudERlZmF1bHQoKTsgYWJyaXIoYWJhc1soaSsxKSVhYmFzLmxlbmd0aF0sIHRydWUpOyB9CiAgICAgIGlmIChldi5rZXkgPT09ICJBcnJvd0xlZnQiIHx8IGV2LmtleSA9PT0gIkFycm93VXAiKSB7IGV2LnByZXZlbnREZWZhdWx0KCk7IGFicmlyKGFiYXNbKGktMSthYmFzLmxlbmd0aCklYWJhcy5sZW5ndGhdLCB0cnVlKTsgfQogICAgfSk7CiAgfSk7CgogIC8qIC0tLS0tLS0tLS0gZm9ybXVsw6FyaW8gLS0tLS0tLS0tLSAqLwogIHZhciBmb3JtID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImZvcm0tYXZhbGlhciIpOwogIHZhciB3aGF0cyA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJmLXdoYXRzIik7CiAgdmFyIGVycm8gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZi1lcnJvIiksIGJvdGFvID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImYtZW52aWFyIik7CiAgd2hhdHMuYWRkRXZlbnRMaXN0ZW5lcigiaW5wdXQiLCBmdW5jdGlvbigpewogICAgdmFyIGQgPSB3aGF0cy52YWx1ZS5yZXBsYWNlKC9cRC9nLCIiKS5zbGljZSgwLDExKSwgciA9IGQ7CiAgICBpZiAoZC5sZW5ndGg+MikgciA9ICIoIitkLnNsaWNlKDAsMikrIikgIitkLnNsaWNlKDIpOwogICAgaWYgKGQubGVuZ3RoPjcpIHIgPSAiKCIrZC5zbGljZSgwLDIpKyIpICIrZC5zbGljZSgyLGQubGVuZ3RoLTQpKyItIitkLnNsaWNlKC00KTsKICAgIHdoYXRzLnZhbHVlID0gcjsKICB9KTsKICBmb3JtLmFkZEV2ZW50TGlzdGVuZXIoInN1Ym1pdCIsIGZ1bmN0aW9uKGV2KXsKICAgIGV2LnByZXZlbnREZWZhdWx0KCk7CiAgICBlcnJvLnRleHRDb250ZW50ID0gIiI7CiAgICB2YXIgZiA9IG5ldyBGb3JtRGF0YShmb3JtKTsKICAgIGlmIChmLmdldCgic2l0ZSIpKSByZXR1cm47CiAgICB2YXIgZmFsdGFuZG8gPSBudWxsOwogICAgWyJub21lIiwid2hhdHNhcHAiLCJlbXByZXNhIl0uZm9yRWFjaChmdW5jdGlvbihrKXsKICAgICAgdmFyIGVsID0gZm9ybS5lbGVtZW50c1trXSwgdmF6aW8gPSAhU3RyaW5nKGYuZ2V0KGspfHwiIikudHJpbSgpOwogICAgICBlbC5zZXRBdHRyaWJ1dGUoImFyaWEtaW52YWxpZCIsIHZhemlvID8gInRydWUiIDogImZhbHNlIik7CiAgICAgIGlmICh2YXppbyAmJiAhZmFsdGFuZG8pIGZhbHRhbmRvID0gZWw7CiAgICB9KTsKICAgIHZhciBkaWdpdG9zID0gU3RyaW5nKGYuZ2V0KCJ3aGF0c2FwcCIpfHwiIikucmVwbGFjZSgvXEQvZywiIik7CiAgICBpZiAoIWZhbHRhbmRvICYmIChkaWdpdG9zLmxlbmd0aDwxMCB8fCBkaWdpdG9zLmxlbmd0aD4xMSkpIHsgd2hhdHMuc2V0QXR0cmlidXRlKCJhcmlhLWludmFsaWQiLCJ0cnVlIik7IGZhbHRhbmRvID0gd2hhdHM7IGVycm8udGV4dENvbnRlbnQgPSAiQ29uZmlyYSBvIFdoYXRzQXBwIGNvbSBEREQiOyB9CiAgICBpZiAoZmFsdGFuZG8pIHsgaWYgKCFlcnJvLnRleHRDb250ZW50KSBlcnJvLnRleHRDb250ZW50ID0gIlByZWVuY2hhIG5vbWUsIFdoYXRzQXBwIGUgZW1wcmVzYSI7IGZhbHRhbmRvLmZvY3VzKCk7IHJldHVybjsgfQogICAgaWYgKCFmb3JtLmVsZW1lbnRzLmFjZWl0ZS5jaGVja2VkKSB7IGVycm8udGV4dENvbnRlbnQgPSAiTWFycXVlIHF1ZSBhY2VpdGEgbyBjb250YXRvIHBlbG8gV2hhdHNBcHAiOyBmb3JtLmVsZW1lbnRzLmFjZWl0ZS5mb2N1cygpOyByZXR1cm47IH0KICAgIHZhciBxID0gbmV3IFVSTFNlYXJjaFBhcmFtcyhsb2NhdGlvbi5zZWFyY2gpOwogICAgdmFyIGRhZG9zID0gewogICAgICBub21lOiBTdHJpbmcoZi5nZXQoIm5vbWUiKSkudHJpbSgpLCB3aGF0c2FwcDogIjU1IiArIGRpZ2l0b3MsIGVtYWlsOiBTdHJpbmcoZi5nZXQoImVtYWlsIil8fCIiKS50cmltKCksCiAgICAgIGVtcHJlc2E6IFN0cmluZyhmLmdldCgiZW1wcmVzYSIpKS50cmltKCksIGNhcmdvOiBmLmdldCgiY2FyZ28iKSwgZXF1aXBlOiBmLmdldCgiZXF1aXBlIiksCiAgICAgIG9yaWdlbTogInNpdGUgYWR2b3h0ZWxlY29tLmNvbS5iciIsIHBhZ2luYTogbG9jYXRpb24uaHJlZi5zcGxpdCgiIyIpWzBdLAogICAgICB1dG1fc291cmNlOiBxLmdldCgidXRtX3NvdXJjZSIpfHwiIiwgdXRtX21lZGl1bTogcS5nZXQoInV0bV9tZWRpdW0iKXx8IiIsIHV0bV9jYW1wYWlnbjogcS5nZXQoInV0bV9jYW1wYWlnbiIpfHwiIgogICAgfTsKICAgIGJvdGFvLmRpc2FibGVkID0gdHJ1ZTsgYm90YW8udGV4dENvbnRlbnQgPSAiRW52aWFuZG/igKYiOwogICAgZmV0Y2goV0VCSE9PSywgeyBtZXRob2Q6IlBPU1QiLCBoZWFkZXJzOnsgIkNvbnRlbnQtVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24iIH0sIGJvZHk6IEpTT04uc3RyaW5naWZ5KGRhZG9zKSB9KQogICAgICAudGhlbihmdW5jdGlvbihyKXsgaWYgKCFyLm9rKSB0aHJvdyBuZXcgRXJyb3IoIkhUVFAgIityLnN0YXR1cyk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uKCl7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImRpYWxvZ28iKS5jbGFzc0xpc3QuYWRkKCJlbnZpYWRvIik7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoIm9rIikuZm9jdXMoKTsKICAgICAgICBjb25zb2xlLmxvZygiW0Fkdm94XSBhdmFsaWHDp8OjbyBlbnZpYWRhIik7CiAgICAgIH0pCiAgICAgIC5jYXRjaChmdW5jdGlvbihlKXsKICAgICAgICBjb25zb2xlLndhcm4oIltBZHZveF0gZmFsaGEgYW8gZW52aWFyIGF2YWxpYcOnw6NvIiwgZSk7CiAgICAgICAgZXJyby50ZXh0Q29udGVudCA9ICJOw6NvIGNvbnNlZ3VpbW9zIGVudmlhciBhZ29yYS4gVGVudGUgZGUgbm92byBlbSBpbnN0YW50ZXMiOwogICAgICB9KQogICAgICAuZmluYWxseShmdW5jdGlvbigpeyBib3Rhby5kaXNhYmxlZCA9IGZhbHNlOyBib3Rhby50ZXh0Q29udGVudCA9ICJRdWVybyBhdmFsaWFyIjsgfSk7CiAgfSk7Cn0pKCk7Cg=="></script>
+<!-- /wp:html -->

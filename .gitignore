@@ -20,3 +20,6 @@ extension/*.zip
 
 # Cópias de build da extensão carregadas no Chrome
 extension/advox-whatsapp-*/
+
+# arquivos de trabalho do design do site
+.taste-skill/

@@ -499,7 +499,11 @@ function clearInviteFromUrl() {
 }
 
 export function AuthGate() {
-  const [view, setView] = useState<LoginView>(() => getInviteTokenFromUrl() ? "invite" : "login");
+  // ?cadastro abre direto a tela de cadastro (link "Criar conta" do site).
+  const [view, setView] = useState<LoginView>(() =>
+    getInviteTokenFromUrl() ? "invite"
+    : typeof window !== "undefined" && new URLSearchParams(window.location.search).has("cadastro") ? "cadastro"
+    : "login");
   if (!isSupabaseConfigured) return <ConfigMissing />;
   if (view === "invite") return <AceitarConvite token={getInviteTokenFromUrl()!} onCancel={() => { clearInviteFromUrl(); setView("login"); }} />;
   if (view === "cadastro") return <Cadastro onBack={() => setView("login")} />;
